@@ -1,0 +1,22 @@
+Agent draft labels (subagent-draft, model labels, not human-confirmed, not checked against ground truth)
+Input: evaluation/c2_gold/labelling_sheet.csv (390 rows). Output: evaluation/c2_gold/labels_agent_draft.csv
+
+Total rows: 390
+  c2: 50
+  not_c2: 251
+  unclear: 89
+
+Rows with empty evidence in sheet: 40; all 40 resolved by lookup in analysis/work/<sha256>/pipeline_result.json (local only, no network).
+Rows labelled not_c2 as parsing artefacts (XOR-decoded fragments, version strings, truncated Client: URLs): 44
+
+Top 10 not_c2 patterns (descriptor, count):
+  1. XOR-decoded garbage fragment with no scheme or usage context in pipeli (26)
+  2. ad network (Airpush) endpoint (14)
+  3. ad network (AdMob) string (12)
+  4. ad network (Adwo) host (9)
+  5. api.go108.cn trace URL truncated at "Client:" (8)
+  6. ad network (Mydas) endpoint (8)
+  7. version-like string (e.g. 2.6.4.8) from XOR-decoded dex blob, not a ho (7)
+  8. ad network (WiYun) endpoint (7)
+  9. sdk.eoemarket.com / file1.eoemarket.com libs endpoint (7)
+  10. ad network (Guohead custom.php/exclick) (6)

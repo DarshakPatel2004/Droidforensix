@@ -1,0 +1,391 @@
+sha256,family_gt,endpoint,corroborated_by_rule,is_fallback,guide_label,broad_label,source
+0000511d5c2a99b303afd14d2acde3ebbad5c3426039679b25f24510a87b381c,Android/Packed,bugly.qq.com,False,True,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+51f9c37c3eec0b6f8325aa1c8fe64a0615ab920584042df557426473b1270b40,BankBot,lrts.rtv,False,False,not_c2,not_c2,Opus single review
+51f9c37c3eec0b6f8325aa1c8fe64a0615ab920584042df557426473b1270b40,BankBot,lttu.rtv,False,False,not_c2,not_c2,Opus single review
+51f9c37c3eec0b6f8325aa1c8fe64a0615ab920584042df557426473b1270b40,BankBot,lptq.rtv,False,False,not_c2,not_c2,Opus single review
+d7ddce85033dd6a5bb68d2751d903fe7cbda741c64351b9d5632ad4661add63a,AppRisk,2.6.4.8,False,False,not_c2,not_c2,Opus single review
+d7ddce85033dd6a5bb68d2751d903fe7cbda741c64351b9d5632ad4661add63a,AppRisk,fxttlu.jlvfxd,False,False,not_c2,not_c2,Opus single review
+d7ddce85033dd6a5bb68d2751d903fe7cbda741c64351b9d5632ad4661add63a,AppRisk,fxtelf.jlgfvnxn,False,False,not_c2,not_c2,Opus single review
+d7ddce85033dd6a5bb68d2751d903fe7cbda741c64351b9d5632ad4661add63a,AppRisk,lh.dltfvnxn,False,False,not_c2,not_c2,Opus single review
+d7ddce85033dd6a5bb68d2751d903fe7cbda741c64351b9d5632ad4661add63a,AppRisk,lh.rluf,False,False,not_c2,not_c2,Opus single review
+d7ddce85033dd6a5bb68d2751d903fe7cbda741c64351b9d5632ad4661add63a,AppRisk,r.xjpfp,False,False,not_c2,not_c2,Opus single review
+d7ddce85033dd6a5bb68d2751d903fe7cbda741c64351b9d5632ad4661add63a,AppRisk,jb.hf,False,False,not_c2,not_c2,Opus single review
+6d8f8367ea6b2360cde4a53a450216adec54228d63840bf5471a746697399699,Exploit,com.noshufou.android.su,False,True,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+025ab95fa2b88dabc0894d575ae0b961f1b22c2da2adf1569c35ba1a7e776970,Kmin,http://r2.adwo.com/ad,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+025ab95fa2b88dabc0894d575ae0b961f1b22c2da2adf1569c35ba1a7e776970,Kmin,http://r2.adwo.com/adfs,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+025ab95fa2b88dabc0894d575ae0b961f1b22c2da2adf1569c35ba1a7e776970,Kmin,"http://su.5k3g.com/portal/m/c5/0.ashx?r=C25F6C,1660003814493&ie=350026062609166&is=460026062609177&p=&m=&nt2=20110407174050&T=0&tp=2",True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+025ab95fa2b88dabc0894d575ae0b961f1b22c2da2adf1569c35ba1a7e776970,Kmin,http://www.5j5l.com/ThemeDowner/91pandahome2.apk,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+025ab95fa2b88dabc0894d575ae0b961f1b22c2da2adf1569c35ba1a7e776970,Kmin,http://soft.sj.91.com/pandadesk/,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+025ab95fa2b88dabc0894d575ae0b961f1b22c2da2adf1569c35ba1a7e776970,Kmin,http://mmsc.vnet.mobi,False,False,not_c2,not_c2,Opus single review
+025ab95fa2b88dabc0894d575ae0b961f1b22c2da2adf1569c35ba1a7e776970,Kmin,http://www.adwo.com,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+025ab95fa2b88dabc0894d575ae0b961f1b22c2da2adf1569c35ba1a7e776970,Kmin,jujoy.5y3g.com,False,True,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a0bffc11168c65beb59c326d88f144f0d750634252a507ffe039c84e354e3704,A,http://api.go108.cn/client/trace/end/Client:,True,False,not_c2,c2,Opus single review
+a0bffc11168c65beb59c326d88f144f0d750634252a507ffe039c84e354e3704,A,http://api.go108.cn/client/trace/start/Client:,True,False,c2,c2,"council (3 Opus reviewers, majority)"
+a0bffc11168c65beb59c326d88f144f0d750634252a507ffe039c84e354e3704,A,http://api.go108.cn/client/trace/user_info/Client:,True,False,c2,c2,"council (3 Opus reviewers, majority)"
+a0bffc11168c65beb59c326d88f144f0d750634252a507ffe039c84e354e3704,A,http://api.go108.cn/client/xml/,False,False,not_c2,c2,"council (3 Opus reviewers, majority)"
+a0bffc11168c65beb59c326d88f144f0d750634252a507ffe039c84e354e3704,A,http://d.wiyun.com/adv/d,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a0bffc11168c65beb59c326d88f144f0d750634252a507ffe039c84e354e3704,A,http://d.wiyun.com/adv/s?,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a0bffc11168c65beb59c326d88f144f0d750634252a507ffe039c84e354e3704,A,http://www.go108.com.cn/mobile/Client/apk/iching.apk,True,False,not_c2,not_c2,Opus single review
+a0bffc11168c65beb59c326d88f144f0d750634252a507ffe039c84e354e3704,A,http://www.go108.com.cn/mobile/Client/apk/imoney.apk,True,False,not_c2,not_c2,Opus single review
+908ed30161b44d20bb4e286de7fb8203b2b8a2a807c6638ee9d9830de3a0f913,AndroidOS,http://api.go108.cn/client/trace/end/Client:,True,False,not_c2,c2,Opus single review
+908ed30161b44d20bb4e286de7fb8203b2b8a2a807c6638ee9d9830de3a0f913,AndroidOS,http://api.go108.cn/client/trace/start/Client:,True,False,c2,c2,"council (3 Opus reviewers, majority)"
+908ed30161b44d20bb4e286de7fb8203b2b8a2a807c6638ee9d9830de3a0f913,AndroidOS,http://api.go108.cn/client/trace/user_info/Client:,True,False,c2,c2,"council (3 Opus reviewers, majority)"
+908ed30161b44d20bb4e286de7fb8203b2b8a2a807c6638ee9d9830de3a0f913,AndroidOS,http://api.go108.cn/client/xml/,False,False,not_c2,c2,"council (3 Opus reviewers, majority)"
+908ed30161b44d20bb4e286de7fb8203b2b8a2a807c6638ee9d9830de3a0f913,AndroidOS,http://d.wiyun.com/adv/d,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+908ed30161b44d20bb4e286de7fb8203b2b8a2a807c6638ee9d9830de3a0f913,AndroidOS,http://d.wiyun.com/adv/s?,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+908ed30161b44d20bb4e286de7fb8203b2b8a2a807c6638ee9d9830de3a0f913,AndroidOS,http://www.go108.com.cn/mobile/Client/apk/iching.apk,True,False,not_c2,not_c2,Opus single review
+908ed30161b44d20bb4e286de7fb8203b2b8a2a807c6638ee9d9830de3a0f913,AndroidOS,http://www.go108.com.cn/mobile/Client/apk/imoney.apk,True,False,not_c2,not_c2,Opus single review
+37c97fe776f0af6b21be6892124317461f75032f33944d933f1d046a90bd13be,Nandrobox,http://d.wiyun.com/adv/d,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+37c97fe776f0af6b21be6892124317461f75032f33944d933f1d046a90bd13be,Nandrobox,http://e.domob.cn/report,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+37c97fe776f0af6b21be6892124317461f75032f33944d933f1d046a90bd13be,Nandrobox,http://mob.guohead.com/custom.php?appid=%s&nid=%s&uuid=%s&country_code=%s&client=2&model=%s&sdk=%s&network=%s&ghver=%s,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+37c97fe776f0af6b21be6892124317461f75032f33944d933f1d046a90bd13be,Nandrobox,http://mob.guohead.com/exclick.php?appid=%s&nid=%s&type=%d&uuid=%s&country_code=%s&client=2&model=%s&sdk=%s&network=%s&ghver=%s,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+37c97fe776f0af6b21be6892124317461f75032f33944d933f1d046a90bd13be,Nandrobox,http://mob.guohead.com/exclick.php?appid=%s&nid=%s&type=%d&uuid=%s&country_code=%s&client=2&model=%s&sdk=%s&network=%s&ghver=%s&answer=%d,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+37c97fe776f0af6b21be6892124317461f75032f33944d933f1d046a90bd13be,Nandrobox,http://mob.guohead.com/exfail.php?appid=%s&nid=%s&type=%d&uuid=%s&country_code=%s&client=2&model=%s&sdk=%s&network=%s&ghver=%s,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+37c97fe776f0af6b21be6892124317461f75032f33944d933f1d046a90bd13be,Nandrobox,http://mob.guohead.com/exmet.php?appid=%s&nid=%s&type=%d&uuid=%s&country_code=%s&client=2&model=%s&sdk=%s&network=%s&ghver=%s,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+37c97fe776f0af6b21be6892124317461f75032f33944d933f1d046a90bd13be,Nandrobox,http://mob.guohead.com/getInfo.php?appid=%s&uuid=%s&client=2&model=%s&sdk=%s&network=%s&ghver=%s,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000689bf34a969056e8190b4421945b098b890e1ea7001003a78bd13825b5db,Adware,http://cdn.cooguo.com/download/apks/txappcenter/txappcente_7_1.apk?][com.tencent.android.qqdownloader],True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000689bf34a969056e8190b4421945b098b890e1ea7001003a78bd13825b5db,Adware,http://ads.mp.mydas.mobi/appConfigServlet?apid=,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000689bf34a969056e8190b4421945b098b890e1ea7001003a78bd13825b5db,Adware,http://androidsdk.ads.mp.mydas.mobi/getAd.php5?,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000689bf34a969056e8190b4421945b098b890e1ea7001003a78bd13825b5db,Adware,http://androidsdk.ads.mp.mydas.mobi/getAd.php5?sdkapid=,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000689bf34a969056e8190b4421945b098b890e1ea7001003a78bd13825b5db,Adware,http://cus.adwhirl.com/custom.php?appid=%s&nid=%s&uuid=%s&country_code=%s%s&appver=%d&client=2,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000689bf34a969056e8190b4421945b098b890e1ea7001003a78bd13825b5db,Adware,http://cvt.mydas.mobi/handleConversion?goalId=,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000689bf34a969056e8190b4421945b098b890e1ea7001003a78bd13825b5db,Adware,"http://ditu.google.cn/maps?hl=zh&mrt=loc&q=%s,%s",True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000689bf34a969056e8190b4421945b098b890e1ea7001003a78bd13825b5db,Adware,http://met.adwhirl.com/exclick.php?appid=%s&nid=%s&type=%d&uuid=%s&country_code=%s&appver=%d&client=2,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd,Banker,http://www.jivesoftware.com/xmlns/xmpp/properties,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd,Banker,http://lbs.amap.com/api/android-location-sdk/guide/utilities/errorcode/查看错误码说明,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd,Banker,https://cgi.qplus.com/report/report,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd,Banker,https://long.open.weixin.qq.com/connect/l/qrconnect?f=json&uuid=%s,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd,Banker,https://mp.weixin.qq.com/publicpoc/opensdkconf?action=GetShareConf&appid=%s&sdkVersion=%s&buffer=%s,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd,Banker,https://msg.umengcloud.com/admsg/v3/getmsg,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd,Banker,https://msg.umengcloud.com/admsg/v3/launch,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9cf1ad53db4a31e4be0cfba7bf15f1e414cdf12327063a419be6cdea4700adfd,Banker,https://msg.umengcloud.com/admsg/v3/stats,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c,AndroidOS,http://www.jivesoftware.com/xmlns/xmpp/properties,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c,AndroidOS,http://10.50.23.170:6543/MobileAnalytics,True,False,not_c2,not_c2,Opus single review
+2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c,AndroidOS,http://agent.com/app/flow,True,False,not_c2,not_c2,Opus single review
+2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c,AndroidOS,http://agent.com/app/stat,True,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c,AndroidOS,http://agent.com/micra/state/server,True,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c,AndroidOS,107.155.52.31,False,True,not_c2,not_c2,Opus single review
+2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c,AndroidOS,47.241.174.254,False,True,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+2c74efb0e8304948e56f4ccb1ced6c05734842ecdc95628decacfa74d06baf6c,AndroidOS,47.241.56.51,False,True,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+b88e7421bc61f4ce20c0694418fc97c1e77cfd3f2053857f87cc47512a55c3d3,GenericKD,http://vid-qa.x2api.com/api/rest/video/detail,True,False,not_c2,not_c2,Opus single review
+b88e7421bc61f4ce20c0694418fc97c1e77cfd3f2053857f87cc47512a55c3d3,GenericKD,http://vid.x2api.com/api/rest/video/detail,True,False,not_c2,not_c2,Opus single review
+b88e7421bc61f4ce20c0694418fc97c1e77cfd3f2053857f87cc47512a55c3d3,GenericKD,https://ad.mail.ru/mobile/,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+b88e7421bc61f4ce20c0694418fc97c1e77cfd3f2053857f87cc47512a55c3d3,GenericKD,https://ad.mail.ru/mobile/adcontext,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+b88e7421bc61f4ce20c0694418fc97c1e77cfd3f2053857f87cc47512a55c3d3,GenericKD,https://ad.mail.ru/sdk/log/,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+b88e7421bc61f4ce20c0694418fc97c1e77cfd3f2053857f87cc47512a55c3d3,GenericKD,https://openapi.tap.io/account/profile/v1?client_id=%s,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+b88e7421bc61f4ce20c0694418fc97c1e77cfd3f2053857f87cc47512a55c3d3,GenericKD,https://openapi.taptap.com/account/profile/v1?client_id=%s,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+b88e7421bc61f4ce20c0694418fc97c1e77cfd3f2053857f87cc47512a55c3d3,GenericKD,https://www.taptap.com/oauth2/v1/authorize,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,GenericKD,"https://api.ximalaya.com/oauth2/v2/authorize?,",True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,GenericKD,http://192.168.0.108:8080/epg/shtj/tv,False,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,GenericKD,http://192.168.0.108:8080/tqir/tjtt/remote,True,False,not_c2,not_c2,Opus single review
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,GenericKD,http://192.168.0.108:8080/tqir/tjtt/user,True,False,not_c2,not_c2,Opus single review
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,GenericKD,http://223.6.254.203:8080/epg/shtj/tv,False,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,GenericKD,http://adse.ximalaya.com/soundPatch,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,GenericKD,http://android.bugly.qq.com/rqd/async,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,GenericKD,http://api.ximalaya.com/version/get_latest_version,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d5624c7f869504a65986278f6b7921726aa08355d1f203beaee6e6a8869505f4,AndroidOS,http://ads.mp.mydas.mobi/appConfigServlet?apid=,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d5624c7f869504a65986278f6b7921726aa08355d1f203beaee6e6a8869505f4,AndroidOS,http://androidsdk.ads.mp.mydas.mobi/getAd.php5?,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d5624c7f869504a65986278f6b7921726aa08355d1f203beaee6e6a8869505f4,AndroidOS,http://androidsdk.ads.mp.mydas.mobi/getAd.php5?sdkapid=,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d5624c7f869504a65986278f6b7921726aa08355d1f203beaee6e6a8869505f4,AndroidOS,http://appenda.com/install/getVersion.php?,True,False,not_c2,c2,Opus single review
+d5624c7f869504a65986278f6b7921726aa08355d1f203beaee6e6a8869505f4,AndroidOS,http://cvt.mydas.mobi/handleConversion?goalId=,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d5624c7f869504a65986278f6b7921726aa08355d1f203beaee6e6a8869505f4,AndroidOS,http://inoxapps.com/files/test2.php?email=,True,False,c2,c2,"council (3 Opus reviewers, majority)"
+d5624c7f869504a65986278f6b7921726aa08355d1f203beaee6e6a8869505f4,AndroidOS,http://w.sandbox.mkhoj.com/showad.asm?,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d5624c7f869504a65986278f6b7921726aa08355d1f203beaee6e6a8869505f4,AndroidOS,http://api.airpush.com/320x350.jpg,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+13792ea5da63cc800e9c1cb1944d2ed66dedc2a2dfa940dbcd8828aa47c8b6ea,a,http://ad.leadboltads.net/show_app_wall?section_id=198581919,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+13792ea5da63cc800e9c1cb1944d2ed66dedc2a2dfa940dbcd8828aa47c8b6ea,a,http://a.admob.com/f0?,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+13792ea5da63cc800e9c1cb1944d2ed66dedc2a2dfa940dbcd8828aa47c8b6ea,a,http://api.airpush.com/320x350.jpg,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+13792ea5da63cc800e9c1cb1944d2ed66dedc2a2dfa940dbcd8828aa47c8b6ea,a,http://api.airpush.com/api.php,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+13792ea5da63cc800e9c1cb1944d2ed66dedc2a2dfa940dbcd8828aa47c8b6ea,a,http://api.airpush.com/model/user/getappinfo.php?packageName=,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+13792ea5da63cc800e9c1cb1944d2ed66dedc2a2dfa940dbcd8828aa47c8b6ea,a,http://api.airpush.com/redirect.php?market=,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+13792ea5da63cc800e9c1cb1944d2ed66dedc2a2dfa940dbcd8828aa47c8b6ea,a,http://api.airpush.com/testicon.php,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+13792ea5da63cc800e9c1cb1944d2ed66dedc2a2dfa940dbcd8828aa47c8b6ea,a,http://api.airpush.com/testmsg2.php,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+849ed093a737a2ec02968f739510b45c60deb418afcc21ef76f1195820288297,Imlog,http://192.168.0.192/api/v2/uuid/generate,True,False,not_c2,not_c2,Opus single review
+849ed093a737a2ec02968f739510b45c60deb418afcc21ef76f1195820288297,Imlog,http://file1.eoemarket.com/eoe/apps/alipay/mobile_sp.apk,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+849ed093a737a2ec02968f739510b45c60deb418afcc21ef76f1195820288297,Imlog,http://sdk.eoemarket.com/libs/apps/check_version,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+849ed093a737a2ec02968f739510b45c60deb418afcc21ef76f1195820288297,Imlog,http://sdk.eoemarket.com/libs/apps/feedback,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+849ed093a737a2ec02968f739510b45c60deb418afcc21ef76f1195820288297,Imlog,http://sdk.eoemarket.com/libs/apps/msg,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+849ed093a737a2ec02968f739510b45c60deb418afcc21ef76f1195820288297,Imlog,http://sdk.eoemarket.com/libs/logger/device,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+849ed093a737a2ec02968f739510b45c60deb418afcc21ef76f1195820288297,Imlog,http://sdk.eoemarket.com/libs/logger/receive_file,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+849ed093a737a2ec02968f739510b45c60deb418afcc21ef76f1195820288297,Imlog,http://sdk.eoemarket.com/libs/payments/order,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+80ae30136ea55e936c66cd61cbf1de428d8d20d76fec06c1e4c0217472e6e089,KungFu,http://ads.wapx.cn/action/,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+80ae30136ea55e936c66cd61cbf1de428d8d20d76fec06c1e4c0217472e6e089,KungFu,http://ads.wapx.cn/action/user_info,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+80ae30136ea55e936c66cd61cbf1de428d8d20d76fec06c1e4c0217472e6e089,KungFu,http://app.wapx.cn/action/,True,False,not_c2,c2,Opus single review
+80ae30136ea55e936c66cd61cbf1de428d8d20d76fec06c1e4c0217472e6e089,KungFu,http://app.wapx.cn/action/account/award?,True,False,not_c2,c2,Opus single review
+80ae30136ea55e936c66cd61cbf1de428d8d20d76fec06c1e4c0217472e6e089,KungFu,http://app.wapx.cn/action/account/getinfo?,True,False,not_c2,c2,Opus single review
+80ae30136ea55e936c66cd61cbf1de428d8d20d76fec06c1e4c0217472e6e089,KungFu,http://app.wapx.cn/action/account/offerlist?,True,False,not_c2,c2,Opus single review
+80ae30136ea55e936c66cd61cbf1de428d8d20d76fec06c1e4c0217472e6e089,KungFu,http://app.wapx.cn/action/account/ownslist?,True,False,not_c2,c2,Opus single review
+80ae30136ea55e936c66cd61cbf1de428d8d20d76fec06c1e4c0217472e6e089,KungFu,http://app.wapx.cn/action/account/spend?,True,False,not_c2,c2,Opus single review
+75b06872276a85812c28398d125938fc420fa84774576ea8221592db612cb1b2,AndroidOS,http://media.admob.com/sdk-core-v40.js,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+75b06872276a85812c28398d125938fc420fa84774576ea8221592db612cb1b2,AndroidOS,http://api.airpush.com/320x350.jpg,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+75b06872276a85812c28398d125938fc420fa84774576ea8221592db612cb1b2,AndroidOS,http://api.airpush.com/api.php,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+75b06872276a85812c28398d125938fc420fa84774576ea8221592db612cb1b2,AndroidOS,http://api.airpush.com/model/user/getappinfo.php?packageName=,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+75b06872276a85812c28398d125938fc420fa84774576ea8221592db612cb1b2,AndroidOS,http://api.airpush.com/redirect.php?market=,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+75b06872276a85812c28398d125938fc420fa84774576ea8221592db612cb1b2,AndroidOS,http://api.airpush.com/testicon.php,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+75b06872276a85812c28398d125938fc420fa84774576ea8221592db612cb1b2,AndroidOS,http://api.airpush.com/testmsg2.php,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+75b06872276a85812c28398d125938fc420fa84774576ea8221592db612cb1b2,AndroidOS,http://api.airpush.com/v2/api.php,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+000086eb3bd03827407aef16d67de013d4242d9910b0fc74bb77f8be486a1156,Adware,http://www.appbrain.com/info/sdk,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+000086eb3bd03827407aef16d67de013d4242d9910b0fc74bb77f8be486a1156,Adware,http://applift-a.apptornado.com,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+000086eb3bd03827407aef16d67de013d4242d9910b0fc74bb77f8be486a1156,Adware,"http://applift-a.apptornado.com,http://applift-b.apptornado.com",True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+000086eb3bd03827407aef16d67de013d4242d9910b0fc74bb77f8be486a1156,Adware,"http://sdk.appbrain.com,http://sdk-b.apptornado.com",True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+000086eb3bd03827407aef16d67de013d4242d9910b0fc74bb77f8be486a1156,Adware,http://www.banota.info/,False,False,not_c2,not_c2,Opus single review
+000086eb3bd03827407aef16d67de013d4242d9910b0fc74bb77f8be486a1156,Adware,http://www.dalo3a.info/,False,False,not_c2,not_c2,Opus single review
+000086eb3bd03827407aef16d67de013d4242d9910b0fc74bb77f8be486a1156,Adware,http://www.memoapps.info/,False,False,not_c2,not_c2,Opus single review
+000086eb3bd03827407aef16d67de013d4242d9910b0fc74bb77f8be486a1156,Adware,http://www.memoapps.info/?cat=16,False,False,not_c2,not_c2,Opus single review
+00009c58545b6b6fa22f5c2be900abb1b4029acf7ac57196d97fd1c0298886e2,Jiagu,http://trafficapp.autonavi.com:8888/RouteStatusService/Tbt/EtaTrafficUpdate.do?,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009c58545b6b6fa22f5c2be900abb1b4029acf7ac57196d97fd1c0298886e2,Jiagu,http://trafficapp.autonavi.com:8888/RouteStatusService/forward/CloudRouteCalc.do?Vers=2.5.2,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009c58545b6b6fa22f5c2be900abb1b4029acf7ac57196d97fd1c0298886e2,Jiagu,http://trafficapp.autonavi.com:8888/RouteStatusService/OffRoute/ReportLog.do?,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009c58545b6b6fa22f5c2be900abb1b4029acf7ac57196d97fd1c0298886e2,Jiagu,http://trafficapp.autonavi.com:8888/RouteStatusService/Handle.do?,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009c58545b6b6fa22f5c2be900abb1b4029acf7ac57196d97fd1c0298886e2,Jiagu,http://trafficapp.autonavi.com:8888/RouteStatusService/vector/cross.do,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009c58545b6b6fa22f5c2be900abb1b4029acf7ac57196d97fd1c0298886e2,Jiagu,http://211.151.71.25:7110/GridCross?,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009c58545b6b6fa22f5c2be900abb1b4029acf7ac57196d97fd1c0298886e2,Jiagu,http://10.19.1.123:9153/cross/,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009c58545b6b6fa22f5c2be900abb1b4029acf7ac57196d97fd1c0298886e2,Jiagu,http://trafficapp.autonavi.com:8888/RouteStatusService/Eta/ReportLog.do?,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,GenericKD,http://www.jivesoftware.com/xmlns/xmpp/properties,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,GenericKD,http://pyyaml.org/wiki/YAMLColonInFlowContext,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,GenericKD,https://h.trace.qq.com/kv,False,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,GenericKD,https://i.gtimg.cn/ams-web/page-performance/page-performance-sdk.min.js,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,GenericKD,https://imgcache.qq.com/qzone/biz/gdt/dev/sdk/cdn/resources/common/SdkNativeAdLogo.png,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,GenericKD,https://mmbiz.qpic.cn/mmbiz_gif,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,GenericKD,https://qzonestyle.gtimg.cn/qzone/biz/gdt/mob/sdk/v2/android01/download.html,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,GenericKD,https://qzonestyle.gtimg.cn/qzone/biz/gdt/mob/sdk/v2/android03/js-release/%s/native.js,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6e3499a5e63209b34ccc787a7ea57953ff5436b51ca4325ea0da4a958f44ea7b,AndroidOS,http://100.69.165.28/agoo/report,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6e3499a5e63209b34ccc787a7ea57953ff5436b51ca4325ea0da4a958f44ea7b,AndroidOS,http://100.69.168.33/agoo/report,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6e3499a5e63209b34ccc787a7ea57953ff5436b51ca4325ea0da4a958f44ea7b,AndroidOS,http://agoodm.m.taobao.com/agoo/report,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6e3499a5e63209b34ccc787a7ea57953ff5436b51ca4325ea0da4a958f44ea7b,AndroidOS,http://agoodm.wapa.taobao.com/agoo/report,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6e3499a5e63209b34ccc787a7ea57953ff5436b51ca4325ea0da4a958f44ea7b,AndroidOS,http://ip-api.com/json,True,False,not_c2,not_c2,Opus single review
+6e3499a5e63209b34ccc787a7ea57953ff5436b51ca4325ea0da4a958f44ea7b,AndroidOS,http://mobilegw-1-64.test.alipay.net/mgw.htm,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6e3499a5e63209b34ccc787a7ea57953ff5436b51ca4325ea0da4a958f44ea7b,AndroidOS,http://mobilegw.aaa.alipay.net/mgw.htm,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6e3499a5e63209b34ccc787a7ea57953ff5436b51ca4325ea0da4a958f44ea7b,AndroidOS,http://mobilegw.stable.alipay.net/mgw.htm,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+ddc10ee44c7b3320e0cc2f951043bc3289de25e95bad25f315b709d14155963f,FaceNiff,http://faceniff.ponury.net/buy.php?ID=,True,False,not_c2,c2,Opus single review
+ddc10ee44c7b3320e0cc2f951043bc3289de25e95bad25f315b709d14155963f,FaceNiff,http://faceniff.ponury.net/,False,False,not_c2,not_c2,Opus single review
+ddc10ee44c7b3320e0cc2f951043bc3289de25e95bad25f315b709d14155963f,FaceNiff,amazon.de,False,True,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+ddc10ee44c7b3320e0cc2f951043bc3289de25e95bad25f315b709d14155963f,FaceNiff,blogger.com,False,True,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+ddc10ee44c7b3320e0cc2f951043bc3289de25e95bad25f315b709d14155963f,FaceNiff,meinvz.net,False,True,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+ddc10ee44c7b3320e0cc2f951043bc3289de25e95bad25f315b709d14155963f,FaceNiff,myspace.com,False,True,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+ddc10ee44c7b3320e0cc2f951043bc3289de25e95bad25f315b709d14155963f,FaceNiff,studivz.net,False,True,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+ddc10ee44c7b3320e0cc2f951043bc3289de25e95bad25f315b709d14155963f,FaceNiff,tuenti.com,False,True,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+ddabe5999dbc9ffbc8b804a7ea6bb61415bc88e346b2d2c0d53bfff9dcc88d32,GenericKD,https://login.imgcache.qq.com/ptlogin/static/qzsjump.html?,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+ddabe5999dbc9ffbc8b804a7ea6bb61415bc88e346b2d2c0d53bfff9dcc88d32,GenericKD,http://10.221.16.82/scanQrcode/notice/,True,False,not_c2,not_c2,Opus single review
+ddabe5999dbc9ffbc8b804a7ea6bb61415bc88e346b2d2c0d53bfff9dcc88d32,GenericKD,http://117.78.27.103:5006,False,False,not_c2,not_c2,Opus single review
+ddabe5999dbc9ffbc8b804a7ea6bb61415bc88e346b2d2c0d53bfff9dcc88d32,GenericKD,http://122.112.239.32:5006/BD_TEST_100M,True,False,not_c2,not_c2,Opus single review
+ddabe5999dbc9ffbc8b804a7ea6bb61415bc88e346b2d2c0d53bfff9dcc88d32,GenericKD,http://122.112.239.32:5006/v1/delaytestservers,True,False,not_c2,not_c2,Opus single review
+ddabe5999dbc9ffbc8b804a7ea6bb61415bc88e346b2d2c0d53bfff9dcc88d32,GenericKD,http://42.99.34.129/qos-api/getToken?appid=,True,False,not_c2,not_c2,Opus single review
+ddabe5999dbc9ffbc8b804a7ea6bb61415bc88e346b2d2c0d53bfff9dcc88d32,GenericKD,http://47.112.113.131:81/Author/PhoneAuthor/?,True,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+ddabe5999dbc9ffbc8b804a7ea6bb61415bc88e346b2d2c0d53bfff9dcc88d32,GenericKD,http://android.bugly.qq.com/rqd/async,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,AndroidOS,http://www.jivesoftware.com/xmlns/xmpp/properties,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,AndroidOS,https://gist.github.com/andaag/b05ab66ed0f06167d6e0,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,AndroidOS,https://gist.github.com/cypressious/91c4fb1455470d803a602838dfcd5774,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,AndroidOS,https://gist.github.com/jankovd/891d96f476f7a9ce24e2,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,AndroidOS,https://gist.github.com/jankovd/a210460b814c04d500eb12025902d60d,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,AndroidOS,https://gist.github.com/pyricau/4df64341cc978a7de414,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,AndroidOS,http://api.weibo.cn/2/sdk/login,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,AndroidOS,http://appsupport.qq.com/cgi-bin/appstage/mstats_batch_report,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4dc2d4c59ca4e06b852ccbec728009a2a7a7e1e3f6cee65588d4d376b7f14a2d,FakeApp,http://android.heyzap.com/mobile/track_sdk_event,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4dc2d4c59ca4e06b852ccbec728009a2a7a7e1e3f6cee65588d4d376b7f14a2d,FakeApp,http://api.externalip.net/ip/,False,False,not_c2,not_c2,Opus single review
+4dc2d4c59ca4e06b852ccbec728009a2a7a7e1e3f6cee65588d4d376b7f14a2d,FakeApp,http://my.mobfox.com/request.php,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4dc2d4c59ca4e06b852ccbec728009a2a7a7e1e3f6cee65588d4d376b7f14a2d,FakeApp,http://sdkstatic.heyzap.com/mobile_web_views/sdk/prompt_heyzap_install/,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4dc2d4c59ca4e06b852ccbec728009a2a7a7e1e3f6cee65588d4d376b7f14a2d,FakeApp,http://sdkstatic.heyzap.com/mobile_web_views/sdk/prompt_heyzap_install/android/,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4dc2d4c59ca4e06b852ccbec728009a2a7a7e1e3f6cee65588d4d376b7f14a2d,FakeApp,http://www.android-supermarket.com/error.html,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4dc2d4c59ca4e06b852ccbec728009a2a7a7e1e3f6cee65588d4d376b7f14a2d,FakeApp,http://www.winimage.com/zLibDll,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4dc2d4c59ca4e06b852ccbec728009a2a7a7e1e3f6cee65588d4d376b7f14a2d,FakeApp,http://www.droidsettings.com/,False,False,not_c2,not_c2,Opus single review
+bfd3204c603ef403a2f9bcc172a368764b7b87e7d72e3dfd1d3dfb53f77215ad,SendPay,http://api.go108.cn/client/trace/end/Client:,True,False,c2,c2,"council (3 Opus reviewers, majority)"
+bfd3204c603ef403a2f9bcc172a368764b7b87e7d72e3dfd1d3dfb53f77215ad,SendPay,http://api.go108.cn/client/trace/start/Client:,True,False,c2,c2,"council (3 Opus reviewers, majority)"
+bfd3204c603ef403a2f9bcc172a368764b7b87e7d72e3dfd1d3dfb53f77215ad,SendPay,http://api.go108.cn/client/xml/check_update/*/p:,False,False,not_c2,not_c2,Opus single review
+bfd3204c603ef403a2f9bcc172a368764b7b87e7d72e3dfd1d3dfb53f77215ad,SendPay,http://d.wiyun.com/adv/d,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+bfd3204c603ef403a2f9bcc172a368764b7b87e7d72e3dfd1d3dfb53f77215ad,SendPay,http://d.wiyun.com/adv/s?,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+bfd3204c603ef403a2f9bcc172a368764b7b87e7d72e3dfd1d3dfb53f77215ad,SendPay,http://www.go108.com.cn/mobile/Client/apk/iching.apk,True,False,not_c2,not_c2,Opus single review
+bfd3204c603ef403a2f9bcc172a368764b7b87e7d72e3dfd1d3dfb53f77215ad,SendPay,http://www.go108.com.cn/mobile/Client/apk/imoney.apk,True,False,not_c2,not_c2,Opus single review
+bfd3204c603ef403a2f9bcc172a368764b7b87e7d72e3dfd1d3dfb53f77215ad,SendPay,http://www.go108.com.cn/mobile/Client/apk/lic.apk,True,False,not_c2,not_c2,Opus single review
+050d91cde706f7c981f90878dbd50d92038caeedd38852a10e018e57f188e79b,Hqwar,http://tizen.org/system/model_name,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+050d91cde706f7c981f90878dbd50d92038caeedd38852a10e018e57f188e79b,Hqwar,http://tizen.org/feature/platform.version,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+050d91cde706f7c981f90878dbd50d92038caeedd38852a10e018e57f188e79b,Hqwar,https://docs.tradplusad.com/docs/tradplussdk_android_doc_v6/android_faq,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+050d91cde706f7c981f90878dbd50d92038caeedd38852a10e018e57f188e79b,Hqwar,https://mlc.atlassian.net/browse/SDK-1385,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+050d91cde706f7c981f90878dbd50d92038caeedd38852a10e018e57f188e79b,Hqwar,https://cdn-f.adsmoloco.com/moloco-cdn/privacy.html,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+050d91cde706f7c981f90878dbd50d92038caeedd38852a10e018e57f188e79b,Hqwar,https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2670&q=80,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+050d91cde706f7c981f90878dbd50d92038caeedd38852a10e018e57f188e79b,Hqwar,https://appassets.androidplatform.net,False,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+050d91cde706f7c981f90878dbd50d92038caeedd38852a10e018e57f188e79b,Hqwar,l.nxt,False,False,not_c2,not_c2,Opus single review
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,GenericKD,http://www.jivesoftware.com/xmlns/xmpp/properties,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,GenericKD,http://10.50.23.170:6543/MobileAnalytics,True,False,not_c2,not_c2,Opus single review
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,GenericKD,http://agent.com/app/flow,True,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,GenericKD,http://agent.com/app/stat,True,False,not_c2,not_c2,Opus single review
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,GenericKD,http://agent.com/micra/state/server,True,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,GenericKD,107.155.52.31,False,True,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,GenericKD,47.241.174.254,False,True,not_c2,not_c2,Opus single review
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,GenericKD,47.241.56.51,False,True,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+e9ef2d3002897f11e041e64863d47a4affbfdc5216f860fab51ae51447a5e23a,Dougalek,http://depot.bulks.jp/get53.php,True,False,c2,c2,Opus single review
+e9ef2d3002897f11e041e64863d47a4affbfdc5216f860fab51ae51447a5e23a,Dougalek,http://depot.bulks.jp/movie/movie53.mp4,True,False,c2,c2,Opus single review
+65ac82b8d756a548760f16e1c8671197716f5b7b1bdfb72f1adce34e0aec4824,BaseBridge,http://wap.soso.com/s.q?sid=AWKJZhXTgzS5EsioLv0OqyIF&g_ut=2&type=download&st=hot&btypeen=%20&btypech=%20&mtype=%20&ptype=%20&ptypedis=%20&key=%E6%8E%8C%E9%A2%86,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a1e9f466900002ef2efba2e1b95178421d28d64635b1c78791c3a6c8159c7be4,GinMaster,http://10.0.0.172/,False,False,not_c2,not_c2,Opus single review
+a1e9f466900002ef2efba2e1b95178421d28d64635b1c78791c3a6c8159c7be4,GinMaster,http://10.0.0.172:80,False,False,not_c2,not_c2,Opus single review
+b8ed964e21a6f480dccb593f85854b835f0693472c5857d52af3efa5a4cc244b,KungFu,http://r2.adwo.com/ad,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+b8ed964e21a6f480dccb593f85854b835f0693472c5857d52af3efa5a4cc244b,KungFu,http://r2.adwo.com/adfs,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+b8ed964e21a6f480dccb593f85854b835f0693472c5857d52af3efa5a4cc244b,KungFu,http://www.adwo.com,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+21c91c4cb01c7fd286dc8fa6122f6c43a5227677ffbe3566aa37204cd9e494fe,AndroidOS,nfck.loseyourip.com,False,True,unclear,unclear,"council (3 Opus reviewers, majority)"
+e847ffd29dca357027e2fb59eeb5abbce395ea1c819113c3a4e07c5839a7bded,BaseBridge,http://mobile.91.com/soft/Android/search/1_5_0_0_,True,False,not_c2,not_c2,Opus single review
+21ea92178eccae3f448345dcab84d98f21a6b32ea412265d858665973874b5df,FakeInst,http://wapxload.ru/rules/,True,False,not_c2,not_c2,Opus single review
+21ea92178eccae3f448345dcab84d98f21a6b32ea412265d858665973874b5df,FakeInst,http://wb-help.com/,False,False,not_c2,not_c2,Opus single review
+21ea92178eccae3f448345dcab84d98f21a6b32ea412265d858665973874b5df,FakeInst,operaloadportal.ru,False,True,not_c2,not_c2,Opus single review
+0526cff3ebb1fbfa493cf982fcba85409ae692157b25f9046469576bf58e8c4d,FakeTimer,http://erotte.com/check.php?id=,True,False,c2,c2,Opus single review
+0526cff3ebb1fbfa493cf982fcba85409ae692157b25f9046469576bf58e8c4d,FakeTimer,http://erotte.com/rgst5.php?gpsx=,True,False,c2,c2,Opus single review
+0526cff3ebb1fbfa493cf982fcba85409ae692157b25f9046469576bf58e8c4d,FakeTimer,http://erotte.com/send.php?a_id=,True,False,c2,c2,Opus single review
+562c92478e7cf5790e6bd8d706c51d9178ea1bd58537575f03edbbb427f54fc9,DroidKungFu,http://r2.adwo.com/ad,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+562c92478e7cf5790e6bd8d706c51d9178ea1bd58537575f03edbbb427f54fc9,DroidKungFu,http://www.adwo.com,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+8e39fb18e8acb2e4fc4bcd7db2efc320f5ec84100e8ba870fd24dd13a6584277,Agent,http://200.9.154.125:3030/installation,True,False,unclear,unclear,"council (3 Opus reviewers, majority)"
+8e39fb18e8acb2e4fc4bcd7db2efc320f5ec84100e8ba870fd24dd13a6584277,Agent,https://ipinfo.io/country,True,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+8e39fb18e8acb2e4fc4bcd7db2efc320f5ec84100e8ba870fd24dd13a6584277,Agent,2.6.4.8,False,False,not_c2,not_c2,Opus single review
+8e39fb18e8acb2e4fc4bcd7db2efc320f5ec84100e8ba870fd24dd13a6584277,Agent,8.6.4.8,False,False,not_c2,not_c2,Opus single review
+8e39fb18e8acb2e4fc4bcd7db2efc320f5ec84100e8ba870fd24dd13a6584277,Agent,3.7.5.9,False,False,not_c2,not_c2,Opus single review
+8e39fb18e8acb2e4fc4bcd7db2efc320f5ec84100e8ba870fd24dd13a6584277,Agent,200.9.154.125,False,False,unclear,unclear,"council (3 Opus reviewers, majority)"
+8e39fb18e8acb2e4fc4bcd7db2efc320f5ec84100e8ba870fd24dd13a6584277,Agent,r.it,False,False,not_c2,not_c2,Opus single review
+8e39fb18e8acb2e4fc4bcd7db2efc320f5ec84100e8ba870fd24dd13a6584277,Agent,4x.ml,False,False,not_c2,not_c2,Opus single review
+9c1cc79b801e8d632bdb73517588e9e7626cf22643263f038c20cc42dfd0f922,SpyMax,https://customersite.pages.dev/,False,False,not_c2,unclear,"council (3 Opus reviewers, majority)"
+9c1cc79b801e8d632bdb73517588e9e7626cf22643263f038c20cc42dfd0f922,SpyMax,wemoro4384-36454.portmap.host,False,False,c2,c2,Opus single review
+9c1cc79b801e8d632bdb73517588e9e7626cf22643263f038c20cc42dfd0f922,SpyMax,telegram.org,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+9c1cc79b801e8d632bdb73517588e9e7626cf22643263f038c20cc42dfd0f922,SpyMax,ecvozaucthkqdrcdpqdzdjtmuxuydjxfixunhkhbdxayrnbrsy2.fisyhcdejdycifrvsmharihhyfxgquolprxazzjxmczfiylgdl5.daterec,False,True,not_c2,not_c2,Opus single review
+d4b3fa551ff6282287ea8d30b2860a55198f0a8c76cf20ea27bba95113628f69,Stiniter,dangpao.com,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009ae5a877e56bb367d919f4393414bb49ffef94c84ae122f8c85a9ad522c3,Jiagu,bugly.qq.com,False,True,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009ae5a877e56bb367d919f4393414bb49ffef94c84ae122f8c85a9ad522c3,Jiagu,upload.ffmpeg.org,False,True,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009ae5a877e56bb367d919f4393414bb49ffef94c84ae122f8c85a9ad522c3,Jiagu,ffmpeg.org,False,True,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+00009ae5a877e56bb367d919f4393414bb49ffef94c84ae122f8c85a9ad522c3,Jiagu,cipher.m.taobao.com,False,True,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+97936d7873348f905d119dd9399261374aae494296e1b5fb3df521ef3cc76405,SpyMax,clipartmax.com,False,False,not_c2,not_c2,Opus single review
+97936d7873348f905d119dd9399261374aae494296e1b5fb3df521ef3cc76405,SpyMax,telegram.org,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+97936d7873348f905d119dd9399261374aae494296e1b5fb3df521ef3cc76405,SpyMax,ttxjwgufnyngkzawfubjkjorxxabsgsrkdfkbeiyakchqgvlym2.nuukgzlebtcdtcdzsmpxvyigvealhmtgwkwytwwjoblghgrcyx5.daterec,False,True,not_c2,not_c2,Opus single review
+0a394ec6d7c750349a54d4893b83df31072900e804ce4845dcae763348c2e187,Opfake,http://sms24.net/.,False,False,not_c2,not_c2,Opus single review
+0a394ec6d7c750349a54d4893b83df31072900e804ce4845dcae763348c2e187,Opfake,http://sms24.net/,False,False,not_c2,not_c2,Opus single review
+0a394ec6d7c750349a54d4893b83df31072900e804ce4845dcae763348c2e187,Opfake,rebillme.net,False,True,c2,c2,Opus single review
+3c81526bcb801d7dcfaea7f379528471d745a36e3c1bdc41877b4bed34b5dce6,AndroidOS,nfck.loseyourip.com,False,True,unclear,unclear,"council (3 Opus reviewers, majority)"
+0400c00cbcc6834ade203f8d515f5932972a3861256a9a7ca0a46638eec2a83e,Gen,https://onlytik.com/,False,False,unclear,unclear,"council (3 Opus reviewers, majority)"
+3504d9f2a2fdf021a382be4e2603acbdb5550ac2ddf26f62da1c2227b1f7f400,GenericKD,https://cdn.photoroom.com/v1/assets-cached.jpg?path=%s,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000764713b286cfe7e8e76c7038c92312977712d9c5a86d504be54f3c1d025a,FakeInst,http://m-001.net/i/,False,False,c2,c2,Opus single review
+0000764713b286cfe7e8e76c7038c92312977712d9c5a86d504be54f3c1d025a,FakeInst,http://m-001.net/index.php,True,False,c2,c2,Opus single review
+022c88f2397b59ef6394db385163b1ed44c5a4b720f667ca3b91983b04f89433,Opfake,http://sbhelp.ru/,False,False,not_c2,not_c2,Opus single review
+022c88f2397b59ef6394db385163b1ed44c5a4b720f667ca3b91983b04f89433,Opfake,rebillme.net,False,True,c2,c2,Opus single review
+ea342fa78264a135f081e3c2be4c50b8f03c1a3b314910c89a42da98b98c7ebd,MobileTx,http://mobile.tx.com.cn:8081/client/ahref.do,True,False,c2,c2,Opus single review
+ea342fa78264a135f081e3c2be4c50b8f03c1a3b314910c89a42da98b98c7ebd,MobileTx,http://mobile.tx.com.cn:8081/client/reg.do,True,False,c2,c2,Opus single review
+1370ba86f4c12ff1a8a0dd987b2be79a6ed13f7765e05b9711c544a7a2f288ea,Banker,2.6.4.8,False,False,not_c2,not_c2,Opus single review
+1370ba86f4c12ff1a8a0dd987b2be79a6ed13f7765e05b9711c544a7a2f288ea,Banker,http://144.76.188.74,False,False,unclear,unclear,"council (3 Opus reviewers, majority)"
+1370ba86f4c12ff1a8a0dd987b2be79a6ed13f7765e05b9711c544a7a2f288ea,Banker,4x.ml,False,False,not_c2,not_c2,Opus single review
+1370ba86f4c12ff1a8a0dd987b2be79a6ed13f7765e05b9711c544a7a2f288ea,Banker,lj.hlaf,False,False,not_c2,not_c2,Opus single review
+1370ba86f4c12ff1a8a0dd987b2be79a6ed13f7765e05b9711c544a7a2f288ea,Banker,tbtd.dt,False,False,not_c2,not_c2,Opus single review
+1370ba86f4c12ff1a8a0dd987b2be79a6ed13f7765e05b9711c544a7a2f288ea,Banker,itbtd.dtbtd,False,False,not_c2,not_c2,Opus single review
+1370ba86f4c12ff1a8a0dd987b2be79a6ed13f7765e05b9711c544a7a2f288ea,Banker,nftd.jt,False,False,not_c2,not_c2,Opus single review
+1370ba86f4c12ff1a8a0dd987b2be79a6ed13f7765e05b9711c544a7a2f288ea,Banker,tbtd.dtcte,False,False,not_c2,not_c2,Opus single review
+752f3cacdad6753d4c02bb8e40ef3e0990b55466c18a7b80ec6fa7b9706e40ab,Andr/NGate-G,nfck.loseyourip.com,False,True,unclear,unclear,"council (3 Opus reviewers, majority)"
+c699d9b9896d4842c16e418bdff5d7d18c99a102da111880fa455fc1a39bba5a,DroidDream,http://clk,False,False,not_c2,not_c2,Opus single review
+c699d9b9896d4842c16e418bdff5d7d18c99a102da111880fa455fc1a39bba5a,DroidDream,http://a.admob.com/f0?,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+c699d9b9896d4842c16e418bdff5d7d18c99a102da111880fa455fc1a39bba5a,DroidDream,http://googleads.g.doubleclick.net/aclk,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+c699d9b9896d4842c16e418bdff5d7d18c99a102da111880fa455fc1a39bba5a,DroidDream,http://www.googleadservices.com/pagead/aclk,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+c699d9b9896d4842c16e418bdff5d7d18c99a102da111880fa455fc1a39bba5a,DroidDream,http://c.admob.com,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+c699d9b9896d4842c16e418bdff5d7d18c99a102da111880fa455fc1a39bba5a,DroidDream,http://googleads.g.doubleclick.net,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+c699d9b9896d4842c16e418bdff5d7d18c99a102da111880fa455fc1a39bba5a,DroidDream,admob.com,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+8fdca3a8808a792abaabd8a49985555ae321357f6cc0326e6182fe50f55c6118,Hacktool,http://penetrate.underdev.org/s/thomson.service.php?id=,True,False,not_c2,not_c2,Opus single review
+8fdca3a8808a792abaabd8a49985555ae321357f6cc0326e6182fe50f55c6118,Hacktool,http://public.underdev.org/thomson.zip,True,False,not_c2,not_c2,Opus single review
+8fdca3a8808a792abaabd8a49985555ae321357f6cc0326e6182fe50f55c6118,Hacktool,http://underdev.org/penetrate/,True,False,not_c2,not_c2,Opus single review
+8fdca3a8808a792abaabd8a49985555ae321357f6cc0326e6182fe50f55c6118,Hacktool,http://underdev.org/penetrate/thomson-dictionaries,True,False,not_c2,not_c2,Opus single review
+6acc850988883adc4a5129ea711f3f176815e4eb210ecc9f8db643d15ca9c8d9,Iconosys,http://blackflyday.com/new/,False,False,not_c2,not_c2,Opus single review
+6acc850988883adc4a5129ea711f3f176815e4eb210ecc9f8db643d15ca9c8d9,Iconosys,http://smsreplier.net/smsreply/buzzgeodata.php,True,False,c2,c2,Opus single review
+6acc850988883adc4a5129ea711f3f176815e4eb210ecc9f8db643d15ca9c8d9,Iconosys,http://smsreplier.net/smsreply/regandwelcome.php,True,False,c2,c2,Opus single review
+6acc850988883adc4a5129ea711f3f176815e4eb210ecc9f8db643d15ca9c8d9,Iconosys,http://smsreplier.net/santa/nyterms.html,True,False,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6acc850988883adc4a5129ea711f3f176815e4eb210ecc9f8db643d15ca9c8d9,Iconosys,http://shamrock.iconosys.com,False,False,not_c2,not_c2,Opus single review
+6acc850988883adc4a5129ea711f3f176815e4eb210ecc9f8db643d15ca9c8d9,Iconosys,rocketmail.com,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6acc850988883adc4a5129ea711f3f176815e4eb210ecc9f8db643d15ca9c8d9,Iconosys,eng.drivereply.us,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+f0356bb27b8a1a1774dd7106fbe9a85802de8df1f0b3ad9d7c874ae6dc3d9242,GinMaster,sina.com,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+f0356bb27b8a1a1774dd7106fbe9a85802de8df1f0b3ad9d7c874ae6dc3d9242,GinMaster,http://a.admob.com/f0?,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+f0356bb27b8a1a1774dd7106fbe9a85802de8df1f0b3ad9d7c874ae6dc3d9242,GinMaster,http://api.admob.com/v1/pubcode/android_sdk_emulator_notice,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+f0356bb27b8a1a1774dd7106fbe9a85802de8df1f0b3ad9d7c874ae6dc3d9242,GinMaster,http://mm.admob.com/static/android/canvas.html,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+f0356bb27b8a1a1774dd7106fbe9a85802de8df1f0b3ad9d7c874ae6dc3d9242,GinMaster,http://mm.admob.com/static/android/i18n/20100527,False,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+f0356bb27b8a1a1774dd7106fbe9a85802de8df1f0b3ad9d7c874ae6dc3d9242,GinMaster,http://r.admob.com/ad_source.php,False,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+f0356bb27b8a1a1774dd7106fbe9a85802de8df1f0b3ad9d7c874ae6dc3d9242,GinMaster,admob.com,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+f0356bb27b8a1a1774dd7106fbe9a85802de8df1f0b3ad9d7c874ae6dc3d9242,GinMaster,www.admob.com,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4067054f202cc8e87557915783d4468b54985c5cc7b0b57df98ffbb106475196,AndroidOS,https://crashlogs.whatsapp.net/wa_clb_data,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4067054f202cc8e87557915783d4468b54985c5cc7b0b57df98ffbb106475196,AndroidOS,https://static.whatsapp.net/sticker?img=,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4067054f202cc8e87557915783d4468b54985c5cc7b0b57df98ffbb106475196,AndroidOS,https://www.cielo.com.br/contrato-de-credenciamento-consolidado/,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4067054f202cc8e87557915783d4468b54985c5cc7b0b57df98ffbb106475196,AndroidOS,https://www.cielo.com.br/termos-fb-pay,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+4067054f202cc8e87557915783d4468b54985c5cc7b0b57df98ffbb106475196,AndroidOS,2.21.2.6,False,True,not_c2,not_c2,Opus single review
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,AndroidOS,http://154.216.20.57:3434,False,False,unclear,unclear,"council (3 Opus reviewers, majority)"
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,AndroidOS,https://developer.android.google.cn/reference/android/Manifest.permission?hl=zh_cn#PROCESS_OUTGOING_CALLS,True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,AndroidOS,2.6.4.8,False,False,not_c2,not_c2,Opus single review
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,AndroidOS,tq.kt,False,False,not_c2,not_c2,Opus single review
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,AndroidOS,lltm.sti,False,False,not_c2,not_c2,Opus single review
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,AndroidOS,lptq.ktr,False,False,not_c2,not_c2,Opus single review
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,AndroidOS,lvtu.ktp,False,False,not_c2,not_c2,Opus single review
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,AndroidOS,1ys.ykqak,False,False,not_c2,not_c2,Opus single review
+a1ba273a24f92e4936005f0f7c5b895e07d974b11516bcad50d6077bf3a8f868,Kmin,"http://su.5k3g.com/portal/m/c5/0.ashx?r=C25F6C,1660003814493&ie=350026062609166&is=460026062609177&p=&m=&nt2=20110407174050&T=0&tp=2",True,False,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a1ba273a24f92e4936005f0f7c5b895e07d974b11516bcad50d6077bf3a8f868,Kmin,http://www.5j5l.com/ThemeDowner/91pandahome2.apk,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a1ba273a24f92e4936005f0f7c5b895e07d974b11516bcad50d6077bf3a8f868,Kmin,http://soft.sj.91.com/pandadesk/,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a1ba273a24f92e4936005f0f7c5b895e07d974b11516bcad50d6077bf3a8f868,Kmin,http://mmsc.vnet.mobi,False,False,not_c2,not_c2,Opus single review
+a1ba273a24f92e4936005f0f7c5b895e07d974b11516bcad50d6077bf3a8f868,Kmin,jujoy.5y3g.com,False,True,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a1ba273a24f92e4936005f0f7c5b895e07d974b11516bcad50d6077bf3a8f868,Kmin,transit.5j5w.com,False,True,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+a1ba273a24f92e4936005f0f7c5b895e07d974b11516bcad50d6077bf3a8f868,Kmin,transit.5kzk.com,False,True,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+33d2ea973f861bb7c46397c4e0f9aedc37ef10fb8ab2f4090f35a335d86ef0b2,SpyMax,https://api.telegram.org/bot,False,False,c2,c2,Opus single review
+33d2ea973f861bb7c46397c4e0f9aedc37ef10fb8ab2f4090f35a335d86ef0b2,SpyMax,clipartmax.com,False,False,not_c2,not_c2,Opus single review
+33d2ea973f861bb7c46397c4e0f9aedc37ef10fb8ab2f4090f35a335d86ef0b2,SpyMax,telegram.org,False,True,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+33d2ea973f861bb7c46397c4e0f9aedc37ef10fb8ab2f4090f35a335d86ef0b2,SpyMax,poporo.com,False,True,not_c2,not_c2,Opus single review
+33d2ea973f861bb7c46397c4e0f9aedc37ef10fb8ab2f4090f35a335d86ef0b2,SpyMax,qdqnckphnskpoklnucahafazzeueiinkgelekbdwndgdqmgone2.mcjbwtlrfhvmkotvgmvbvblyuyskoqhhkxzifcmvivzbmjruts5.daterec,False,True,not_c2,not_c2,Opus single review
+d7233e269b529198362c29b5f8a15f09e7e4e282c8e35eb68b45b57978f63dd2,KungFu,http://ad.gongfu-android.com:7500/ad/nadp.php?v=1.3&id=,True,False,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d7233e269b529198362c29b5f8a15f09e7e4e282c8e35eb68b45b57978f63dd2,KungFu,http://ad.gongfu-android.com:7500/ad/nadp.php?v=1.3&id=all,True,False,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d7233e269b529198362c29b5f8a15f09e7e4e282c8e35eb68b45b57978f63dd2,KungFu,http://ad.gongfu-android.com:7500/ad/nweb.php?v=1.3&u=,True,False,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d7233e269b529198362c29b5f8a15f09e7e4e282c8e35eb68b45b57978f63dd2,KungFu,http://amob.acs86.com/a.htm?pv=1&sp=,True,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d7233e269b529198362c29b5f8a15f09e7e4e282c8e35eb68b45b57978f63dd2,KungFu,http://cast.ra.imocha.com/p/?pid=,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d7233e269b529198362c29b5f8a15f09e7e4e282c8e35eb68b45b57978f63dd2,KungFu,http://e.domob.cn/report,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+d7233e269b529198362c29b5f8a15f09e7e4e282c8e35eb68b45b57978f63dd2,KungFu,http://proxy.youdraw.cn/api/proxy,True,False,not_c2,c2,Opus single review
+d7233e269b529198362c29b5f8a15f09e7e4e282c8e35eb68b45b57978f63dd2,KungFu,http://r.domob.cn/a/,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000c26310f1042ba3c2755a44addd13d1befb90ee1041b47585529eb3757c07,Adware,http://app.taotobo.com/app.aspx,True,False,unclear,unclear,"council (3 Opus reviewers, majority)"
+0000c26310f1042ba3c2755a44addd13d1befb90ee1041b47585529eb3757c07,Adware,http://mamedev.emulab.it/clrmamepro/,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+0000c26310f1042ba3c2755a44addd13d1befb90ee1041b47585529eb3757c07,Adware,app.taotobo.com,False,False,unclear,unclear,"council (3 Opus reviewers, majority)"
+0000c26310f1042ba3c2755a44addd13d1befb90ee1041b47585529eb3757c07,Adware,app.aspx,False,False,not_c2,not_c2,Opus single review
+0000c26310f1042ba3c2755a44addd13d1befb90ee1041b47585529eb3757c07,Adware,tendril.co.uk,False,True,unclear,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+b439f642007bd707ac806ba3f71e7b2a022e261fbd9b5dd3882afd8664db98c4,Imlog,http://log.ysler.com/api/,False,False,not_c2,not_c2,Opus single review
+b439f642007bd707ac806ba3f71e7b2a022e261fbd9b5dd3882afd8664db98c4,Imlog,http://log.ysler.com/api/wallpapers/log/action_log?typee=,True,False,not_c2,not_c2,Opus single review
+b439f642007bd707ac806ba3f71e7b2a022e261fbd9b5dd3882afd8664db98c4,Imlog,http://wp.ysler.com/android/wallpapers/v3/photo/share/,True,False,not_c2,not_c2,Opus single review
+b439f642007bd707ac806ba3f71e7b2a022e261fbd9b5dd3882afd8664db98c4,Imlog,http://wp.ysler.com/android/wallpapers/v3/subject/,True,False,not_c2,not_c2,Opus single review
+b439f642007bd707ac806ba3f71e7b2a022e261fbd9b5dd3882afd8664db98c4,Imlog,http://wp.ysler.com/api/,False,False,not_c2,c2,Opus single review
+b439f642007bd707ac806ba3f71e7b2a022e261fbd9b5dd3882afd8664db98c4,Imlog,http://wp.ysler.com/api/wallpapers/log/device_info?ss=ss,True,False,not_c2,not_c2,"council (3 Opus reviewers, majority)"
+b439f642007bd707ac806ba3f71e7b2a022e261fbd9b5dd3882afd8664db98c4,Imlog,http://wp.ysler.com/api/wallpapers/photos/feedback?id=,True,False,not_c2,c2,Opus single review
+b439f642007bd707ac806ba3f71e7b2a022e261fbd9b5dd3882afd8664db98c4,Imlog,ysler.com,False,True,not_c2,c2,Opus single review
+00696116790f5c398de19e9184da0b32ac011bc30e9c18e14ca8ffd2c3dec7b8,FakeInst,http://depositmobi.com/.,False,False,not_c2,not_c2,Opus single review
+00696116790f5c398de19e9184da0b32ac011bc30e9c18e14ca8ffd2c3dec7b8,FakeInst,http://android-java.ru/engine/download.php?id=6,True,False,unclear,c2,"council (3 Opus reviewers, majority)"
+00696116790f5c398de19e9184da0b32ac011bc30e9c18e14ca8ffd2c3dec7b8,FakeInst,Http://depositmobi.com/,False,False,not_c2,not_c2,Opus single review
+00696116790f5c398de19e9184da0b32ac011bc30e9c18e14ca8ffd2c3dec7b8,FakeInst,http://depositmobi.com/,False,False,not_c2,not_c2,Opus single review
+e73eb273f49908baedb2a79a07198d3f9e903b795c2594bbea5c8e2841e8729b,FakeInst,http://androids-market.ru/register/,True,False,c2,c2,Opus single review
+e73eb273f49908baedb2a79a07198d3f9e903b795c2594bbea5c8e2841e8729b,FakeInst,http://androids-market.ru/unregister/,True,False,c2,c2,Opus single review
+e73eb273f49908baedb2a79a07198d3f9e903b795c2594bbea5c8e2841e8729b,FakeInst,http://depositmobi.com/.,False,False,not_c2,not_c2,Opus single review
+e73eb273f49908baedb2a79a07198d3f9e903b795c2594bbea5c8e2841e8729b,FakeInst,http://myppc.ru/engine/download.php?id=14279,True,False,unclear,c2,"council (3 Opus reviewers, majority)"
+e73eb273f49908baedb2a79a07198d3f9e903b795c2594bbea5c8e2841e8729b,FakeInst,Http://depositmobi.com/,False,False,not_c2,not_c2,Opus single review
+e73eb273f49908baedb2a79a07198d3f9e903b795c2594bbea5c8e2841e8729b,FakeInst,http://depositmobi.com/,False,False,not_c2,not_c2,Opus single review
+33d27a5f6b07557021fc4c7959bef4c0e7ee79cc3991e7e213de976b60af1147,Typstu,http://www.pixeltrack66.com/mt/w264y234c4z2y2/&subid1=inapp,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+33d27a5f6b07557021fc4c7959bef4c0e7ee79cc3991e7e213de976b60af1147,Typstu,http://www.pixeltrack66.com/mt/w264y234d4z2y2/&subid1=inapp,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+33d27a5f6b07557021fc4c7959bef4c0e7ee79cc3991e7e213de976b60af1147,Typstu,http://www.pixeltrack66.com/mt/w264y234e4z2y2/&subid1=inapp,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+33d27a5f6b07557021fc4c7959bef4c0e7ee79cc3991e7e213de976b60af1147,Typstu,http://www.pixeltrack66.com/mt/w264y234f4z2y2/&subid1=inapp,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+33d27a5f6b07557021fc4c7959bef4c0e7ee79cc3991e7e213de976b60af1147,Typstu,http://www.typ3studios.com/android_notifier/notifier.php?,True,False,c2,c2,"council (3 Opus reviewers, majority)"
+33d27a5f6b07557021fc4c7959bef4c0e7ee79cc3991e7e213de976b60af1147,Typstu,http://www.typ3studios.com/android_notifier/notifier.php?install=1&appId=1&pixelHash=,True,False,c2,c2,Opus single review
+352e2e2b57138099966a3a558f9eb3d6a88c27fa6d401f767b36e5cf3440f06a,FakeInst,http://waply.ru/contacts.php,True,False,c2,c2,Opus single review
+352e2e2b57138099966a3a558f9eb3d6a88c27fa6d401f767b36e5cf3440f06a,FakeInst,http://androids-market.ru/register/,True,False,c2,c2,Opus single review
+352e2e2b57138099966a3a558f9eb3d6a88c27fa6d401f767b36e5cf3440f06a,FakeInst,http://androids-market.ru/unregister/,True,False,c2,c2,Opus single review
+352e2e2b57138099966a3a558f9eb3d6a88c27fa6d401f767b36e5cf3440f06a,FakeInst,http://waply.ru/.,False,False,c2,c2,Opus single review
+352e2e2b57138099966a3a558f9eb3d6a88c27fa6d401f767b36e5cf3440f06a,FakeInst,http://updating-droids.ru/land_market/files/adobe_flash.apk,True,False,unclear,c2,"council (3 Opus reviewers, majority)"
+352e2e2b57138099966a3a558f9eb3d6a88c27fa6d401f767b36e5cf3440f06a,FakeInst,Http://waply.ru/,False,False,c2,c2,Opus single review
+352e2e2b57138099966a3a558f9eb3d6a88c27fa6d401f767b36e5cf3440f06a,FakeInst,http://waply.ru/,False,False,c2,c2,Opus single review
+ecfebfbbc574d926d4158b40472c6b088a48bf99eb69217218f6c76d912ff993,FakeInst,http://depositmobi.com/.,False,False,not_c2,not_c2,Opus single review
+ecfebfbbc574d926d4158b40472c6b088a48bf99eb69217218f6c76d912ff993,FakeInst,http://android-phones.ru/wp-content/apk/dJ_1.55.apk,True,False,not_c2,not_c2,Opus single review
+ecfebfbbc574d926d4158b40472c6b088a48bf99eb69217218f6c76d912ff993,FakeInst,Http://depositmobi.com/,False,False,not_c2,not_c2,Opus single review
+ecfebfbbc574d926d4158b40472c6b088a48bf99eb69217218f6c76d912ff993,FakeInst,http://depositmobi.com/,False,False,not_c2,not_c2,Opus single review
+f9cad7c0218f34015aaf37f29a51832e1c23038ada5fc49064227d2dfb7f1e43,Gen,http://depositmobi.com/.,False,False,not_c2,not_c2,Opus single review
+f9cad7c0218f34015aaf37f29a51832e1c23038ada5fc49064227d2dfb7f1e43,Gen,http://androides-os.com/engine/download.php?id=41,True,False,unclear,c2,"council (3 Opus reviewers, majority)"
+f9cad7c0218f34015aaf37f29a51832e1c23038ada5fc49064227d2dfb7f1e43,Gen,Http://depositmobi.com/,False,False,not_c2,not_c2,Opus single review
+f9cad7c0218f34015aaf37f29a51832e1c23038ada5fc49064227d2dfb7f1e43,Gen,http://depositmobi.com/,False,False,not_c2,not_c2,Opus single review
+e07e7771124f0c5a9a7342e072e27a9cbad6e5ab4bf7fb6b85fc8f4e4495e652,KungFu,http://ad.gongfu-android.com:7500/ad/nadp.php?v=1&id=all,True,False,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+e07e7771124f0c5a9a7342e072e27a9cbad6e5ab4bf7fb6b85fc8f4e4495e652,KungFu,http://ad.gongfu-android.com:7500/ad/nadp.php?v=1.1&id=,True,False,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+e07e7771124f0c5a9a7342e072e27a9cbad6e5ab4bf7fb6b85fc8f4e4495e652,KungFu,http://ad.gongfu-android.com:7500/ad/nweb.php?v=1.1&u=,True,False,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+e07e7771124f0c5a9a7342e072e27a9cbad6e5ab4bf7fb6b85fc8f4e4495e652,KungFu,http://cast.ra.imocha.com/p/?pid=,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+e07e7771124f0c5a9a7342e072e27a9cbad6e5ab4bf7fb6b85fc8f4e4495e652,KungFu,http://e.domob.cn/report,True,False,not_c2,unclear,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+e07e7771124f0c5a9a7342e072e27a9cbad6e5ab4bf7fb6b85fc8f4e4495e652,KungFu,http://proxy.youdraw.cn/api/proxy,True,False,not_c2,c2,Opus single review
+e07e7771124f0c5a9a7342e072e27a9cbad6e5ab4bf7fb6b85fc8f4e4495e652,KungFu,http://r.domob.cn/a/,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+e07e7771124f0c5a9a7342e072e27a9cbad6e5ab4bf7fb6b85fc8f4e4495e652,KungFu,http://r2.adwo.com/ad,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6832234c4eae7a57be4f68271b7eecb056c4cd8352c67d2273d676208118871d,FakeDoc,http://battery-updates-android.net/home/hop/com.symantec.mobilesecurity,True,False,unclear,c2,"council (3 Opus reviewers, majority)"
+6832234c4eae7a57be4f68271b7eecb056c4cd8352c67d2273d676208118871d,FakeDoc,http://battery-updates-android.net/home/search,True,False,not_c2,not_c2,Opus single review
+6832234c4eae7a57be4f68271b7eecb056c4cd8352c67d2273d676208118871d,FakeDoc,http://moba.rsigma.com/Localytics/Upload/%s,False,False,not_c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6832234c4eae7a57be4f68271b7eecb056c4cd8352c67d2273d676208118871d,FakeDoc,http://privacy-policy.truste.com/certified-policy/mobile/app/en/omnimetro_androidbatterydoctor.com,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6832234c4eae7a57be4f68271b7eecb056c4cd8352c67d2273d676208118871d,FakeDoc,http://request.airpopt.net/network/poll/{id}/{mcc}/{mnc}/{locale},True,False,c2,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6832234c4eae7a57be4f68271b7eecb056c4cd8352c67d2273d676208118871d,FakeDoc,http://sigma.sgadtracker.com/Event/Put/,False,False,unclear,c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6832234c4eae7a57be4f68271b7eecb056c4cd8352c67d2273d676208118871d,FakeDoc,http://www.androiddoctor.com/help,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
+6832234c4eae7a57be4f68271b7eecb056c4cd8352c67d2273d676208118871d,FakeDoc,https://bugsense.appspot.com/api/errors,True,False,not_c2,not_c2,"council2 (3 Opus reviewers, majority; replaces Sonnet label)"
