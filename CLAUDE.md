@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Read first
+
+Before any work, read `PROJECT_STATUS.md` at the repo root. It holds the current status, open items, and a change log. After every change to the repo, update it and add a change-log entry with the before and after state and the revert step.
+
 Coding standards live in `AGENTS.md` (minimal diffs, explicit names, no silent failures). Follow it.
 
 ## Commands
