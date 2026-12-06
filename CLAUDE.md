@@ -9,7 +9,7 @@ Coding standards live in `AGENTS.md` (minimal diffs, explicit names, no silent f
 The local Windows interpreter is `.venv/Scripts/python.exe`; the system `python` has no pytest. Install deps with `pip install -r requirements-lock.txt` (pinned).
 
 ```bash
-# Backend tests (CI runs tests/ on Python 3.10)
+# Backend tests (CI runs tests/ on Python 3.15)
 .venv/Scripts/python.exe -m pytest tests/ -q
 .venv/Scripts/python.exe -m pytest tests/test_cli.py -q                  # one file
 .venv/Scripts/python.exe -m pytest tests/test_cli.py::test_name -q       # one test
