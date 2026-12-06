@@ -575,7 +575,16 @@ BENIGN_DOMAINS = {
     "airtable.com", "qrserver.com", "ocr.space",
     # Android library author websites (embedded in library metadata)
     "mikepenz.com",
+    # Developer docs, open-source projects and public consumer sites seen as false C2s
+    "flutter.dev", "dart.io", "termux.dev", "wiki.termux.com", "unifiedpush.org",
+    "dagger.dev", "openmoji.org", "davx5.com", "calendarserver.org", "komoot.io",
+    "reddit.com", "bsky.app", "patreon.com", "paypal.me", "ko-fi.com", "dolby.com",
+    "passmail.com", "openplaceguide.org",
 }
+
+# Public DNS resolvers and loopback/unspecified addresses: never C2 endpoints.
+KNOWN_BENIGN_IPS = {"8.8.8.8", "8.8.4.4", "1.1.1.1", "1.0.0.1", "127.0.0.1", "0.0.0.0"}
+
 
 # TLD-like tokens produced by over-matching URL regex on code fragments.
 # These are not real TLDs and should be rejected during domain validation.
@@ -1090,6 +1099,9 @@ def calculate_c2_confidence(parsed: dict, source_context: str, ip_legitimacy: Op
             return 0.1
     except Exception as exc:
         logger.warning("Suppressed error in calculate_c2_confidence: %s", exc)
+    # Judge the endpoint itself: a known benign domain or resolver is not C2, whatever its URL shape.
+    if (parsed.get("domain") and (_is_benign_domain(parsed["domain"]))) or parsed.get("ip") in KNOWN_BENIGN_IPS:
+        return 0.1
     score = 0.5
 
     # Boost for valid URL structure

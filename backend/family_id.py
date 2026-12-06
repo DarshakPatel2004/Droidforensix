@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
 from analysis.mine_family_knowledge import is_generic_token
+from analysis.step7_llm_assessment import _api_key
 from backend.config import settings
 
 logger = logging.getLogger(__name__)
@@ -2415,8 +2416,8 @@ def _llm_family(result: Dict[str, Any], max_tokens: int = 400) -> Optional[Dict[
         return None
 
     provider = (os.environ.get("LLM_PROVIDER") or settings.LLM_PROVIDER or "auto").lower()
-    nim_api_key = os.environ.get("NVIDIA_NIM_API_KEY")
-    or_api_key = os.environ.get("OPENROUTER_API_KEY")
+    nim_api_key = _api_key("NVIDIA_NIM_API_KEY")
+    or_api_key = _api_key("OPENROUTER_API_KEY")
     use_nvidia = provider == "nvidia" or (provider == "auto" and nim_api_key)
     use_openrouter = provider == "openrouter" or (provider == "auto" and or_api_key and not nim_api_key)
     context = _family_context(result, sample_id=result.get("sample_id") or (result.get("metadata") or {}).get("sha256"))
