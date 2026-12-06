@@ -62,6 +62,13 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-06: Merged PR #27 (review issues 1 to 4)
+
+- Before: `main` at `06b7a4b`. PR #27 open from `feat/review-issues-1-4` (head `414b67e`). CI: `test-backend` and `test-frontend` passed, GitGuardian and Vercel passed, CodeSnif skipped.
+- After: `main` at `56a02f1` (merge commit "Merge pull request #27"). Branch `feat/review-issues-1-4` kept on origin.
+- Revert: `git revert -m 1 56a02f1` on `main` (undoes the merge; the branch commits stay), then push after review.
+- Not checked: the Checks loading view during a live upload, and spacing on every box in the app.
+
 ### 2026-12-06: Review issues 1 to 4 (frontend only)
 
 - Before: no way to clear search or recent samples. Checks loading view used a radar graphic and gave no per-step progress. `.card` had no padding, so headings and text sat on the borders. Permissions table existed only in git history (last render: `0e0ea8c`, removed in `8fc314d`).
