@@ -62,6 +62,12 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-06: Merged PR #26 into main
+
+- Before: `main` at `ae1bb86`. PR #26 open, checks passing (test-backend, test-frontend, GitGuardian, Vercel).
+- After: `main` at `e866600` (merge commit "Merge pull request #26"). Branch `docs/project-status` kept on origin. `PROJECT_STATUS.md` and the `CLAUDE.md` "Read first" section are now on `main`.
+- Revert: `git revert -m 1 e866600` on `main` (undoes the merge; the branch commits stay), then push after review.
+
 ### 2026-12-06: Added GitHub CLI folder to the user PATH
 
 - Before: `C:\Program Files\GitHub CLI` not on the user PATH; `gh` only ran by full path.
