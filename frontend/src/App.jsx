@@ -52,6 +52,26 @@ const OPEN_DURING_ANALYSIS = new Set(['analysis'])
  * HTTP status codes that should NOT be retried (client errors).
  */
 const NO_RETRY_STATUSES = new Set([400, 413, 422, 429])
+// Clearing work hides samples in this browser only. The backend keeps every analysis.
+const CLEARED_SAMPLES_KEY = 'droidforensix:cleared-samples'
+
+function readClearedSampleIds() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CLEARED_SAMPLES_KEY) || '[]')
+    return new Set(Array.isArray(parsed) ? parsed : [])
+  } catch (err) {
+    console.warn('Could not read the cleared samples list; showing all samples.', err)
+    return new Set()
+  }
+}
+
+function writeClearedSampleIds(ids) {
+  try {
+    localStorage.setItem(CLEARED_SAMPLES_KEY, JSON.stringify([...ids]))
+  } catch (err) {
+    console.warn('Could not save the cleared samples list; the clear will not survive a reload.', err)
+  }
+}
 
 /**
  * HTTP status codes that should show a retrying message.
@@ -104,6 +124,7 @@ function analysisReducer(state, action) {
       return {
         sampleId: null,
         status: null,
+        currentStep: null,
         progress: 0,
         eta: null,
         startTime: null,
@@ -133,6 +154,12 @@ function analysisReducer(state, action) {
         llmVerifications: {},
         error: null,
         errorType: null,
+      }
+
+    case 'STEP_STARTED':
+      return {
+        ...state,
+        currentStep: { number: action.payload.step_number, name: action.payload.step_name },
       }
 
     case 'STEP_COMPLETED': {
@@ -224,6 +251,8 @@ function AppInner() {
   const { addToast } = useToast()
   const [activeTab, setActiveTab] = useState('upload')
   const [samples, setSamples] = useState([])
+  const [clearedSampleIds, setClearedSampleIds] = useState(readClearedSampleIds)
+  const visibleSamples = samples.filter((s) => !clearedSampleIds.has(s.sha256))
   const [selectedSample, setSelectedSample] = useState(null)
   // Ids of the sample on screen. WebSocket events for any other sample are dropped (audit F-04).
   const selectedIdsRef = useRef([])
@@ -392,7 +421,9 @@ function AppInner() {
 
     switch (event_type) {
       case 'pong':
+        break
       case 'step_started':
+        dispatch({ type: 'STEP_STARTED', payload: data })
         break
       case 'analysis_started':
         dispatch({ type: 'ANALYSIS_STARTED', payload: data })
@@ -568,6 +599,13 @@ function AppInner() {
 
         dispatch({ type: 'RESET' })
         setSamples(prev => [newSample, ...prev])
+        // A fresh upload of a previously cleared file should show again.
+        if (clearedSampleIds.has(data.sha256)) {
+          const next = new Set(clearedSampleIds)
+          next.delete(data.sha256)
+          writeClearedSampleIds(next)
+          setClearedSampleIds(next)
+        }
         setSelectedSample(newSample)
         setActiveTab('analysis')
 
@@ -626,7 +664,7 @@ function AppInner() {
 
       throw new Error(errorMsg, { cause: error })
     }
-  }, [analyzeUpload, addToast])
+  }, [analyzeUpload, addToast, clearedSampleIds])
 
   /**
    * Retry loop with exponential backoff (Phase 4).
@@ -766,6 +804,14 @@ function AppInner() {
     }
   }
 
+  const clearWork = () => {
+    const next = new Set(clearedSampleIds)
+    samples.forEach((s) => { if (s.sha256) next.add(s.sha256) })
+    writeClearedSampleIds(next)
+    setClearedSampleIds(next)
+    addToast('Sample list cleared. Analyses are still on the backend.', 'info')
+  }
+
   const selectSampleTab = (tab) => {
     setActiveTab(tab)
     const id = selectedSample?.sha256 || selectedSample?.sampleId
@@ -777,7 +823,7 @@ function AppInner() {
     <div className="workbench">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SampleList
-          samples={samples}
+          samples={visibleSamples}
           selectedId={selectedSample?.sha256 || selectedSample?.sampleId}
           backendReady={backendReady}
           onUpload={() => { setSelectedSample(null); setActiveTab('upload'); navigate('/') }}
@@ -796,7 +842,8 @@ function AppInner() {
               <div className="workspace-grid">
                 <UploadPanel
                   onUpload={handleUpload}
-                  samples={samples}
+                  samples={visibleSamples}
+                  onClearSamples={clearWork}
                   onSelectSample={handleSelectSample}
                   retryState={retryState}
                   retryAttempt={retryAttempt}
@@ -810,7 +857,7 @@ function AppInner() {
                   </div>
                   <SampleSearch
                     apiUrl={API_URL}
-                    samples={samples}
+                    samples={visibleSamples}
                     onSelect={handleSelectSample}
                   />
                 </div>

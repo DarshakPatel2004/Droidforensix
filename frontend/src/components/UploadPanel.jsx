@@ -58,6 +58,7 @@ function validateMagicBytes(file) {
 export default function UploadPanel({
   onUpload,
   samples,
+  onClearSamples,
   onSelectSample,
   retryState,
   retryAttempt,
@@ -335,6 +336,9 @@ export default function UploadPanel({
             <div className="card-header">
               <h3>Recent Samples</h3>
               <span className="sample-count">{samples.length}</span>
+              <button type="button" className="sample-clear-btn" onClick={onClearSamples}>
+                Clear
+              </button>
             </div>
             <div className="samples-list">
               {samples.map((sample, idx) => (

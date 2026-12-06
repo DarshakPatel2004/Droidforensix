@@ -62,6 +62,29 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-06: Review issues 1 to 4 (frontend only)
+
+- Before: no way to clear search or recent samples. Checks loading view used a radar graphic and gave no per-step progress. `.card` had no padding, so headings and text sat on the borders. Permissions table existed only in git history (last render: `0e0ea8c`, removed in `8fc314d`).
+- After:
+  1. Clear buttons on the search box and on Recent Samples. Clearing hides samples in this browser only (localStorage key `droidforensix:cleared-samples`); backend analyses are kept. A new upload of a cleared file shows again.
+  2. Checks loading view redone: running-step headline, progress bar with sheen, 18-step tracker driven by `step_started` events (new `STEP_STARTED` reducer case), ETA, KPI cards. Radar removed. Respects reduced motion.
+  3. `.card` now has padding (`--space-md` / `--space-lg`); the upload panel zeroes it. Not checked on every box in the app.
+  4. Permissions view restored from `0e0ea8c` as a tab in Investigation, with a "Why flagged" column and red-tinted dangerous rows. The flag is the protection level, not a malware verdict.
+- Revert: `git checkout -- frontend/src` restores the tracked files. Delete `frontend/src/components/tabs/PermissionsTab.jsx` and `frontend/__tests__/PermissionsTab.test.jsx`. `git show 0e0ea8c:frontend/src/components/tabs/PermissionsTab.jsx` gives the restored version.
+- Checked: `npx eslint src` clean; `npx vitest run` 31 files, 178 tests pass. Visually checked upload page, Attribution, Investigation > Permissions. Not checked: the live Checks loading view during a real upload, and the spacing on every box.
+
+### 2026-12-06: Stopped backend and frontend
+
+- Before: backend on 8000 (PID 20908 under reloader 13440), frontend on 5173 (PID 24088).
+- After: both stopped; ports 8000 and 5173 free. Ollama left running on 11434. No repo files changed.
+- Revert: start them again with `.venv/Scripts/python.exe -m backend.main` and `cd frontend && npm run dev`.
+
+### 2026-12-06: Started backend and frontend; logs in scratch_*.log
+
+- Before: ports 8000 and 5173 free. Ollama running on 11434 (qwen2.5:7b-instruct). Old `scratch_backend*.log` and `scratch_frontend*.log` held earlier run output.
+- After: backend (`python -m backend.main`) on 127.0.0.1:8000, frontend (`npm run dev`) on localhost:5173. Logs overwritten: `scratch_backend.log`, `scratch_backend_err.log`, `scratch_frontend.log`, `scratch_frontend_err.log`. Startup showed no errors or tracebacks; `/docs`, the frontend root and Ollama all returned 200. No repo files changed.
+- Revert: stop both servers (kill the PIDs on ports 8000 and 5173). The old log contents are not recoverable.
+
 ### 2026-12-06: qwen2.5:7b-instruct installed in D:\Models; mistral removed
 
 - Before: mistral (4.4 GB) in `D:\Models`. qwen not installed. `OLLAMA_MODELS` user variable was empty, and the earlier `D:\Ollama\models` value was my change.
