@@ -62,12 +62,18 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-06: Added GitHub CLI folder to the user PATH
+
+- Before: `C:\Program Files\GitHub CLI` not on the user PATH; `gh` only ran by full path.
+- After: folder appended to the user-scope PATH (Windows environment variable, not in the repo). Takes effect in newly started terminals. Verified in the registry value only; not yet confirmed in a fresh terminal.
+- Revert: remove the `C:\Program Files\GitHub CLI` entry from the user PATH, e.g. via System Properties > Environment Variables, or in PowerShell: `[Environment]::SetEnvironmentVariable('Path', (([Environment]::GetEnvironmentVariable('Path','User') -split ';' | Where-Object { $_ -ne 'C:\Program Files\GitHub CLI' }) -join ';'), 'User')`.
+
 ### 2026-12-06: Pushed branch and opened PR #26
 
 - Before: `docs/project-status` local only, at `41c9762`.
 - After: pushed to `origin/docs/project-status`. PR #26 open against `main`: https://github.com/DarshakPatel2004/Droidforensix/pull/26. Not merged.
 - Revert: close PR #26 without merging, then `git push origin --delete docs/project-status`. To undo locally, `git checkout main && git branch -D docs/project-status`.
-- Note: `gh` is at `C:\Program Files\GitHub CLI\gh.exe` and is not on the shell PATH.
+- Note: `gh` is at `C:\Program Files\GitHub CLI\gh.exe`. Its folder was added to the user PATH afterwards (see the entry above).
 
 ### 2026-12-06: Committed status file and read-first pointer
 
