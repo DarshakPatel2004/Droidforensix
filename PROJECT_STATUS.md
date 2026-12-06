@@ -62,6 +62,12 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-06: Committed status file and read-first pointer
+
+- Before: `main` at `ae1bb86`. `PROJECT_STATUS.md` and the `CLAUDE.md` edit uncommitted.
+- After: branch `docs/project-status` at `d06ba22` (commit "docs: add PROJECT_STATUS.md as the first-read status and change log"). Not pushed. Repo-local git identity set to the user's GitHub noreply address.
+- Revert: `git checkout main && git branch -D docs/project-status` to drop the branch. To keep the branch but undo the commit, `git reset --hard ae1bb86` while on that branch.
+
 Entry format:
 
 - **YYYY-MM-DD: short description**
