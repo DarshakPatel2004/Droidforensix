@@ -62,6 +62,14 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-06: qwen2.5:7b-instruct installed in D:\Models; mistral removed
+
+- Before: mistral (4.4 GB) in `D:\Models`. qwen not installed. `OLLAMA_MODELS` user variable was empty, and the earlier `D:\Ollama\models` value was my change.
+- After: qwen2.5:7b-instruct (4.7 GB) installed in `D:\Models` and tested (answers "ok"). mistral removed with `ollama rm`. `OLLAMA_MODELS` user variable set to `D:\Models`. Ollama server running.
+- Revert: the qwen model can be removed with `ollama rm qwen2.5:7b-instruct`. Mistral can be restored with `ollama pull mistral:7b-instruct-q4_K_M` (re-download; the blobs were deleted). `OLLAMA_MODELS` can be reset to empty to use the default store.
+- Leftover: `D:\Ollama\` staging copy (about 4.5 GB, duplicate of qwen weights). Its removal was blocked by a protected-path guard. Delete it manually once the backend is confirmed working.
+- Correction: the "stalled" download reported earlier was not stalled. 4,466 MB is the full model in MiB units.
+
 ### 2026-12-06: Started and stopped local servers; Ollama model store moved to D:
 
 - Before: no servers running. `.env` sets `OLLAMA_MODEL=qwen2.5:7b-instruct`, not installed. Installed Ollama model: `mistral:7b-instruct-q4_K_M` (C: store). Backend logged 404 "model not found" on every family-ID call.
