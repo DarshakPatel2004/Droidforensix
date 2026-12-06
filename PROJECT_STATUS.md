@@ -62,6 +62,13 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-06: Started and stopped local servers; Ollama model store moved to D:
+
+- Before: no servers running. `.env` sets `OLLAMA_MODEL=qwen2.5:7b-instruct`, not installed. Installed Ollama model: `mistral:7b-instruct-q4_K_M` (C: store). Backend logged 404 "model not found" on every family-ID call.
+- After: all servers stopped; ports 8000, 5173, 11434 free. User-scope env var `OLLAMA_MODELS=D:\Ollama\models` set. Partial qwen download (about 4.4 GB) in `D:\Ollama\models\blobs`, incomplete, stalled. Mistral still in the C: store, but not visible now that the server uses D:. `.env` and the repo are unchanged.
+- Revert: remove the `OLLAMA_MODELS` user env var (`[Environment]::SetEnvironmentVariable('OLLAMA_MODELS', $null, 'User')`) to go back to the C: store. Delete `D:\Ollama\` to discard the partial download. Mistral was never removed.
+- Not done: qwen not installed; mistral not removed; the user's request to remove the old model is still open.
+
 ### 2026-12-06: Merged PR #26 into main
 
 - Before: `main` at `ae1bb86`. PR #26 open, checks passing (test-backend, test-frontend, GitGuardian, Vercel).
