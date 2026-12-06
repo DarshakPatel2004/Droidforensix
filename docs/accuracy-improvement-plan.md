@@ -129,6 +129,12 @@ Remaining misses: `Opfake/FakeInstaller/FakeChrome` (opaque obfuscation, 0 stati
 
 ## 3. Phase 1 — Quick Wins (1–2 weeks)
 
+**Status (checked 2026-11-03 against the code):**
+- **3.1 C2 junk filter:** largely done. Mono `.cc` names, pseudo-TLDs, and the analytics and ad sets are already filtered. `ytimg.com` and `assoc-amazon.com` are still missing from `BENIGN_DOMAINS`. The Change 1a list is **not** to be applied as written: adding `cc` to the junk TLDs would drop real `.cc` C2 domains.
+- **3.2 Permission scoring:** done. `backend/core/androguard_analyzer.py` `calculate_risk` uses the behavior groups and counts high-risk permissions at 0.5 each, not 2.
+- **3.3 ROC threshold calibration:** not started. `evaluation/sweep_threshold.py` does not exist.
+- **3.4 KB tuning:** not started.
+
 **Goal:** +8-12% benign precision, +3-5% family accuracy, no model retrain.
 
 ### 3.1 Close C2 Junk Filter
