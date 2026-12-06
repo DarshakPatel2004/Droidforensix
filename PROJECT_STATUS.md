@@ -62,6 +62,13 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-06: Pushed branch and opened PR #26
+
+- Before: `docs/project-status` local only, at `41c9762`.
+- After: pushed to `origin/docs/project-status`. PR #26 open against `main`: https://github.com/DarshakPatel2004/Droidforensix/pull/26. Not merged.
+- Revert: close PR #26 without merging, then `git push origin --delete docs/project-status`. To undo locally, `git checkout main && git branch -D docs/project-status`.
+- Note: `gh` is at `C:\Program Files\GitHub CLI\gh.exe` and is not on the shell PATH.
+
 ### 2026-12-06: Committed status file and read-first pointer
 
 - Before: `main` at `ae1bb86`. `PROJECT_STATUS.md` and the `CLAUDE.md` edit uncommitted.
