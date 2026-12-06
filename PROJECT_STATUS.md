@@ -1,0 +1,82 @@
+# DroidForensix: project status
+
+Read this first if you are an agent starting work here. It says where the project stands, what is open, and what must not be claimed. It is a snapshot. Verify anything that matters against git and the files it names. Last updated: 2026-12-06.
+
+**Update rule (mandatory):** every change to the repo, its branches, its data, its numbers, or its open items must be recorded here in the same session, as a new entry in the Change log at the bottom. Each entry must let someone revert the change: the commit or branch before, the commit or branch after, and the exact revert step. If you change this file's contents, add a log entry too.
+
+## What the project is
+
+An offline Android APK forensics pipeline. `analysis/` runs 18 steps per APK and writes `pipeline_result.json`. `backend/` (FastAPI) and `frontend/` (React/Vite) only read that output. Family attribution lives in `backend/family_id.py`. Standing rules are in `CLAUDE.md` (commands, architecture) and `AGENTS.md` (coding standards). Follow both.
+
+## Repo state
+
+- **Branch:** `main`, checked out. Its working tree has one untracked folder, `evaluation/gt_relabel/`. It is not ignored and not committed.
+- **Feature branch:** `feat/konfety-circl-enrichment-recovered` holds the konfety-circl enrichment WIP (commit `fa96a48`). It has not been merged. Its status against `main` has not been checked.
+- **Branch sprawl:** about 30 local branches exist, including several `fix/*`, `feat/*` and `chore/*` branches. Their merge status has not been audited. Do not assume a branch is abandoned or merged without checking.
+- **Python:** the project targets Python 3.15. Local interpreter: `.venv/Scripts/python.exe`. CI runs pytest, ruff and `npm run build`.
+
+## Honest numbers (quote these, not headline counts)
+
+From the README's "Honest numbers" section:
+
+| Measure | Result | Caveat |
+|---|---|---|
+| Malware vs. benign, 300-APK holdout | 97.3% (292/300) | Static only. The split is confounded. Not evidence of general accuracy. |
+| Family identification, exact match | 64.2% (226/352) | In-sample. 198 of 352 come from a knowledge base mined from the same ground truth. Leak-free dev baseline 35.5%. Unseen LAMDA families 0/51. |
+| Confirmed genuine C2 | Not measured | The old "2.4%" figure was wrong. Those were heuristic flags, not confirmed C2. |
+
+Ground truth: `ground_truth_all_corrected.csv`.
+
+## Open work
+
+1. **Dev relabel proposal (`evaluation/gt_relabel/`), not applied.** `dev_relabel_impact.txt` shows the proposed dev relabels would move precision from 0.837 to 0.608 (scoreable 119 to 188). Only 1 of 69 relabelled rows is already named correctly by the current matcher. Do not apply these relabels without a decision. The folder is untracked. The build script says to gitignore it or review it before committing.
+2. **C2 gold set (`evaluation/c2_gold/`), human review not done.** The 71-row review queue holds model proposals only, not human-confirmed labels. Labels are provisional. Do not quote C2 accuracy from this set. Details: `evaluation/c2_gold/STATUS.md`.
+3. **Packed samples blocked or deferred** (details in `issues.md`):
+   - Ijiami (Calculator x3): VMProtect-style native code. The emulator oracle stalls with `UC_ERR_EXCEPTION`. Needs Ghidra devirtualisation or a different approach.
+   - Native-keyed (M PARIWAHAN, PNB ONE ACTIVATION): the JNI shim faults on `GetStaticObjectField` (`WRITE_UNMAPPED` at `0xd030910`). Needs heap-backed jclass structs.
+   - ZipCrypto containers (MediaPlayer2, Tubi-inin, Google Video): offline password cracking failed. Likely needs a complainant-supplied password.
+4. **Konfety-circl enrichment:** WIP on its own branch, not merged. Its state needs review before anyone builds on it.
+
+## Do not
+
+- Do not write `ground_truth_all.csv` or `ground_truth_all_corrected.csv` from a script without a review step.
+- Do not quote the 97.3% or 64.2% figures without their caveats.
+- Do not read holdout rows when working on dev-split tooling.
+- Do not copy values from `.env` or `setenv.sh` into code, commits or tests.
+- Do not refactor root-level research scripts or `evaluation/` as part of product work.
+
+## Where to look
+
+- Commands and architecture: `CLAUDE.md`
+- Coding standards: `AGENTS.md`
+- Evaluation method: `evaluation/METHODOLOGY.md`, `evaluation/HOLDOUT_SPLIT.md`
+- Family attribution findings: `evaluation/FAMILY_ATTRIBUTION_FINDINGS.md`
+- Packed-sample blockers: `issues.md`
+- Raw review data: `evaluation_results/`
+
+## Keeping this file current
+
+Update the "Last updated" date and the sections above whenever the repo state, a number, or an open item changes. Keep it short. Link to detail files rather than copying them. Then add a Change log entry.
+
+## Change log
+
+Newest first. Each entry records the state before and after, so any change can be backtracked.
+
+Entry format:
+
+- **YYYY-MM-DD: short description**
+  - Before: branch and commit (e.g. `main` at `ae1bb86`), plus any uncommitted or untracked state.
+  - After: branch and commit, or what is uncommitted.
+  - Revert: the exact command or step that undoes it (e.g. `git checkout <before-branch>`, `git revert <sha>`, `git restore <file>`).
+
+### 2026-12-06: Status file created
+
+- Before: branch `feat/konfety-circl-enrichment-recovered` at `fa96a48`, with `evaluation/gt_relabel/` untracked.
+- After: branch `main` at `ae1bb86`, with `evaluation/gt_relabel/` still untracked. `PROJECT_STATUS.md` created at the repo root, uncommitted.
+- Revert: delete `PROJECT_STATUS.md`. To return to the feature branch, run `git checkout feat/konfety-circl-enrichment-recovered`.
+
+### 2026-12-06: Update rule and change log added
+
+- Before: `PROJECT_STATUS.md` had no update rule or change log.
+- After: update rule, change log, and "read first" note added. `CLAUDE.md` now points agents here (see the "Read first" section in `CLAUDE.md`), uncommitted.
+- Revert: remove the added sections from `PROJECT_STATUS.md`, and remove the "Read first" section from `CLAUDE.md` (`git restore CLAUDE.md` if it is clean, otherwise delete that section by hand).
