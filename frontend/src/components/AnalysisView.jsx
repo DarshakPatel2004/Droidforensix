@@ -40,86 +40,83 @@ const KPICard = memo(({ label, value, icon, color }) => (
 
 KPICard.displayName = 'KPICard'
 
+// Keep in sync with STEP_NAMES in analysis/pipeline.py.
+const PIPELINE_STEP_NAMES = [
+  'APK Extraction', 'String Enumeration', 'Encoding Detection', 'Payload Decoding',
+  'C2 Extraction', 'Threat Chain Correlation', 'Obfuscation Analysis', 'LLM Assessment',
+  'Family Identification', 'Binary Packing Detection', 'String Entropy & Clustering',
+  'Reflective Method Tracing', 'Native ELF Analysis', 'Network Protocol Analysis',
+  'Reflective Permission Correlation', 'Certificate Analysis', 'Family Clustering', 'Threat Synthesis',
+]
+
 /**
- * Memoized Loading State: shows progress bar, ETA, and live metrics.
+ * Memoized Loading State: headline for the running step, progress, a step tracker and live counts.
  */
 const LoadingState = memo(({ analysisState }) => {
-  const { progress, eta } = analysisState
+  const { progress, eta, currentStep, stepTimings = {}, metrics = {} } = analysisState
+  const percent = Math.round(progress || 0)
 
   return (
-    <div className="analysis-loading">
-      <div className="loading-radar">
-        <svg viewBox="0 0 100 100" className="hex-radar">
-          <defs>
-            <linearGradient id="hex-sweep" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="transparent" />
-              <stop offset="45%" stopColor="var(--accent-cyan)" stopOpacity="0.08" />
-              <stop offset="50%" stopColor="var(--accent-cyan)" stopOpacity="0.4" />
-              <stop offset="55%" stopColor="var(--accent-cyan)" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="transparent" />
-            </linearGradient>
-          </defs>
-
-          <polygon points="50 3, 93 26.5, 93 73.5, 50 97, 7 73.5, 7 26.5"
-            fill="none" stroke="var(--accent-cyan)" strokeWidth="1" opacity="0.2" className="hex-ripple" />
-
-          <polygon points="50 18, 78 33, 78 67, 50 82, 22 67, 22 33"
-            fill="none" stroke="var(--accent-cyan)" strokeWidth="1.5" opacity="0.35" className="hex-ripple" style={{ animationDelay: '0.6s' }} />
-
-          <polygon points="50 30, 65 39, 65 61, 50 70, 35 61, 35 39"
-            fill="none" stroke="var(--accent-cyan)" strokeWidth="2" opacity="0.55" className="hex-ripple" style={{ animationDelay: '1.2s' }} />
-
-          <polygon points="50 3, 93 26.5, 93 73.5, 50 97, 7 73.5, 7 26.5"
-            fill="url(#hex-sweep)" className="scan-sweep-hex" />
-
-          <circle cx="50" cy="50" r="5" fill="var(--accent-cyan)" className="center-pulse" />
-        </svg>
-      </div>
-
-      <h2>Static Analysis Running</h2>
-      <p className="loading-status">
-        {eta !== null && eta > 0
-          ? `ETA: ${formatDuration(eta)}`
-          : 'Preparing analysis environment...'}
-      </p>
-
-      <div className="progress-container">
-        <div className="progress-bar-wrapper">
-          <div
-            className="progress-bar-fill"
-            style={{ width: `${progress || 0}%` }}
-          />
+    <section className="analysis-loading" aria-label="Analysis progress">
+      <header className="analysis-loading-head">
+        <div>
+          <p className="analysis-loading-kicker">Static analysis running</p>
+          <h2>{currentStep?.name || 'Preparing analysis environment'}</h2>
         </div>
-        <span className="progress-percent">{Math.round(progress || 0)}%</span>
+        <span className="analysis-loading-eta">
+          {eta !== null && eta > 0 ? `ETA ${formatDuration(eta)}` : 'Estimating time…'}
+        </span>
+      </header>
+
+      <div className="analysis-progress">
+        <div className="analysis-progress-track" role="progressbar" aria-label="Pipeline progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+          <div className="analysis-progress-fill" style={{ width: `${percent}%` }} />
+        </div>
+        <span className="analysis-progress-value">{percent}%</span>
       </div>
+
+      <ol className="analysis-steps">
+        {PIPELINE_STEP_NAMES.map((name, i) => {
+          const number = i + 1
+          const done = name in stepTimings
+          const running = !done && currentStep?.number === number
+          const stateClass = done ? 'is-done' : running ? 'is-running' : ''
+          return (
+            <li key={name} className={`analysis-step ${stateClass}`} aria-current={running ? 'step' : undefined}>
+              <span className="analysis-step-index">{done ? '✓' : number}</span>
+              <span className="analysis-step-label">{name}</span>
+            </li>
+          )
+        })}
+      </ol>
 
       <div className="kpi-strip">
         <KPICard
           label="Encodings"
-          value={analysisState.metrics?.encoding_count || 0}
+          value={metrics.encoding_count || 0}
           icon={<Icon name="lock" size={20} />}
           color="var(--accent-amber)"
         />
         <KPICard
           label="Payloads"
-          value={analysisState.metrics?.payload_count || 0}
+          value={metrics.payload_count || 0}
           icon={<Icon name="file" size={20} />}
           color="var(--accent-rose)"
         />
         <KPICard
           label="C2 Endpoints"
-          value={analysisState.metrics?.c2_count || 0}
+          value={metrics.c2_count || 0}
           icon={<Icon name="globe" size={20} />}
           color="var(--accent-emerald)"
         />
         <KPICard
           label="Threat Chains"
-          value={analysisState.metrics?.threat_chain_count || 0}
+          value={metrics.threat_chain_count || 0}
           icon={<Icon name="chain" size={20} />}
           color="var(--accent-violet)"
         />
       </div>
-    </div>
+    </section>
   )
 })
 

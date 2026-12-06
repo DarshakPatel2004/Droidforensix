@@ -7,6 +7,7 @@ export default function SampleSearch({ onSelect, samples }) {
   const [submitted, setSubmitted] = useState('')
   // /api/samples takes no query parameters, so filter the list we already have.
   const doSearch = useCallback(() => setSubmitted(query.trim().toLowerCase()), [query])
+  const clearSearch = () => { setQuery(''); setSubmitted('') }
   const results = useMemo(() => {
     const all = samples || []
     if (!submitted) return all
@@ -29,6 +30,11 @@ export default function SampleSearch({ onSelect, samples }) {
         <button className="btn-primary sample-search-btn" onClick={doSearch}>
           Search
         </button>
+        {(query || submitted) && (
+          <button type="button" className="sample-clear-btn" onClick={clearSearch}>
+            Clear
+          </button>
+        )}
       </div>
       {results.length > 0 && (
         <div className="sample-search-results">

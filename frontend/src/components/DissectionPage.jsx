@@ -4,12 +4,14 @@ import SmartDissection from './SmartDissection'
 import ClassSourceViewer from './ClassSourceViewer'
 import { DissectionSummaryTab } from './AnalysisView'
 import ManifestView from './ManifestView'
+import PermissionsTab from './tabs/PermissionsTab'
 import StateMessage from './ui/StateMessage'
 
 const VIEWS = [
   { id: 'classes', label: 'Classes' },
   { id: 'summary', label: 'Summary' },
   { id: 'manifest', label: 'Manifest' },
+  { id: 'permissions', label: 'Permissions' },
 ]
 
 export default function DissectionPage({ sample, apiUrl }) {
@@ -61,6 +63,7 @@ export default function DissectionPage({ sample, apiUrl }) {
       )}
       {view === 'summary' && <DissectionSummaryTab sampleId={sampleId} apiUrl={apiUrl} />}
       {view === 'manifest' && <ManifestView sample={sample} apiUrl={apiUrl} />}
+      {view === 'permissions' && <PermissionsTab sampleId={sampleId} apiUrl={apiUrl} />}
       {showSource && (
         <div className="source-overlay">
           <div className="source-overlay-header">
