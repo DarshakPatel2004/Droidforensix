@@ -313,3 +313,6 @@ analysis/family_ml.pkl
 # Dev server output captured by hand; not source
 frontend/dev_err.txt
 frontend/dev_out.txt
+
+# Project status: kept offline (local only, not tracked in git)
+/PROJECT_STATUS.md
