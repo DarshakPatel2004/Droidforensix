@@ -10,7 +10,7 @@ An offline Android APK forensics pipeline. `analysis/` runs 18 steps per APK and
 
 ## Repo state
 
-- **Branch:** `main` at `34c7791` (PR #28 merged, which included PR #27 and the repo-hygiene work), tracking `origin/main`. `evaluation/gt_relabel/` is gitignored and stays local.
+- **Branch:** `main` at `d3d420a` (PR #30 merged; PR #28 and PR #29 were merged before it), tracking `origin/main`. `evaluation/gt_relabel/` is gitignored and stays local.
 - **Feature branch:** `feat/konfety-circl-enrichment-recovered` holds the konfety-circl enrichment WIP (commit `fa96a48`). It has not been merged. Its status against `main` has not been checked.
 - **Branch sprawl:** after the 2026-12-07 cleanup, 9 local branches remain. 7 of them are not merged into `main` and are listed in Open work item 5. Check `git branch --merged main` before assuming any branch is merged or abandoned.
 - **Python:** the project targets Python 3.15. Local interpreter: `.venv/Scripts/python.exe`. CI runs pytest, ruff and `npm run build`.
@@ -69,7 +69,13 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
-### 2026-12-07: Frontend review fixes (uncommitted, branch fix/frontend-review)
+### 2026-12-07: PR #30 merged into main (frontend review fixes)
+
+- Before: `main` at `9bd9a11`. PR #30 open from `fix/frontend-review` at `6751877`, all checks passing (test-backend, test-frontend, GitGuardian, Vercel).
+- After: `main` at `d3d420a` (merge commit "Merge pull request #30"). PR #30 closed as merged. Branch `fix/frontend-review` kept on origin.
+- Revert: `git revert -m 1 d3d420a` on `main`, then push after review.
+
+### 2026-12-07: Frontend review fixes (detail; the work is merged, see the entry above)
 
 - Before: `main` at `9bd9a11`. Frontend: 178 tests passing, lint clean, build ok. `ThreatIntelView` chunk 170 kB, main index 281.6 kB. Backend URL hardcoded in six files. Several errors swallowed silently. Upload progress was random. Map code loaded on every ThreatIntel visit.
 - After (uncommitted, on `fix/frontend-review`), by item from the frontend review:
