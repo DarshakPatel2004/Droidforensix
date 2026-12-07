@@ -8,11 +8,13 @@ export class ApiError extends Error {
   }
 }
 
-const BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+// The one place the backend address comes from. Set VITE_API_URL to change it.
+export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '')
+export const WS_URL = `${API_URL.replace(/^http/, 'ws')}/ws`
 
 function buildUrl(path) {
   if (path.startsWith('http://') || path.startsWith('https://')) return path
-  const base = BASE.replace(/\/+$/, '')
+  const base = API_URL
   const clean = path.replace(/^\/+/, '')
   return `${base}/${clean}`
 }
@@ -29,6 +31,33 @@ export async function apiFetch(path, options = {}) {
     throw new ApiError(res.status, body)
   }
   return res.json()
+}
+
+// fetch() cannot report upload progress, so uploads use XMLHttpRequest. It resolves to a real
+// Response, so callers handle it the same way as fetch(). onProgress receives a fraction 0 to 1.
+export function uploadWithProgress(url, formData, { signal, onProgress } = {}) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('POST', url)
+    xhr.responseType = 'text'
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && onProgress) onProgress(event.loaded / event.total)
+    }
+    xhr.onload = () => {
+      const contentType = xhr.getResponseHeader('Content-Type') || 'application/json'
+      resolve(new Response(xhr.responseText, { status: xhr.status, headers: { 'Content-Type': contentType } }))
+    }
+    xhr.onerror = () => reject(new TypeError('Network error during upload'))
+    xhr.onabort = () => reject(new DOMException('Upload aborted', 'AbortError'))
+    if (signal) {
+      if (signal.aborted) {
+        reject(new DOMException('Upload aborted', 'AbortError'))
+        return
+      }
+      signal.addEventListener('abort', () => xhr.abort(), { once: true })
+    }
+    xhr.send(formData)
+  })
 }
 
 export function apiFetchCached(path, options) {

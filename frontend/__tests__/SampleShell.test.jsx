@@ -4,9 +4,11 @@ import { apiFetch } from '../src/api/client'
 import SampleList from '../src/components/SampleList'
 import SampleHeader from '../src/components/SampleHeader'
 
-vi.mock('../src/api/client', () => ({
-  apiFetch: vi.fn((url) => Promise.resolve(url.endsWith('/attribution') ? { family: 'KungFu', confidence: 0.8 } : { status: 'confirmed' })),
-}))
+vi.mock('../src/api/client', () => {
+  const apiFetch = vi.fn((url) => Promise.resolve(url.endsWith('/attribution') ? { family: 'KungFu', confidence: 0.8 } : { status: 'confirmed' }))
+  // SampleHeader reads attribution through the cache; the mock serves both from one fake.
+  return { apiFetch, apiFetchCached: apiFetch }
+})
 
 const samples = [
   { sha256: 'aaa111', fileName: 'alpha.apk', family: 'KungFu' },

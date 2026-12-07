@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import { API_URL } from '../api/client'
 
 export class ErrorBoundary extends Component {
   constructor(props) {
@@ -15,7 +16,7 @@ export class ErrorBoundary extends Component {
     if (import.meta.env.DEV) {
       console.error('ErrorBoundary caught:', error, errorInfo)
     }
-    fetch('http://localhost:8000/api/log-error', {
+    fetch(`${API_URL}/api/log-error`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -47,7 +48,7 @@ export class ErrorBoundary extends Component {
           <button
             onClick={this.handleReset}
             style={{
-              padding: '8px 20px', backgroundColor: '#1890ff', color: '#fff',
+              padding: '8px 20px', backgroundColor: '#0b6bb3', color: '#fff', // white on this blue is 5.6:1 (AA needs 4.5:1)
               border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '14px',
             }}
           >

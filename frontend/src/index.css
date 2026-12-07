@@ -40,7 +40,7 @@
   --text-soft: #bccbdd;
   --text-nav: #9aa8bb;
   --text-subtle: #6b7f97;
-  --text-dim: #56677c;
+  --text-dim: #7d8ea3; /* 5.5:1 on --bg-card (was #56677c, 3.2:1) */
 
   /* Borders */
   --line: rgba(148, 163, 184, 0.13);

@@ -69,6 +69,28 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
 
+### 2026-12-07: Frontend review fixes (uncommitted, branch fix/frontend-review)
+
+- Before: `main` at `9bd9a11`. Frontend: 178 tests passing, lint clean, build ok. `ThreatIntelView` chunk 170 kB, main index 281.6 kB. Backend URL hardcoded in six files. Several errors swallowed silently. Upload progress was random. Map code loaded on every ThreatIntel visit.
+- After (uncommitted, on `fix/frontend-review`), by item from the frontend review:
+  1. One backend URL: `API_URL` and `WS_URL` exported from `src/api/client.js` (from `VITE_API_URL`). Callers import them. `apiUrl` props kept.
+  2. Errors shown, not swallowed: sample-list load toasts; chain explanation shows an error and retries on next expand; ThreatIntel shows the error with Retry; Permissions shows the reason; SmartDissection shows a notice when obfuscation data fails.
+  3. "View source" no longer sits inside a `role="button"` row; the class name is the keyboard target.
+  4. Investigation and Analysis tabs: arrow-key navigation (`src/components/ui/tabKeys.js`), `aria-controls`, `tabpanel`, roving tabindex.
+  5. Caches cleared on `analysis_complete`; SampleHeader attribution goes through the cache.
+  6. `DissectionSummaryTab` moved to `src/components/DissectionSummaryTab.jsx`. Investigation no longer loads the Analysis view module.
+  7. Leaflet map moved to `src/components/ThreatMap.jsx`, lazy-loaded when geo-IPs exist. ThreatIntel chunk is now 16.6 kB; the map chunk is 154 kB, loaded on demand.
+  8. Cancellation: Permissions ignores stale responses; chain explanation aborts on unmount only.
+  9. Contrast: error button `#0b6bb3` (5.6:1, was 3.2:1); `--text-dim` `#7d8ea3` (5.5:1, was 3.2:1). Ratios calculated, not checked in a browser.
+  10. `LoadingSpinner` has `role="status"` and a label.
+  11. Socket logic moved to `src/hooks/useAnalysisSocket.js` (dead `wsRef` removed). Not done: `useUploadRetry` extraction; the file-wide `set-state-in-effect` disable in App.jsx stays (3 real hits without it).
+  12. Upload progress is real: `uploadWithProgress` in `client.js` (XHR, returns a `Response`). Reset timer cleared on unmount. Backend URL text in UploadPanel uses `API_URL`.
+  13. Toast context value memoized; unused `decodeError` state removed from AnalysisView.
+  14. `dev_err.txt` and `dev_out.txt` untracked and gitignored; `@testing-library/user-event` removed (no importers). `setupFiles: []` left as is.
+  15. New tests: `riskLevel`, `dissectionClasses` pagination, `tabKeys`, `useAnalysisSocket`, `uploadWithProgress`. SampleShell test mock updated for `apiFetchCached`. Not added: axe accessibility test, `Icon`, `ThreatSynthesisPanel`.
+- Checked: `npm run lint` 0 problems; `npx vitest run` 36 files, 200 tests pass; `npm run build` ok. Not checked in a browser: visual contrast, the upload progress bar, the map.
+- Revert: `git checkout main` then `git branch -D fix/frontend-review` (drops all of the above, uncommitted). Dev log untracking is staged: `git restore --staged frontend/dev_err.txt frontend/dev_out.txt`.
+
 ### 2026-12-07: PR #28 merged into main (repo hygiene)
 
 - Before: `main` at `56a02f1` (PR #27). PR #28 open from `chore/repo-hygiene` at `fa661d9`, all checks passing (test-backend, test-frontend, GitGuardian, Vercel).

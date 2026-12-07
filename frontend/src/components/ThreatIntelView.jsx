@@ -1,20 +1,11 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
-import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
 import '../styles/ThreatIntelView.css'
 import { fetchWithCache } from '../utils/fetchWithCache'
+import { API_URL } from '../api/client'
 import Icon from './ui/Icon'
 
-const API_URL = 'http://localhost:8000'
-
-const DEFAULT_ICON = L.divIcon({
-  className: 'custom-marker',
-  html: '<div class="marker-dot"></div>',
-  iconSize: [16, 16],
-  iconAnchor: [8, 8],
-  popupAnchor: [0, -10],
-})
+// Leaflet (about 170 kB with the map code) loads only when a map is actually shown.
+const ThreatMap = lazy(() => import('./ThreatMap'))
 
 export default function ThreatIntelView({ sample, apiUrl }) {
   const [threatData, setThreatData] = useState(null)
@@ -37,7 +28,7 @@ export default function ThreatIntelView({ sample, apiUrl }) {
       setError(null)
     } catch (err) {
       if (isStale()) return
-      setError('Threat intelligence data not available: ' + err.message)
+      setError(err.message)
       console.error(err)
     } finally {
       if (!isStale()) setLoading(false)
@@ -68,7 +59,10 @@ export default function ThreatIntelView({ sample, apiUrl }) {
       <div className="state-container">
         <span className="state-icon"><Icon name="globe" size={22} /></span>
         <h3 className="state-title">Threat Intelligence</h3>
-        <p className="state-description">Phase 2 enrichment is not available for this sample. Ensure analysis completed successfully.</p>
+        <p className="state-description">Phase 2 enrichment is not available for this sample ({error}). Ensure analysis completed successfully.</p>
+        <button className="filter-button filter-cyan" style={{ marginTop: '1rem' }} onClick={() => fetchThreatIntel()}>
+          Retry
+        </button>
       </div>
     )
   }
@@ -155,28 +149,9 @@ export default function ThreatIntelView({ sample, apiUrl }) {
         ) : (
           <div className="geo-layout">
             <div className="geo-map">
-              <MapContainer
-                center={[20, 0]}
-                zoom={2}
-                scrollWheelZoom={true}
-                style={{ width: '100%', height: '100%', minHeight: '300px' }}
-                zoomControl={false}
-              >
-                <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                />
-                <MapBoundsUpdater markers={geoIps.filter(ip => ip.latitude != null && ip.longitude != null)} />
-                {geoIps.filter(ip => ip.latitude != null && ip.longitude != null).map((ip, idx) => (
-                  <Marker key={idx} position={[ip.latitude, ip.longitude]} icon={DEFAULT_ICON}>
-                    <Popup>
-                      <strong>{ip.ip}</strong><br />
-                      {ip.country}
-                      {ip.isp && <><br />{ip.isp}</>}
-                    </Popup>
-                  </Marker>
-                ))}
-              </MapContainer>
+              <Suspense fallback={<p className="empty-state">Loading map…</p>}>
+                <ThreatMap geoIps={geoIps} />
+              </Suspense>
             </div>
             <div className="geo-table-wrap">
               <table className="geo-table">
@@ -581,21 +556,6 @@ function PdfExportSection({ sampleId, apiUrl }) {
   )
 }
 
-function MapBoundsUpdater({ markers }) {
-  const map = useMap()
-  const fitted = useRef(false)
-
-  useEffect(() => {
-    if (markers.length === 0 || fitted.current) return
-    const bounds = L.latLngBounds(markers.map(m => [m.latitude, m.longitude]))
-    if (bounds.isValid()) {
-      map.fitBounds(bounds, { padding: [60, 60], maxZoom: 10 })
-      fitted.current = true
-    }
-  }, [markers, map])
-
-  return null
-}
 
 function ThreatIntelLoading() {
   const phases = [

@@ -1,6 +1,10 @@
-import { useState, useCallback, useRef } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import '../styles/UploadPanel.css'
 import Icon from './ui/Icon'
+import { API_URL } from '../api/client'
+
+// How long the progress bar stays at 100% before the panel resets.
+const UPLOAD_RESET_DELAY_MS = 400
 
 
 
@@ -69,6 +73,8 @@ export default function UploadPanel({
   const [dragActive, setDragActive] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
+  const resetTimerRef = useRef(null)
+  useEffect(() => () => clearTimeout(resetTimerRef.current), [])
   const [inlineError, setInlineError] = useState(null)
   const [showBackendInstructions, setShowBackendInstructions] = useState(false)
   const fileInputRef = useRef(null)
@@ -93,19 +99,15 @@ export default function UploadPanel({
     setUploading(true)
     setUploadProgress(0)
 
-    const progressInterval = setInterval(() => {
-      setUploadProgress(p => Math.min(p + Math.random() * 15, 90))
-    }, 250)
-
     try {
-      await onUpload(file)
+      // Real bytes-sent progress from the upload request (0 to 1).
+      await onUpload(file, (fraction) => setUploadProgress(Math.round(fraction * 100)))
       setUploadProgress(100)
     } finally {
-      clearInterval(progressInterval)
-      setTimeout(() => {
+      resetTimerRef.current = setTimeout(() => {
         setUploading(false)
         setUploadProgress(0)
-      }, 400)
+      }, UPLOAD_RESET_DELAY_MS)
     }
   }, [onUpload])
 
@@ -246,7 +248,7 @@ export default function UploadPanel({
           <div className="upload-exhausted">
             <div className="exhausted-icon"><Icon name="error" size={22} /></div>
             <p className="exhausted-title">Upload failed after {maxRetries} attempts</p>
-            <p className="exhausted-hint">The backend at localhost:8000 may not be running.</p>
+            <p className="exhausted-hint">The backend at {API_URL} may not be running.</p>
             <div className="exhausted-actions">
               <button
                 className="upload-primary-button retry-again-btn"
@@ -273,7 +275,7 @@ export default function UploadPanel({
           <div className="upload-offline-notice">
             <span className="offline-icon"><Icon name="alert" /></span>
             <span className="offline-text">
-              Backend at localhost:8000 is not reachable.
+              Backend at {API_URL} is not reachable.
             </span>
             <button
               className="start-backend-btn"
