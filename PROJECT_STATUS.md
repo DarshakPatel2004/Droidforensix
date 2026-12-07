@@ -10,7 +10,7 @@ An offline Android APK forensics pipeline. `analysis/` runs 18 steps per APK and
 
 ## Repo state
 
-- **Branch:** `main` at `56a02f1` (PR #27 merged), tracking `origin/main`. Repo-hygiene work is on `chore/repo-hygiene`, uncommitted. `main`'s working tree has one untracked folder, `evaluation/gt_relabel/`. It is not ignored and not committed.
+- **Branch:** `main` at `34c7791` (PR #28 merged, which included PR #27 and the repo-hygiene work), tracking `origin/main`. `evaluation/gt_relabel/` is gitignored and stays local.
 - **Feature branch:** `feat/konfety-circl-enrichment-recovered` holds the konfety-circl enrichment WIP (commit `fa96a48`). It has not been merged. Its status against `main` has not been checked.
 - **Branch sprawl:** after the 2026-12-07 cleanup, 9 local branches remain. 7 of them are not merged into `main` and are listed in Open work item 5. Check `git branch --merged main` before assuming any branch is merged or abandoned.
 - **Python:** the project targets Python 3.15. Local interpreter: `.venv/Scripts/python.exe`. CI runs pytest, ruff and `npm run build`.
@@ -68,6 +68,12 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 ## Change log
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
+
+### 2026-12-07: PR #28 merged into main (repo hygiene)
+
+- Before: `main` at `56a02f1` (PR #27). PR #28 open from `chore/repo-hygiene` at `fa661d9`, all checks passing (test-backend, test-frontend, GitGuardian, Vercel).
+- After: `main` at `34c7791` (merge commit "Merge pull request #28"). PR #28 closed as merged. Branch `chore/repo-hygiene` kept on origin.
+- Revert: `git revert -m 1 34c7791` on `main`, then push after review.
 
 ### 2026-12-07: Repo hygiene: model check, check and start scripts, ignore rules, branch cleanup, log archive
 
