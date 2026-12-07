@@ -19,7 +19,12 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
-from droidforensix_llm import LLMVerifier, get_verifier, set_verifier
+from droidforensix_llm import (
+    LLMVerifier,
+    get_verifier,
+    ollama_model_installed,
+    set_verifier,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -55,8 +60,22 @@ def ensure_ollama_running():
     
     if not verifier.start():
         logger.warning("Ollama could not be started; LLM features may fail")
-    else:
-        logger.info("Ollama ready (model: %s)", verifier.model)
+        return
+    logger.info("Ollama ready (model: %s)", verifier.model)
+    # Without this check a missing model only shows up as 404s on every LLM call.
+    # Logged, not fatal: the viewer's non-LLM pages still work.
+    host = os.environ.get("OLLAMA_HOST", settings.OLLAMA_HOST)
+    try:
+        installed = ollama_model_installed(host, verifier.model)
+    except OSError as error:
+        logger.error("Could not list Ollama models at %s: %s", host, error)
+        return
+    if not installed:
+        logger.error(
+            "Ollama model '%s' is not installed; LLM features will fail. Run: ollama pull %s",
+            verifier.model,
+            verifier.model,
+        )
 
 
 def stop_ollama():

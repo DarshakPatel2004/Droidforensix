@@ -180,6 +180,14 @@ analysis/logs/
 backend/analysis/logs/
 logs/
 
+# Root-level scratch from past sessions (not tracked; ignored so new ones stay out of git)
+/_offload/
+/chat_*.md
+/session-*.md
+/PoC_*.zip
+# Proposed dev relabels, not approved (see PROJECT_STATUS.md open item 1); keep local
+/evaluation/gt_relabel/
+
 gstack/
 # Forum scraper artifacts
 forum_scraper.db
