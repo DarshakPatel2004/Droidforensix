@@ -69,6 +69,7 @@ export default function UploadPanel({
   retryEta,
   cancelRetry,
   backendOnline,
+  simple = false,
 }) {
   const [dragActive, setDragActive] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -158,10 +159,14 @@ export default function UploadPanel({
         >
           <div className="upload-dropzone-content">
             <div className="upload-illustration"><Icon name="upload" size={26} /></div>
-            <h2>{uploading ? 'Uploading APK...' : isRetrying ? 'Retrying Upload...' : 'Drop your APK here'}</h2>
+            <h2>
+              {simple
+                ? (uploading ? 'Uploading your app file...' : isRetrying ? 'Retrying Upload...' : 'Drop your app file here')
+                : (uploading ? 'Uploading APK...' : isRetrying ? 'Retrying Upload...' : 'Drop your APK here')}
+            </h2>
             <p className="upload-subtitle">
               {uploading
-                ? 'Scanning file signature and beginning static analysis'
+                ? (simple ? "We'll start checking it right away" : 'Scanning file signature and beginning static analysis')
                 : isRetrying
                   ? `Attempt ${retryAttempt} of ${maxRetries}`
                   : 'or click below to browse your device'}

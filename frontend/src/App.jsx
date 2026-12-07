@@ -21,6 +21,10 @@ import AttributionEvidence from './components/AttributionEvidence'
 import RelatedSamples from './components/RelatedSamples'
 import SampleList from './components/SampleList'
 import SampleHeader from './components/SampleHeader'
+import ModeToggle from './components/ModeToggle'
+import SimpleFlow from './components/simple/SimpleFlow'
+import UiModeProvider from './state/UiModeProvider'
+import { useUiMode } from './state/uiMode'
 
 const DissectionPage = lazy(() => import('./components/DissectionPage'))
 const ThreatIntelView = lazy(() => import('./components/ThreatIntelView'))
@@ -234,7 +238,7 @@ const RETRY_STATE = {
 function App() {
   return (
     <Routes>
-      <Route path="*" element={<ToastProvider><AppInner /></ToastProvider>} />
+      <Route path="*" element={<UiModeProvider><ToastProvider><AppInner /></ToastProvider></UiModeProvider>} />
     </Routes>
   )
 }
@@ -247,7 +251,11 @@ function AppInner() {
   const routeSampleId = sampleTabMatch?.params.id || sampleMatch?.params.id
   const routeTab = sampleTabMatch?.params.tab
   const { addToast } = useToast()
+  const { mode } = useUiMode()
+  const simple = mode === 'simple'
   const [activeTab, setActiveTab] = useState('upload')
+  // Advanced tab views render only in Advanced mode; Simple mode has its own flow for a selected sample.
+  const advancedTab = simple ? null : activeTab
   const [samples, setSamples] = useState([])
   const [clearedSampleIds, setClearedSampleIds] = useState(readClearedSampleIds)
   const visibleSamples = samples.filter((s) => !clearedSampleIds.has(s.sha256))
@@ -739,6 +747,7 @@ function AppInner() {
     if (id) navigate(`/sample/${id}/${tab}`, { replace: true })
   }
 
+  const goToUpload = () => { setSelectedSample(null); setActiveTab('upload'); navigate('/') }
 
   return (
     <div className="workbench">
@@ -747,16 +756,31 @@ function AppInner() {
           samples={visibleSamples}
           selectedId={selectedSample?.sha256 || selectedSample?.sampleId}
           backendReady={backendReady}
-          onUpload={() => { setSelectedSample(null); setActiveTab('upload'); navigate('/') }}
+          onUpload={goToUpload}
           onSelect={handleSelectSample}
         />
         <div className="workbench-main">
         <section className="content" id="main-content" role="main" aria-label="Sample view">
-          {selectedSample && activeTab !== 'upload' && (
+          <div className="mode-toggle-bar"><ModeToggle /></div>
+          {!simple && selectedSample && activeTab !== 'upload' && (
             <SampleHeader key={selectedSample.sha256 || selectedSample.sampleId} sample={selectedSample} status={sampleStatus.status} verdict={sampleStatus.verdict} ready={sampleReady} apiUrl={API_URL} />
           )}
-          {selectedSample && activeTab !== 'upload' && (
+          {!simple && selectedSample && activeTab !== 'upload' && (
             <SampleTabs tabs={SAMPLE_TABS} activeTab={activeTab} lockedIds={lockedTabIds} onSelect={selectSampleTab} />
+          )}
+          {simple && selectedSample && activeTab !== 'upload' && (
+            <div className="view-wrapper">
+              <ErrorBoundary>
+                <SimpleFlow
+                  key={selectedSample.sha256 || selectedSample.sampleId}
+                  sample={selectedSample}
+                  status={sampleStatus}
+                  analysisState={analysisState}
+                  onRetry={retryAnalysis}
+                  onUploadAnother={goToUpload}
+                />
+              </ErrorBoundary>
+            </div>
           )}
           {activeTab === 'upload' && (
             <div className="view-wrapper">
@@ -771,6 +795,7 @@ function AppInner() {
                   retryEta={retryEta}
                   cancelRetry={cancelRetry}
                   backendOnline={httpStatus === 'connected'}
+                  simple={simple}
                 />
                 <div>
                   <div className="section-title" style={{ marginBottom: 12 }}>
@@ -786,13 +811,13 @@ function AppInner() {
             </div>
           )}
 
-          {activeTab !== 'upload' && activeTab !== 'analysis' && selectedSample && !sampleReady && (
+          {!simple && activeTab !== 'upload' && activeTab !== 'analysis' && selectedSample && !sampleReady && (
             <div className="view-wrapper">
               <SampleNotReady status={sampleStatus.status} error={sampleStatus.error} />
             </div>
           )}
 
-          {activeTab === 'analysis' && selectedSample && (
+          {advancedTab === 'analysis' && selectedSample && (
             <div className="view-wrapper">
               <ErrorBoundary>
                 <Suspense fallback={<LoadingSpinner message="Loading analysis..." />}>
@@ -807,7 +832,7 @@ function AppInner() {
             </div>
           )}
 
-          {activeTab === 'overview' && selectedSample && sampleReady && (
+          {advancedTab === 'overview' && selectedSample && sampleReady && (
             <div className="view-wrapper">
               <ErrorBoundary>
                 <OverviewTab sampleId={selectedSample.sha256 || selectedSample.sampleId} />
@@ -815,7 +840,7 @@ function AppInner() {
             </div>
           )}
 
-          {activeTab === 'attribution' && selectedSample && sampleReady && (
+          {advancedTab === 'attribution' && selectedSample && sampleReady && (
             <div className="view-wrapper" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               <ErrorBoundary>
                 <AttributionEvidence sampleId={selectedSample.sha256 || selectedSample.sampleId} apiUrl={API_URL} />
@@ -828,7 +853,7 @@ function AppInner() {
             </div>
           )}
 
-          {activeTab === 'notes' && selectedSample && sampleReady && (
+          {advancedTab === 'notes' && selectedSample && sampleReady && (
             <div className="view-wrapper">
               <ErrorBoundary>
                 <NotesTab key={selectedSample.sha256 || selectedSample.sampleId} sampleId={selectedSample.sha256 || selectedSample.sampleId} />
@@ -836,7 +861,7 @@ function AppInner() {
             </div>
           )}
 
-          {activeTab === 'dissection' && selectedSample && sampleReady && (
+          {advancedTab === 'dissection' && selectedSample && sampleReady && (
             <div className="view-wrapper">
               <ErrorBoundary>
                 <Suspense fallback={<LoadingSpinner message="Loading dissection..." />}>
@@ -850,7 +875,7 @@ function AppInner() {
           )}
 
 
-          {activeTab === 'threat-intel' && selectedSample && sampleReady && (
+          {advancedTab === 'threat-intel' && selectedSample && sampleReady && (
             <div className="view-wrapper">
               <Suspense fallback={<LoadingSpinner message="Loading threat intelligence..." />}>
                 <ErrorBoundary>

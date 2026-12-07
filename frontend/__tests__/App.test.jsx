@@ -1,7 +1,8 @@
 import { describe, test, expect, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../src/App'
+import { memoryStorage } from './helpers/memoryStorage'
 
 const wsOnOpenRef = { current: null }
 
@@ -47,6 +48,7 @@ function renderApp(initialRoute = '/') {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  vi.stubGlobal('localStorage', memoryStorage())
   global.fetch = vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({}) })
   // Mock WebSocket
   global.WebSocket = vi.fn(() => {
@@ -85,8 +87,28 @@ describe('App', () => {
   })
 
   test('opens the tab named in the URL', () => {
+    localStorage.setItem('droidforensix:ui-mode', 'advanced')
     renderApp('/sample/abc123/analysis')
     expect(screen.getByRole('tab', { name: 'Checks' }).getAttribute('aria-selected')).toBe('true')
+  })
+
+  test('Simple is the default: a sample shows no analyst tabs', () => {
+    renderApp('/sample/abc123/analysis')
+    expect(screen.queryByRole('tab', { name: 'Checks' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Simple' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  test('switching to Advanced shows the tabs and saves the mode', () => {
+    renderApp('/sample/abc123/analysis')
+    fireEvent.click(screen.getByRole('button', { name: 'Advanced' }))
+    expect(screen.getByRole('tab', { name: 'Checks' })).toBeTruthy()
+    expect(localStorage.getItem('droidforensix:ui-mode')).toBe('advanced')
+  })
+
+  test('a saved Advanced mode is restored on load', () => {
+    localStorage.setItem('droidforensix:ui-mode', 'advanced')
+    renderApp('/sample/abc123/analysis')
+    expect(screen.getByRole('button', { name: 'Advanced' }).getAttribute('aria-pressed')).toBe('true')
   })
 
   test('upload tab shows UploadPanel', () => {

@@ -3,6 +3,11 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { apiFetch } from '../src/api/client'
 import SampleList from '../src/components/SampleList'
 import SampleHeader from '../src/components/SampleHeader'
+import { UiModeContext } from '../src/state/uiMode'
+
+const inMode = (mode, ui) => (
+  <UiModeContext.Provider value={{ mode, setMode: () => {} }}>{ui}</UiModeContext.Provider>
+)
 
 vi.mock('../src/api/client', () => {
   const apiFetch = vi.fn((url) => Promise.resolve(url.endsWith('/attribution') ? { family: 'KungFu', confidence: 0.8 } : { status: 'confirmed' }))
@@ -17,7 +22,7 @@ const samples = [
 
 describe('SampleList', () => {
   test('lists samples and filters by search text', () => {
-    render(<SampleList samples={samples} selectedId="aaa111" backendReady onUpload={() => {}} onSelect={() => {}} />)
+    render(inMode('advanced', <SampleList samples={samples} selectedId="aaa111" backendReady onUpload={() => {}} onSelect={() => {}} />))
     expect(screen.getByText('alpha.apk')).toBeTruthy()
     expect(screen.getByText('beta.apk')).toBeTruthy()
     fireEvent.change(screen.getByPlaceholderText('Filter by name, family or hash'), { target: { value: 'kung' } })
@@ -28,12 +33,24 @@ describe('SampleList', () => {
   test('upload button and sample click call their handlers', () => {
     const onUpload = vi.fn()
     const onSelect = vi.fn()
-    render(<SampleList samples={samples} selectedId={null} backendReady={false} onUpload={onUpload} onSelect={onSelect} />)
+    render(inMode('advanced', <SampleList samples={samples} selectedId={null} backendReady={false} onUpload={onUpload} onSelect={onSelect} />))
     fireEvent.click(screen.getByText('New upload'))
     fireEvent.click(screen.getByText('beta.apk'))
     expect(onUpload).toHaveBeenCalledTimes(1)
     expect(onSelect).toHaveBeenCalledWith(samples[1])
     expect(screen.getByText('Backend offline')).toBeTruthy()
+  })
+
+  test('Simple mode uses plain labels and hides severity and family', () => {
+    const rated = [{ sha256: 'aaa111', fileName: 'alpha.apk', family: 'KungFu', severity: 'low', risk_score: 0 }]
+    const onUpload = vi.fn()
+    render(inMode('simple', <SampleList samples={rated} selectedId={null} backendReady onUpload={onUpload} onSelect={() => {}} />))
+    fireEvent.click(screen.getByText('Check an app file'))
+    expect(onUpload).toHaveBeenCalledTimes(1)
+    expect(screen.getByPlaceholderText('Filter by name')).toBeTruthy()
+    expect(screen.getByText('alpha.apk')).toBeTruthy()
+    expect(screen.queryByText('KungFu')).toBeNull()
+    expect(screen.queryByText(/^low/)).toBeNull()
   })
 })
 

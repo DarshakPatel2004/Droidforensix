@@ -1,0 +1,99 @@
+// Simple-mode logic: severity -> Risk level, confidence level, and the fixed copy.
+// Decisions: docs/wayfinder/decisions.md. Inputs come from GET /api/sample/{id}/threat-summary.
+
+export const CAVEAT_LINE = 'This is an automated estimate. Treat it as a starting point, not a final answer.'
+
+export const RISK_LEVELS = {
+  safe: {
+    key: 'safe',
+    label: 'Safe',
+    tone: 'low',
+    nextStep: 'No action needed. Re-check if you installed it from an unknown source.',
+  },
+  suspicious: {
+    key: 'suspicious',
+    label: 'Suspicious',
+    tone: 'medium',
+    nextStep: "Don't rely on it for sensitive data. Ask someone who knows security to review it.",
+  },
+  dangerous: {
+    key: 'dangerous',
+    label: 'Dangerous',
+    tone: 'high',
+    nextStep: "Don't install or open it. If it's already on a device, remove it and tell your IT or security contact.",
+  },
+  // Never "Safe": a sample the pipeline did not score looks benign in the raw API (severity low, score 0).
+  unchecked: {
+    key: 'unchecked',
+    label: "Couldn't be checked",
+    tone: 'none',
+    nextStep: 'Try the upload again. If it keeps failing, ask someone who knows security.',
+  },
+}
+
+const SEVERITY_TO_RISK = { low: 'safe', medium: 'suspicious', high: 'dangerous', critical: 'dangerous' }
+
+export function simpleRisk({ scored, severity } = {}) {
+  if (!scored) return RISK_LEVELS.unchecked
+  return RISK_LEVELS[SEVERITY_TO_RISK[severity]] || RISK_LEVELS.unchecked
+}
+
+const HIGH_AT = 0.8
+const MEDIUM_AT = 0.5
+
+function bandOf(confidence) {
+  const c = Number(confidence)
+  if (!Number.isFinite(c)) return 'Low'
+  if (c >= HIGH_AT) return 'High'
+  if (c >= MEDIUM_AT) return 'Medium'
+  return 'Low'
+}
+
+// A heuristic_* method caps the level at Medium. A manual-review flag caps it at Low.
+export function confidenceLevel({ scored, method, confidence, needsManualReview } = {}) {
+  if (!scored) return null
+  if (needsManualReview) return 'Low'
+  const band = bandOf(confidence)
+  if (band === 'High' && String(method || '').startsWith('heuristic_')) return 'Medium'
+  return band
+}
+
+// Weaker attribution layers cap at Medium; "none" means nothing was identified.
+const WEAK_FAMILY_METHODS = new Set(['llm', 'knowledge_base_fallback'])
+
+export function familyInfo({ family, confidence, family_method: method } = {}) {
+  if (!family || family === 'unknown' || method === 'none') return { name: null, level: null }
+  const band = bandOf(confidence)
+  const level = band === 'High' && WEAK_FAMILY_METHODS.has(method) ? 'Medium' : band
+  return { name: family, level }
+}
+
+function count(value) {
+  const n = Number(value)
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0
+}
+
+function plural(n, one, many) {
+  return `${n} ${n === 1 ? one : many}`
+}
+
+function joinParts(parts) {
+  if (parts.length <= 1) return parts.join('')
+  return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
+}
+
+export function summarySentence(summary) {
+  const risk = simpleRisk(summary)
+  if (risk.key === 'unchecked') return "We couldn't finish checking this app file, so there is no result yet."
+  if (risk.key === 'safe') return "We didn't find signs of harmful behavior in this app file."
+
+  const parts = []
+  const servers = count(summary.c2_count)
+  const payloads = count(summary.payloads_count)
+  const chains = count(summary.chains_count)
+  if (servers) parts.push(`contacts ${plural(servers, 'suspicious server', 'suspicious servers')}`)
+  if (payloads) parts.push(`hides ${plural(payloads, 'piece', 'pieces')} of extra code`)
+  if (chains) parts.push(`shows ${plural(chains, 'suspicious behavior pattern', 'suspicious behavior patterns')}`)
+  if (!parts.length) return 'This app file has traits that look risky, but nothing specific stood out.'
+  return `This app file ${joinParts(parts)}.`
+}
