@@ -42,6 +42,13 @@ describe('SimpleResult', () => {
     expect(screen.getByText('2')).toBeTruthy()
   })
 
+  test('a Safe result does not show a malware type next to it', () => {
+    render(<SimpleResult view={viewFor('safe')} />)
+    expect(screen.queryByText('Known malware type')).toBeNull()
+    expect(screen.queryByText(/FluBot/)).toBeNull()
+    expect(screen.getByText('Confidence')).toBeTruthy()
+  })
+
   test('an unidentified family reads "Not identified"', () => {
     render(<SimpleResult view={viewFor('suspicious', { family: { name: null, level: null } })} />)
     expect(screen.getByText('Not identified')).toBeTruthy()

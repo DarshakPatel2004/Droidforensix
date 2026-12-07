@@ -1,17 +1,21 @@
 import './SimpleMode.css'
 import Icon from '../ui/Icon'
 import FactStrip from '../ui/FactStrip'
-import { CAVEAT_LINE } from '../../utils/simpleMode'
+import { CAVEAT_LINE, countLabel } from '../../utils/simpleMode'
 
 const RISK_ICON = { safe: 'check', suspicious: 'alert', dangerous: 'error', unchecked: 'help' }
 
 export default function SimpleResult({ view, fileName }) {
   const { risk, confidence, family, summary, scored, serverCount } = view
+  // A "Safe" result with a malware type beside it reads as a contradiction (attribution can match a packer family).
+  const showFamily = risk.key === 'suspicious' || risk.key === 'dangerous'
   const facts = scored
     ? [
         { label: 'Confidence', value: confidence },
-        { label: 'Known malware type', value: family.name ? `${family.name} (${family.level} confidence)` : 'Not identified' },
-        { label: 'Suspicious servers and fingerprints', value: String(serverCount) },
+        ...(showFamily
+          ? [{ label: 'Known malware type', value: family.name ? `${family.name} (${family.level} confidence)` : 'Not identified' }]
+          : []),
+        { label: 'Suspicious servers and fingerprints', value: countLabel(serverCount) },
       ]
     : []
 

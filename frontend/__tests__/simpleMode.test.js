@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { simpleRisk, confidenceLevel, familyInfo, summarySentence, RISK_LEVELS } from '../src/utils/simpleMode'
+import { simpleRisk, confidenceLevel, familyInfo, summarySentence, countLabel, RISK_LEVELS } from '../src/utils/simpleMode'
 
 describe('simpleRisk', () => {
   it.each([
@@ -87,6 +87,15 @@ describe('summarySentence', () => {
     expect(summarySentence({ scored: true, severity: 'medium', payloads_count: 2, chains_count: 1 })).toBe(
       'This app file hides 2 pieces of extra code and shows 1 suspicious behavior pattern.',
     )
+  })
+
+  it('does not state a capped count as exact', () => {
+    expect(summarySentence({ scored: true, severity: 'high', c2_count: 99, payloads_count: 100, chains_count: 500 })).toBe(
+      'This app file contacts 99 suspicious servers, hides more than 100 pieces of extra code and shows more than 100 suspicious behavior patterns.',
+    )
+    expect(countLabel(99)).toBe('99')
+    expect(countLabel(100)).toBe('100+')
+    expect(countLabel(500)).toBe('100+')
   })
 
   it('falls back to a generic line when no counts apply, and ignores bad counts', () => {

@@ -73,7 +73,15 @@ function count(value) {
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0
 }
 
+// The pipeline caps some lists (real results show exactly 500), so a big count is not a real count.
+const COUNT_CAP = 100
+
+export function countLabel(n) {
+  return n >= COUNT_CAP ? `${COUNT_CAP}+` : String(n)
+}
+
 function plural(n, one, many) {
+  if (n >= COUNT_CAP) return `more than ${COUNT_CAP} ${many}`
   return `${n} ${n === 1 ? one : many}`
 }
 
