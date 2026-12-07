@@ -47,6 +47,7 @@ export default function SmartDissection({ sample, apiUrl, onSelectClass }) {
   const [search, setSearch] = useState('')
   const [expandAll, setExpandAll] = useState(false)
   const [error, setError] = useState(null)
+  const [obfuscationError, setObfuscationError] = useState(null)
 
   const sampleId = sample?.sampleId || sample?.sha256 || sample?.uploadId
 
@@ -62,6 +63,7 @@ export default function SmartDissection({ sample, apiUrl, onSelectClass }) {
       const obfData = obfRes.ok ? await obfRes.json() : null
       setDissectionData(classesData)
       setObfuscationData(obfData)
+      setObfuscationError(obfRes.ok ? null : `HTTP ${obfRes.status}`)
       setError(null)
     } catch (err) {
       setError('Failed to load dissection: ' + err.message)
@@ -141,6 +143,9 @@ export default function SmartDissection({ sample, apiUrl, onSelectClass }) {
 
   return (
     <div className="dissection">
+      {obfuscationError && (
+        <p className="methods-error" role="status">Obfuscation data unavailable ({obfuscationError}). Other results are shown.</p>
+      )}
       <div className="dissection-toolbar card">
         <div className="dissection-filters">
           <FilterButton
@@ -275,15 +280,20 @@ function ClassCard({ classData, isObfuscated, expandAll, onSelectClass, sampleId
 
   return (
     <div className={`class-card ${isSuspicious ? 'suspicious' : ''} ${isObfuscated ? 'obfuscated' : ''}`}>
-      <div
-        className="class-header"
-        onClick={() => setExpanded(!expanded)}
-        role="button"
-        tabIndex={0}
-        aria-expanded={expanded}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setExpanded(!expanded) }}
-      >
-        <div className="class-header-left">
+      {/* The keyboard target is the name, not the whole row: the "View source" button sits inside the row. */}
+      <div className="class-header" onClick={() => setExpanded(!expanded)}>
+        <div
+          className="class-header-left"
+          role="button"
+          tabIndex={0}
+          aria-expanded={expanded}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              setExpanded(!expanded)
+            }
+          }}
+        >
           <span className="class-expand">{expanded ? '▼' : '▶'}</span>
           <span className="class-name text-mono" title={classData.name}>{classData.name}</span>
         </div>

@@ -2,10 +2,11 @@ import { useState, useEffect } from 'react'
 import './AnalysisView.css'
 import SmartDissection from './SmartDissection'
 import ClassSourceViewer from './ClassSourceViewer'
-import { DissectionSummaryTab } from './AnalysisView'
+import { DissectionSummaryTab } from './DissectionSummaryTab'
 import ManifestView from './ManifestView'
 import PermissionsTab from './tabs/PermissionsTab'
 import StateMessage from './ui/StateMessage'
+import { nextTabId } from './ui/tabKeys'
 
 const VIEWS = [
   { id: 'classes', label: 'Classes' },
@@ -36,14 +37,32 @@ export default function DissectionPage({ sample, apiUrl }) {
     )
   }
 
+  const handleTabKeyDown = (event) => {
+    const nextId = nextTabId(VIEWS.map((v) => v.id), view, event.key)
+    if (!nextId) return
+    event.preventDefault()
+    setView(nextId)
+    event.currentTarget.querySelector(`[data-tab-id="${nextId}"]`)?.focus()
+  }
+
   return (
-    <div className="dissection-page" style={{ position: 'relative', minHeight: '400px' }}>
-      <div className="result-tabs" role="tablist" aria-label="Investigation views">
+    <div
+      className="dissection-page"
+      style={{ position: 'relative', minHeight: '400px' }}
+      role="tabpanel"
+      id="investigation-panel"
+      aria-labelledby={`investigation-tab-${view}`}
+    >
+      <div className="result-tabs" role="tablist" aria-label="Investigation views" onKeyDown={handleTabKeyDown}>
         {VIEWS.map((v) => (
           <button
             key={v.id}
+            id={`investigation-tab-${v.id}`}
+            data-tab-id={v.id}
             role="tab"
             aria-selected={view === v.id}
+            aria-controls="investigation-panel"
+            tabIndex={view === v.id ? 0 : -1}
             className={`tab-button ${view === v.id ? 'active' : ''}`}
             onClick={() => setView(v.id)}
           >

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import '../styles/ManifestView.css'
+import { API_URL as defaultApiUrl } from '../api/client'
 import Icon from './ui/Icon'
 
 const DANGEROUS_PERMISSIONS = new Set([
@@ -82,7 +83,7 @@ export default function ManifestView({ sample, apiUrl }) {
   const [error, setError] = useState(null)
 
   const sampleId = sample?.sampleId || sample?.sha256 || sample?.uploadId
-  const baseUrl = apiUrl || 'http://localhost:8000'
+  const baseUrl = apiUrl || defaultApiUrl
 
   useEffect(() => {
     if (!sampleId) return

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import hljs from 'highlight.js/lib/core'
 import java from 'highlight.js/lib/languages/java'
 import xml from 'highlight.js/lib/languages/xml'
+import { API_URL as defaultApiUrl } from '../api/client'
 import '../styles/ClassSourceViewer.css'
 import 'highlight.js/styles/github-dark.min.css'
 
@@ -45,7 +46,7 @@ export default function ClassSourceViewer({ sampleId, className, apiUrl, highlig
   const [error, setError] = useState(null)
   const codeRef = useRef(null)
 
-  const API_URL = apiUrl || 'http://localhost:8000'
+  const API_URL = apiUrl || defaultApiUrl
 
   useEffect(() => {
     const el = codeRef.current

@@ -24,14 +24,17 @@ export default function PermissionsTab({ sampleId, apiUrl }) {
 
   useEffect(() => {
     if (!sampleId) return
+    // Ignore responses for a sample the user has already switched away from.
+    let cancelled = false
     fetch(`${apiUrl}/api/sample/${sampleId}/dissection/permissions`)
       .then(r => r.ok ? r.json() : Promise.reject(`HTTP ${r.status}`))
-      .then(d => { setFetchError(null); setData(d.permissions); setLoading(false) })
-      .catch(e => { setFetchError(e || true); setLoading(false) })
+      .then(d => { if (!cancelled) { setFetchError(null); setData(d.permissions); setLoading(false) } })
+      .catch(e => { if (!cancelled) { setFetchError(typeof e === 'string' ? e : e.message); setLoading(false) } })
+    return () => { cancelled = true }
   }, [sampleId, apiUrl])
 
   if (loading) return <div className="empty-state">Loading permissions...</div>
-  if (fetchError) return <div className="empty-state">Failed to load permissions</div>
+  if (fetchError) return <div className="empty-state">Failed to load permissions: {fetchError}</div>
   if (!data?.length) return <div className="empty-state">No permissions declared</div>
 
   const groups = { dangerous: [], signature: [], normal: [], other: [] }

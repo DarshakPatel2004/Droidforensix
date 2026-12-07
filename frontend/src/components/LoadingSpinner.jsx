@@ -1,7 +1,7 @@
 export default function LoadingSpinner({ message, size = 'md' }) {
   const height = size === 'sm' ? 4 : size === 'lg' ? 8 : 6
   return (
-    <div style={{ padding: '2rem 0', textAlign: 'center' }}>
+    <div role="status" aria-label={message || 'Loading'} style={{ padding: '2rem 0', textAlign: 'center' }}>
       <div style={{
         width: '100%', maxWidth: 320, margin: '0 auto', height,
         borderRadius: height, background: 'rgba(148,163,184,0.1)',

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import '../styles/ObfuscationView.css'
+import { API_URL as defaultApiUrl } from '../api/client'
 import Icon from './ui/Icon'
 
 const TECH_COLORS = ['rose', 'amber', 'cyan', 'violet']
@@ -165,7 +166,7 @@ export default function ObfuscationView({ sample, apiUrl, result }) {
   const reflective = result?.reflective_tracing || {}
   const strings = result?.string_clustering || {}
   const sampleId = sample?.sampleId || sample?.sha256 || sample?.uploadId
-  const API_URL = apiUrl || 'http://localhost:8000'
+  const API_URL = apiUrl || defaultApiUrl
 
   const fetchObfuscation = useCallback(async () => {
     try {

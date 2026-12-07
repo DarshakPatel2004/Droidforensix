@@ -309,3 +309,7 @@ evaluation/malben_eval/malben_rf_retrained.pkl
 # Family models: kept local, not in the repo
 evaluation/family_classifier_clean.pkl
 analysis/family_ml.pkl
+
+# Dev server output captured by hand; not source
+frontend/dev_err.txt
+frontend/dev_out.txt

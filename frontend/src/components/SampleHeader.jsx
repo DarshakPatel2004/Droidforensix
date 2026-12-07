@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { apiFetch } from '../api/client'
+import { apiFetch, apiFetchCached } from '../api/client'
 
 const EXPORT_FORMATS = [
   { format: 'csv', label: 'CSV' },
@@ -24,7 +24,7 @@ export default function SampleHeader({ sample, status, verdict, ready, apiUrl })
     apiFetch(`/api/sample/${encodeURIComponent(sampleId)}/analyst-state`)
       .then((body) => { if (!cancelled) setAnalystStatus(body.status) })
       .catch(() => { if (!cancelled) setAnalystStatus('unavailable') })
-    apiFetch(`/api/sample/${encodeURIComponent(sampleId)}/attribution`)
+    apiFetchCached(`/api/sample/${encodeURIComponent(sampleId)}/attribution`)
       .then((body) => { if (!cancelled) setAttribution(body) })
       .catch(() => { if (!cancelled) setAttribution({ error: true }) })
     return () => { cancelled = true }

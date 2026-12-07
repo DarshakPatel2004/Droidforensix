@@ -9,8 +9,10 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import SampleSearch from './components/SampleSearch'
 import LoadingSpinner from './components/LoadingSpinner'
 import { useSampleData } from './hooks/useSampleData'
-import { apiFetch } from './api/client'
+import { apiFetch, API_URL, clearApiCache, uploadWithProgress } from './api/client'
+import { clearCache } from './utils/fetchWithCache'
 import { useSampleStatus } from './hooks/useSampleStatus'
+import { useAnalysisSocket } from './hooks/useAnalysisSocket'
 import SampleNotReady from './components/SampleNotReady'
 import SampleTabs from './components/SampleTabs'
 import OverviewTab from './components/tabs/OverviewTab'
@@ -25,13 +27,9 @@ const ThreatIntelView = lazy(() => import('./components/ThreatIntelView'))
 
 /* eslint-disable react-hooks/set-state-in-effect */
 
-const API_URL = 'http://localhost:8000'
-const WS_URL = 'ws://localhost:8000/ws'
 const debugLog = import.meta.env.DEV ? console.log : () => {}
 // Keep in sync with TOTAL_STEPS in analysis/pipeline.py.
 const PIPELINE_TOTAL_STEPS = 18
-const WS_RECONNECT_BASE_MS = 3000
-const WS_RECONNECT_MAX_MS = 30000
 
 const MAX_RETRIES = 5
 const RETRY_BASE_DELAY_MS = 2000
@@ -280,8 +278,6 @@ function AppInner() {
 
   // Connection states (Phase 6)
   const [httpStatus, setHttpStatus] = useState('reconnecting') // connected | reconnecting | failed
-  const [wsState, setWsState] = useState('connecting')       // connected | reconnecting | failed
-  const wsRef = useRef(null)
 
   // Upload retry state (Phase 4)
   const [retryState, setRetryState] = useState(RETRY_STATE.IDLE)
@@ -331,9 +327,9 @@ function AppInner() {
         }))
         setSamples((prev) => [...prev, ...saved.filter((s) => !prev.some((p) => p.sha256 === s.sha256))])
       })
-      .catch(() => {})
+      .catch((error) => addToast(`Could not load sample list: ${error.message}`, 'error'))
     return () => { cancelled = true }
-  }, [])
+  }, [addToast])
 
   const routeResult = useSampleData(routeSampleId || null, routeSampleId && sampleReady ? `/api/sample/${routeSampleId}` : null)
   // A sample opened by URL starts with its hash as the name; use the real file name once the result loads.
@@ -403,9 +399,6 @@ function AppInner() {
     }
   }, [checkBackendHealth, addToast])
 
-  // Update topbar status dot based on combined HTTP + WS state (Phase 6)
-  const backendReady = httpStatus === 'connected' && wsState === 'connected'
-  // const backendReconnecting = httpStatus === 'reconnecting' || wsState === 'reconnecting'
 
   /**
    * Unified WebSocket message handler.
@@ -435,6 +428,9 @@ function AppInner() {
         dispatch({ type: 'METRIC_UPDATED', payload: data })
         break
       case 'analysis_complete':
+        // Cached responses from before this analysis (attribution, threat intel) would be stale.
+        clearCache()
+        clearApiCache()
         dispatch({ type: 'ANALYSIS_COMPLETE', payload: data })
         // Sidebar entries created on upload stay 'uploaded' until this event.
         setSamples(prev => prev.map(s => (s.sha256 === data.sample_id ? { ...s, status: 'analyzed' } : s)))
@@ -447,87 +443,13 @@ function AppInner() {
     }
   }, [])
 
-  // WebSocket connection for live pipeline events
-  useEffect(() => {
-    let ws
-    let reconnectTimer
-    let pingTimer
-    // Set on unmount. close() is asynchronous, so ws.onclose still fires after
-    // this effect's cleanup; without this guard it would arm a fresh reconnect
-    // timer that nothing can ever clear, leaking one live socket per navigation.
-    let disposed = false
-    // Consecutive failed connects; reset on open. Drives exponential backoff.
-    let attempt = 0
-
-    const connect = () => {
-      if (disposed) return
-      try {
-        debugLog('[WS] Connecting to', WS_URL)
-        ws = new WebSocket(WS_URL)
-        wsRef.current = ws
-
-        ws.onopen = () => {
-          debugLog('[WS] Connected')
-          attempt = 0
-          setWsState('connected')
-          setHttpStatus(prev => prev === 'failed' ? 'connected' : prev)
-          // Send ping to keep connection alive
-          ws.send(JSON.stringify({ action: 'ping' }))
-          pingTimer = setInterval(() => {
-            if (ws.readyState === WebSocket.OPEN) {
-              ws.send(JSON.stringify({ action: 'ping' }))
-            }
-          }, 20000)
-        }
-
-        ws.onmessage = (event) => {
-          try {
-            const message = JSON.parse(event.data)
-            handleWsMessage(message)
-          } catch (err) {
-            console.error('[WS] Failed to parse message:', err)
-          }
-        }
-
-        ws.onclose = () => {
-          if (disposed) return
-          clearInterval(pingTimer)
-          setWsState('reconnecting')
-          const delay = Math.min(WS_RECONNECT_MAX_MS, WS_RECONNECT_BASE_MS * 2 ** attempt)
-          attempt += 1
-          debugLog(`[WS] Disconnected, reconnecting in ${delay / 1000}s...`)
-          reconnectTimer = setTimeout(connect, delay)
-        }
-
-        ws.onerror = (err) => {
-          if (disposed) return
-          console.error('[WS] Error:', err)
-          setWsState('failed')
-        }
-      } catch (err) {
-        if (disposed) return
-        console.error('[WS] Failed to create WebSocket:', err)
-        setWsState('failed')
-        reconnectTimer = setTimeout(connect, 5000)
-      }
-    }
-
-    connect()
-
-    return () => {
-      disposed = true
-      clearTimeout(reconnectTimer)
-      clearInterval(pingTimer)
-      if (ws) {
-        // Detach before closing so the late onclose cannot re-arm a reconnect.
-        ws.onclose = null
-        ws.onerror = null
-        ws.onmessage = null
-        ws.onopen = null
-        ws.close()
-      }
-    }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  // WebSocket for live pipeline events. A successful socket connect also marks the backend reachable.
+  const wsState = useAnalysisSocket({
+    onMessage: handleWsMessage,
+    onOpen: () => setHttpStatus((prev) => (prev === 'failed' ? 'connected' : prev)),
+  })
+  // Update topbar status dot based on combined HTTP + WS state (Phase 6)
+  const backendReady = httpStatus === 'connected' && wsState === 'connected'
 
   const analyzeUpload = useCallback(async (uploadId) => {
     try {
@@ -572,7 +494,7 @@ function AppInner() {
    * Core upload function with retry support (Phases 1, 4).
    * On retryable failure, stores file and begins exponential backoff loop.
    */
-  const executeUpload = useCallback(async (file) => {
+  const executeUpload = useCallback(async (file, onProgress) => {
     const controller = new AbortController()
     retryAbortRef.current = controller
 
@@ -580,10 +502,9 @@ function AppInner() {
     formData.append('file', file)
 
     try {
-      const response = await fetch(`${API_URL}/api/upload`, {
-        method: 'POST',
-        body: formData,
+      const response = await uploadWithProgress(`${API_URL}/api/upload`, formData, {
         signal: controller.signal,
+        onProgress,
       })
 
       if (response.ok) {
@@ -719,7 +640,7 @@ function AppInner() {
       addToast(`Retrying upload... attempt ${attempt}/${MAX_RETRIES}`, 'warning')
 
       try {
-      const result = await executeUpload(file, attempt - 1)
+      const result = await executeUpload(file)
       if (result === 'success') return
       if (result === 'non-retryable') {
         setRetryState(RETRY_STATE.IDLE)
@@ -754,7 +675,7 @@ function AppInner() {
   /**
    * Main upload handler — called by UploadPanel (Phases 1, 2, 4).
    */
-  const handleUpload = useCallback(async (file) => {
+  const handleUpload = useCallback(async (file, onProgress) => {
     // If retry is in progress, ignore new selection
     if (retryState === RETRY_STATE.RETRYING) {
       addToast('Upload in progress. Cancel current upload first.', 'warning')
@@ -768,7 +689,7 @@ function AppInner() {
     // Execute first attempt
     addToast('Uploading APK...', 'info')
     try {
-      const result = await executeUpload(file, 0)
+      const result = await executeUpload(file, onProgress)
       if (result !== 'success' && result !== 'non-retryable') {
         startRetryLoop(file)
       }

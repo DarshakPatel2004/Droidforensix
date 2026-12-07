@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState, useRef, useEffect } from 'react'
+import { createContext, useCallback, useContext, useMemo, useState, useRef, useEffect } from 'react'
 import '../styles/Toast.css'
 
 const ToastContext = createContext(null)
@@ -43,8 +43,11 @@ function ToastProvider({ children }) {
     }
   }, [])
 
+  // A new object each render would re-render every consumer on each toast change.
+  const contextValue = useMemo(() => ({ addToast, removeToast }), [addToast, removeToast])
+
   return (
-    <ToastContext.Provider value={{ addToast, removeToast }}>
+    <ToastContext.Provider value={contextValue}>
       {children}
       <div className="toast-container">
         {toasts.map(toast => (
