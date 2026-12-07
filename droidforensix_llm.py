@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
@@ -54,6 +55,20 @@ def _ollama_available(host: str, timeout: float = 2.0) -> bool:
         return True
     except (OSError, socket.error):
         return False
+
+
+def ollama_model_installed(host: str, model: str, timeout: float = 2.0) -> bool:
+    """Return True if `model` appears in Ollama's /api/tags list.
+
+    Raises OSError if Ollama cannot be queried; callers must not treat that as "missing".
+    """
+    url = f"{_normalize_ollama_host(host)}/api/tags"
+    with urllib.request.urlopen(url, timeout=timeout) as response:
+        tags = json.load(response)
+    installed = {entry.get("name", "") for entry in tags.get("models", [])}
+    # Ollama lists untagged models as "<name>:latest"
+    wanted = model if ":" in model else f"{model}:latest"
+    return wanted in installed
 
 
 # ---------------------------------------------------------------------------

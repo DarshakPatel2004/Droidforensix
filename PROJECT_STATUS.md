@@ -1,6 +1,6 @@
 # DroidForensix: project status
 
-Read this first if you are an agent starting work here. It says where the project stands, what is open, and what must not be claimed. It is a snapshot. Verify anything that matters against git and the files it names. Last updated: 2026-12-06.
+Read this first if you are an agent starting work here. It says where the project stands, what is open, and what must not be claimed. It is a snapshot. Verify anything that matters against git and the files it names. Last updated: 2026-12-07.
 
 **Update rule (mandatory):** every change to the repo, its branches, its data, its numbers, or its open items must be recorded here in the same session, as a new entry in the Change log at the bottom. Each entry must let someone revert the change: the commit or branch before, the commit or branch after, and the exact revert step. If you change this file's contents, add a log entry too.
 
@@ -10,9 +10,9 @@ An offline Android APK forensics pipeline. `analysis/` runs 18 steps per APK and
 
 ## Repo state
 
-- **Branch:** `main`, checked out. Its working tree has one untracked folder, `evaluation/gt_relabel/`. It is not ignored and not committed.
+- **Branch:** `main` at `56a02f1` (PR #27 merged), tracking `origin/main`. Repo-hygiene work is on `chore/repo-hygiene`, uncommitted. `main`'s working tree has one untracked folder, `evaluation/gt_relabel/`. It is not ignored and not committed.
 - **Feature branch:** `feat/konfety-circl-enrichment-recovered` holds the konfety-circl enrichment WIP (commit `fa96a48`). It has not been merged. Its status against `main` has not been checked.
-- **Branch sprawl:** about 30 local branches exist, including several `fix/*`, `feat/*` and `chore/*` branches. Their merge status has not been audited. Do not assume a branch is abandoned or merged without checking.
+- **Branch sprawl:** after the 2026-12-07 cleanup, 9 local branches remain. 7 of them are not merged into `main` and are listed in Open work item 5. Check `git branch --merged main` before assuming any branch is merged or abandoned.
 - **Python:** the project targets Python 3.15. Local interpreter: `.venv/Scripts/python.exe`. CI runs pytest, ruff and `npm run build`.
 
 ## Honest numbers (quote these, not headline counts)
@@ -29,13 +29,18 @@ Ground truth: `ground_truth_all_corrected.csv`.
 
 ## Open work
 
-1. **Dev relabel proposal (`evaluation/gt_relabel/`), not applied.** `dev_relabel_impact.txt` shows the proposed dev relabels would move precision from 0.837 to 0.608 (scoreable 119 to 188). Only 1 of 69 relabelled rows is already named correctly by the current matcher. Do not apply these relabels without a decision. The folder is untracked. The build script says to gitignore it or review it before committing.
+1. **Dev relabel proposal (`evaluation/gt_relabel/`), not applied.** `dev_relabel_impact.txt` shows the proposed dev relabels would move precision from 0.837 to 0.608 (scoreable 119 to 188). Only 1 of 69 relabelled rows is already named correctly by the current matcher. Do not apply these relabels without a decision. The folder is untracked and now gitignored (2026-12-07), so it stays local. Review it before any commit.
 2. **C2 gold set (`evaluation/c2_gold/`), human review not done.** The 71-row review queue holds model proposals only, not human-confirmed labels. Labels are provisional. Do not quote C2 accuracy from this set. Details: `evaluation/c2_gold/STATUS.md`.
 3. **Packed samples blocked or deferred** (details in `issues.md`):
    - Ijiami (Calculator x3): VMProtect-style native code. The emulator oracle stalls with `UC_ERR_EXCEPTION`. Needs Ghidra devirtualisation or a different approach.
    - Native-keyed (M PARIWAHAN, PNB ONE ACTIVATION): the JNI shim faults on `GetStaticObjectField` (`WRITE_UNMAPPED` at `0xd030910`). Needs heap-backed jclass structs.
    - ZipCrypto containers (MediaPlayer2, Tubi-inin, Google Video): offline password cracking failed. Likely needs a complainant-supplied password.
-4. **Konfety-circl enrichment:** WIP on its own branch, not merged. Its state needs review before anyone builds on it.
+4. **Konfety-circl enrichment:** the branch `feat/konfety-circl-enrichment-recovered` (commit `fa96a48`) was already merged into `main`, and it was deleted on 2026-12-07 with other merged branches. Its code is on `main`, but its state still needs review before anyone builds on it.
+5. **Repo cleanup, still open (needs the owner's decision):**
+   - Unmerged local branches, kept on purpose: `backup/dup-malben-fix`, `chore/deps-lock-and-httpx`, `docs/log-pr-27-merge`, `feature/malpedia-malwarebazaar-crosscheck`, `feature/malwarebazaar-crosscheck`, `fix/vercel-results`, `live`. Keep or delete each one.
+   - Root ground-truth CSVs (`ground_truth_check_all.csv`, `ground_truth_check_summary.csv`, `ground_truth_v1.5.csv`, `ground_truth_all_corrected_100legit.csv`) are referenced by code and docs. Moving them breaks those paths. Update the references first.
+   - `evidence_2026-08-30/` is tracked in git. Moving it is a history-visible change, so it needs a decision.
+   - Move root research scripts into `research/` (CLAUDE.md says they are off the product path). Separate PR, because imports may break.
 
 ## Do not
 
@@ -49,6 +54,8 @@ Ground truth: `ground_truth_all_corrected.csv`.
 
 - Commands and architecture: `CLAUDE.md`
 - Coding standards: `AGENTS.md`
+- Checks before push: `scripts/check.ps1` (same steps as CI). Dev servers: `scripts/start_dev.ps1` (logs in `logs/`).
+- Older change-log entries: `docs/status-log-archive.md`
 - Evaluation method: `evaluation/METHODOLOGY.md`, `evaluation/HOLDOUT_SPLIT.md`
 - Family attribution findings: `evaluation/FAMILY_ATTRIBUTION_FINDINGS.md`
 - Packed-sample blockers: `issues.md`
@@ -61,6 +68,22 @@ Update the "Last updated" date and the sections above whenever the repo state, a
 ## Change log
 
 Newest first. Each entry records the state before and after, so any change can be backtracked.
+
+### 2026-12-07: Repo hygiene: model check, check and start scripts, ignore rules, branch cleanup, log archive
+
+- Before: `main` at `56a02f1`, untracked `evaluation/gt_relabel/`. `main` had no upstream. 29 local branches, 27 remote-tracking. A stale worktree entry `D:/DroidForensix-deps` (branch `chore/deps-lock-and-httpx`, dir missing). Startup did not check that `OLLAMA_MODEL` was installed. No local pre-push script. Dev servers were started by hand. This file held 11 change-log entries.
+- Branches (done in the same session, outside the commit): deleted 20 local branches that git reports as merged into `main` (`git branch -d`, so unmerged work was never removed). Their last SHAs are listed here so each can be restored: `C2-rework` and `report-rework` (`be59fdd`), `chore/codeowners-live` (`535bfbb`), `chore/remove-dead-frontend` (`cf6a0e3`), `chore/untrack-family-models` (`7948661`), `docs/project-status` (`7c7ca46`), `docs/readme-refresh` (`8800750`), `feat/family-shape-gate` (`84e4dde`), `feat/frontend-spec-shell` (`873a897`), `feat/konfety-circl-enrichment-recovered` (`fa96a48`), `feat/malben-eval-harness` (`c0a43cd`), `feat/review-issues-1-4` (`414b67e`), `fix/audit-followups` (`86e2522`), `fix/c2-tiers-host-parse` (`6f937ae`), `fix/eval-guard-model-untrack` (`f70fa4a`), `fix/frontend-sample-isolation` (`22d8da0`), `fix/konfety-circl-enrichment` (`6a5bad2`), `fix/results-page-final` (`1846ca8`), `fix/sanity-verdict-overrides` (`d55878a`), `fix/vercel-deploy` (`e9f01d0`), `publish/forensics` (`e6c15cd`). Restore one with `git branch <name> <sha>`.
+     Worktree: `git worktree prune` removed the stale `D:/DroidForensix-deps` entry. Its directory was already gone.
+     `D:\Ollama\` (open item from 2026-12-06) was already absent when checked, so nothing was deleted there.
+- After (branch `chore/repo-hygiene`, committed):
+  1. `ollama_model_installed()` in `droidforensix_llm.py` reads `/api/tags`. `backend/main.py` calls it at startup and logs an ERROR if the model is missing or Ollama cannot be queried. It does not stop the backend, so non-LLM pages still work. Tests: `tests/test_ollama_model_check.py`.
+  2. `scripts/check.ps1` runs the CI steps (ruff on CI paths, pytest not-slow, vitest, build) and stops at the first failure.
+  3. `scripts/start_dev.ps1` starts backend and frontend hidden, with output in `logs/*.log` and PIDs in `logs/pids.txt`.
+  4. `.gitignore`: root scratch `/_offload/`, `/chat_*.md`, `/session-*.md`, `/PoC_*.zip`. These rules do not untrack anything already in git.
+  5. Older change-log entries moved to `docs/status-log-archive.md`.
+  6. `main` now tracks `origin/main`.
+- Revert: `git branch --unset-upstream main`; `git checkout main`; `git branch -D chore/repo-hygiene` (drops items 1 to 5 if uncommitted); restore this file and `.gitignore` from `main` if they were committed. Delete `docs/status-log-archive.md` and `scripts/check.ps1`, `scripts/start_dev.ps1`, `tests/test_ollama_model_check.py`.
+- Not done, needs the owner's OK: the deletions and moves listed in Open work item 5.
 
 ### 2026-12-06: Review issues 1 to 4 (frontend only)
 
@@ -100,46 +123,9 @@ Newest first. Each entry records the state before and after, so any change can b
 - Revert: remove the `OLLAMA_MODELS` user env var (`[Environment]::SetEnvironmentVariable('OLLAMA_MODELS', $null, 'User')`) to go back to the C: store. Delete `D:\Ollama\` to discard the partial download. Mistral was never removed.
 - Not done: qwen not installed; mistral not removed; the user's request to remove the old model is still open.
 
-### 2026-12-06: Merged PR #26 into main
-
-- Before: `main` at `ae1bb86`. PR #26 open, checks passing (test-backend, test-frontend, GitGuardian, Vercel).
-- After: `main` at `e866600` (merge commit "Merge pull request #26"). Branch `docs/project-status` kept on origin. `PROJECT_STATUS.md` and the `CLAUDE.md` "Read first" section are now on `main`.
-- Revert: `git revert -m 1 e866600` on `main` (undoes the merge; the branch commits stay), then push after review.
-
-### 2026-12-06: Added GitHub CLI folder to the user PATH
-
-- Before: `C:\Program Files\GitHub CLI` not on the user PATH; `gh` only ran by full path.
-- After: folder appended to the user-scope PATH (Windows environment variable, not in the repo). Takes effect in newly started terminals. Verified in the registry value only; not yet confirmed in a fresh terminal.
-- Revert: remove the `C:\Program Files\GitHub CLI` entry from the user PATH, e.g. via System Properties > Environment Variables, or in PowerShell: `[Environment]::SetEnvironmentVariable('Path', (([Environment]::GetEnvironmentVariable('Path','User') -split ';' | Where-Object { $_ -ne 'C:\Program Files\GitHub CLI' }) -join ';'), 'User')`.
-
-### 2026-12-06: Pushed branch and opened PR #26
-
-- Before: `docs/project-status` local only, at `41c9762`.
-- After: pushed to `origin/docs/project-status`. PR #26 open against `main`: https://github.com/DarshakPatel2004/Droidforensix/pull/26. Not merged.
-- Revert: close PR #26 without merging, then `git push origin --delete docs/project-status`. To undo locally, `git checkout main && git branch -D docs/project-status`.
-- Note: `gh` is at `C:\Program Files\GitHub CLI\gh.exe`. Its folder was added to the user PATH afterwards (see the entry above).
-
-### 2026-12-06: Committed status file and read-first pointer
-
-- Before: `main` at `ae1bb86`. `PROJECT_STATUS.md` and the `CLAUDE.md` edit uncommitted.
-- After: branch `docs/project-status` at `d06ba22` (commit "docs: add PROJECT_STATUS.md as the first-read status and change log"). Not pushed. Repo-local git identity set to the user's GitHub noreply address.
-- Revert: `git checkout main && git branch -D docs/project-status` to drop the branch. To keep the branch but undo the commit, `git reset --hard ae1bb86` while on that branch.
-
 Entry format:
 
 - **YYYY-MM-DD: short description**
   - Before: branch and commit (e.g. `main` at `ae1bb86`), plus any uncommitted or untracked state.
   - After: branch and commit, or what is uncommitted.
   - Revert: the exact command or step that undoes it (e.g. `git checkout <before-branch>`, `git revert <sha>`, `git restore <file>`).
-
-### 2026-12-06: Status file created
-
-- Before: branch `feat/konfety-circl-enrichment-recovered` at `fa96a48`, with `evaluation/gt_relabel/` untracked.
-- After: branch `main` at `ae1bb86`, with `evaluation/gt_relabel/` still untracked. `PROJECT_STATUS.md` created at the repo root, uncommitted.
-- Revert: delete `PROJECT_STATUS.md`. To return to the feature branch, run `git checkout feat/konfety-circl-enrichment-recovered`.
-
-### 2026-12-06: Update rule and change log added
-
-- Before: `PROJECT_STATUS.md` had no update rule or change log.
-- After: update rule, change log, and "read first" note added. `CLAUDE.md` now points agents here (see the "Read first" section in `CLAUDE.md`), uncommitted.
-- Revert: remove the added sections from `PROJECT_STATUS.md`, and remove the "Read first" section from `CLAUDE.md` (`git restore CLAUDE.md` if it is clean, otherwise delete that section by hand).
