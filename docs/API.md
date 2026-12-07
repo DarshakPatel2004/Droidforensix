@@ -122,7 +122,7 @@ All under `/api/sample/{sample_id}/dissection`. Every route except `strings` acc
 |--------|------|-------------|
 | GET | `/api/sample/{sample_id}/threat-intel` | Aggregated C2 indicator intel (VT/OTX/Shodan/Censys) |
 | GET | `/api/sample/{sample_id}/community-intel` | Community/C2 enrichment |
-| GET | `/api/sample/{sample_id}/threat-summary` | Summarized threat picture |
+| GET | `/api/sample/{sample_id}/threat-summary` | Summarized threat picture. Also returns `scored` (false when the sample was never scored, so `severity: "low"` means nothing), `assessment_method`, `assessment_confidence` (0-1), `needs_manual_review`, `family_method`, `payloads_count`, `chains_count` |
 | GET | `/api/sample/{sample_id}/threat-intel/export/csv` | CSV blocklist (`droidforensix_<sha16>_blocklist.csv`) |
 | GET | `/api/sample/{sample_id}/threat-intel/export/stix` | STIX 2.0 bundle (JSON download) |
 | GET | `/api/sample/{sample_id}/threat-intel/export/yara` | Auto-built `.yar` rule from extracted indicators |

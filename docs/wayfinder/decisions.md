@@ -1,0 +1,56 @@
+# Decisions: Simple and Advanced frontend
+
+Detail for each decision on the [map](map.md). Each decision lives here once; the map only gists it.
+
+## Round 1
+
+**Destination.** One frontend with a Simple/Advanced toggle, not a separate app. The existing analyst view stays as Advanced.
+
+**Audience.** The normie is someone who uploads an app file and reads the result. Sharing a result with an analyst is out of scope.
+
+**Labels.** Simple mode uses App file, Risk level, Known malware type, and Suspicious servers and fingerprints. Technical terms appear in Advanced and in `GLOSSARY.md`.
+
+**Confidence and caveat.** Every Simple-mode result shows a confidence level and one caveat line. Source of the confidence level is open: see [0001](0001-simple-mode-confidence.md).
+
+**Detail hidden.** Simple mode shows only the risk level, a short summary and a next-step line. Collapsed detail is not shown.
+
+## Round 2
+
+**Risk level source.** Map the existing `severity` buckets: low to Safe, medium to Suspicious, high or critical to Dangerous. `risk_score` stays in Advanced.
+
+**Summary source.** Fixed sentences per risk level, filled with counts from the result. The LLM summary is not used in Simple mode.
+
+**Toggle scope.** One toggle in the header, saved in browser local storage.
+
+**Default.** Simple for first-time visitors.
+
+**Visuals.** The existing design tokens and components in `frontend/src/DESIGN_SYSTEM.md`, for both modes. Simple mode uses larger type and fewer elements.
+
+**Screens.** Upload, progress and result pages get Simple mode. Sample list and search stay shared, with simplified labels.
+
+## Round 4
+
+Made while planning and building.
+
+**Confidence level (ticket 0001).** From `llm_assessment.confidence` and `method`: High at 0.8 or more, Medium at 0.5 or more, else Low. A `heuristic_*` method caps it at Medium; `needs_manual_review` caps it at Low.
+
+**Backend.** Additive fields on `GET /api/sample/{id}/threat-summary` (`scored`, `assessment_method`, `assessment_confidence`, `needs_manual_review`, `family_method`, `payloads_count`, `chains_count`), not a new route and not a frontend-only design. Reason: the full result averages 2.2 MB and reaches 26 MB. The pipeline and verdict logic are untouched.
+
+**Unscored samples.** The API reports `severity: "low"` for a sample that was never scored. Simple mode shows "Couldn't be checked" when `scored` is false, never Safe. Its next-step line is "Try the upload again. If it keeps failing, ask someone who knows security."
+
+**Found in real data, then fixed.** Payload and chain counts are capped upstream (exactly 500), so Simple mode says "more than 100". A Safe result hides the Known malware type, because attribution matched the packer family Secapk on a benign app.
+
+**Toggle placement.** In the main content header on every screen, including upload.
+
+**Sidebar list in Simple mode.** Hides severity and family per row, since the list route reports "low" for unscored samples.
+
+## Round 3
+
+**Next-step lines.** Fixed text per risk level:
+- Safe: "No action needed. Re-check if you installed it from an unknown source."
+- Suspicious: "Don't rely on it for sensitive data. Ask someone who knows security to review it."
+- Dangerous: "Don't install or open it. If it's already on a device, remove it and tell your IT or security contact."
+
+**Out of scope.** Sharing or exporting results; backend pipeline or verdict changes; LLM summary in Simple mode.
+
+**Map location.** Local markdown under `docs/wayfinder/`, not GitHub issues.
