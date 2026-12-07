@@ -517,6 +517,14 @@ async def api_get_threat_summary(sample_id: str) -> dict:
         "similar_samples_count": similar_count,
         "c2_count": len(_unique_c2_indicators(c2_list)),
         "obfuscation_score": obfuscation.get("obfuscation_score", 0),
+        # Simple mode: an assessment without a method was never scored (stopped early or LLM crashed).
+        "scored": bool(assessment.get("method")),
+        "assessment_method": assessment.get("method"),
+        "assessment_confidence": round(float(assessment.get("confidence", 0.0) or 0.0), 2),
+        "needs_manual_review": bool(result.get("needs_manual_review") or assessment.get("needs_manual_review")),
+        "family_method": family_data.get("method"),
+        "payloads_count": len(result.get("payloads", []) or []),
+        "chains_count": len(result.get("threat_chains", []) or []),
     }
 
 

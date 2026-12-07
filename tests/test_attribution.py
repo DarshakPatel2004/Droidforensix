@@ -287,6 +287,53 @@ class TestThreatSummary:
         response = client.get("/api/sample/bad_id/threat-summary")
         assert response.status_code == 404
 
+    def test_threat_summary_simple_mode_fields(self, client):
+        data = client.get("/api/sample/test_sample_001/threat-summary").json()
+        assert data["scored"] is True
+        assert data["assessment_method"] == "llm"
+        assert data["assessment_confidence"] == 0.92
+        assert data["needs_manual_review"] is False
+        assert data["family_method"] == "ensemble"
+        assert data["payloads_count"] == 0
+        assert data["chains_count"] == 0
+
+    @pytest.mark.parametrize(
+        "assessment, top_level, expect_scored, expect_method, expect_review",
+        [
+            # LLM crashed: severity low, score 0, confidence 0.0, no method key.
+            ({"severity": "low", "risk_score": 0, "confidence": 0.0}, {}, False, None, False),
+            # Pipeline stopped before step 7: no assessment at all.
+            ({}, {}, False, None, False),
+            # Heuristic benign skip is a real score.
+            ({"severity": "low", "risk_score": 45, "confidence": 0.9, "method": "heuristic_benign_skip"},
+             {}, True, "heuristic_benign_skip", False),
+            # Manual review flag can sit on the result or on the assessment.
+            ({"severity": "medium", "risk_score": 40, "confidence": 0.6, "method": "llm"},
+             {"needs_manual_review": True}, True, "llm", True),
+            ({"severity": "medium", "risk_score": 40, "confidence": 0.6, "method": "llm",
+              "needs_manual_review": True}, {}, True, "llm", True),
+            # A null confidence must not crash the route.
+            ({"severity": "high", "risk_score": 70, "confidence": None, "method": "llm"}, {}, True, "llm", False),
+        ],
+    )
+    def test_threat_summary_scored_states(
+        self, client, monkeypatch, assessment, top_level, expect_scored, expect_method, expect_review
+    ):
+        import copy
+
+        variant = copy.deepcopy(SAMPLE_RESULT)
+        variant["llm_assessment"] = assessment
+        variant.update(top_level)
+        monkeypatch.setattr(
+            "backend.routers.samples.load_result",
+            lambda sample_id: variant if sample_id == "test_sample_001" else None,
+        )
+        data = client.get("/api/sample/test_sample_001/threat-summary").json()
+        assert data["scored"] is expect_scored
+        assert data["assessment_method"] == expect_method
+        assert data["needs_manual_review"] is expect_review
+        assert 0.0 <= data["assessment_confidence"] <= 1.0
+
 
 class TestAttribution:
 
