@@ -522,7 +522,6 @@ async def api_get_threat_summary(sample_id: str) -> dict:
         "assessment_method": assessment.get("method"),
         "assessment_confidence": round(float(assessment.get("confidence", 0.0) or 0.0), 2),
         "needs_manual_review": bool(result.get("needs_manual_review") or assessment.get("needs_manual_review")),
-        "family_method": family_data.get("method"),
         "payloads_count": len(result.get("payloads", []) or []),
         "chains_count": len(result.get("threat_chains", []) or []),
     }

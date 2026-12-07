@@ -36,6 +36,18 @@ describe('UploadPanel', () => {
     expect(screen.getByText('Done')).toBeTruthy()
   })
 
+  test('Simple mode uses plain labels and hides the hash line', () => {
+    const samples = [
+      { fileName: 'malware.apk', sha256: 'abc123def4567890abcdef1234567890abcdef12', status: 'analyzed' },
+    ]
+    renderUploadPanel({ samples, simple: true })
+    expect(screen.getByText('Drop your app file here')).toBeTruthy()
+    expect(screen.getByText('Recent app files')).toBeTruthy()
+    expect(screen.getByText('Checked')).toBeTruthy()
+    expect(screen.queryByText('Recent Samples')).toBeNull()
+    expect(screen.queryByText(/abc123def4567890abcdef12/)).toBeNull()
+  })
+
   test('shows retry progress bar when retrying', () => {
     renderUploadPanel({ retryState: 'retrying', retryAttempt: 2 })
     expect(screen.getByText(/Retrying Upload/)).toBeTruthy()

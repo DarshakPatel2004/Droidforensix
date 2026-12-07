@@ -1,7 +1,7 @@
 import { useState, useCallback, useMemo } from 'react'
 import '../styles/SampleSearch.css'
 
-export default function SampleSearch({ onSelect, samples }) {
+export default function SampleSearch({ onSelect, samples, simple = false }) {
   const [query, setQuery] = useState('')
   // Holds the last submitted query. Results are derived from it, so a sample list that loads later still shows.
   const [submitted, setSubmitted] = useState('')
@@ -21,11 +21,11 @@ export default function SampleSearch({ onSelect, samples }) {
       <div className="sample-search-bar">
         <input
           className="sample-search-input"
-          placeholder="Search by hash, package name, or family..."
+          placeholder={simple ? 'Search by file name...' : 'Search by hash, package name, or family...'}
           value={query}
           onChange={e => setQuery(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && doSearch()}
-          aria-label="Search samples"
+          aria-label={simple ? 'Search app files' : 'Search samples'}
         />
         <button className="btn-primary sample-search-btn" onClick={doSearch}>
           Search
@@ -40,15 +40,17 @@ export default function SampleSearch({ onSelect, samples }) {
         <div className="sample-search-results">
           {results.map((s, i) => (
             <button key={s.sha256 || i} className="sample-search-row" onClick={() => onSelect?.(s)}>
-              {s.sha256?.substring(0, 16) || s.sample_id?.substring(0, 16)}...
-              {s.package_name && <span className="text-muted">{s.package_name}</span>}
-              {s.family && <span className="text-amber">{s.family}</span>}
+              {simple
+                ? (s.name || s.fileName || `${s.sha256?.substring(0, 16)}...`)
+                : <>{s.sha256?.substring(0, 16) || s.sample_id?.substring(0, 16)}...</>}
+              {!simple && s.package_name && <span className="text-muted">{s.package_name}</span>}
+              {!simple && s.family && <span className="text-amber">{s.family}</span>}
             </button>
           ))}
         </div>
       )}
       {query && results.length === 0 && (
-        <div className="empty-state">No samples found</div>
+        <div className="empty-state">{simple ? 'No app files found' : 'No samples found'}</div>
       )}
     </div>
   )

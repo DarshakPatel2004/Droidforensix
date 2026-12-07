@@ -34,11 +34,15 @@ Made while planning and building.
 
 **Confidence level (ticket 0001).** From `llm_assessment.confidence` and `method`: High at 0.8 or more, Medium at 0.5 or more, else Low. A `heuristic_*` method caps it at Medium; `needs_manual_review` caps it at Low.
 
-**Backend.** Additive fields on `GET /api/sample/{id}/threat-summary` (`scored`, `assessment_method`, `assessment_confidence`, `needs_manual_review`, `family_method`, `payloads_count`, `chains_count`), not a new route and not a frontend-only design. Reason: the full result averages 2.2 MB and reaches 26 MB. The pipeline and verdict logic are untouched.
+**Backend.** Additive fields on `GET /api/sample/{id}/threat-summary` (`scored`, `assessment_method`, `assessment_confidence`, `needs_manual_review`, `payloads_count`, `chains_count`), not a new route and not a frontend-only design. Reason: the full result averages 2.2 MB and reaches 26 MB. The pipeline and verdict logic are untouched.
 
 **Unscored samples.** The API reports `severity: "low"` for a sample that was never scored. Simple mode shows "Couldn't be checked" when `scored` is false, never Safe. Its next-step line is "Try the upload again. If it keeps failing, ask someone who knows security."
 
 **Found in real data, then fixed.** Payload and chain counts are capped upstream (exactly 500), so Simple mode says "more than 100". A Safe result hides the Known malware type, because attribution matched the packer family Secapk on a benign app.
+
+**Metrics audit across all 114 local samples.** Three mismatches fixed: the family now comes from `/family` (13 samples disagreed with Advanced); a Safe result hides the server count (16 samples); the summary says "possible suspicious server addresses" (static flags). Left alone and reported: Confidence is High on 84 of 114 results (the assessment's own figure, not a measured accuracy); 20 low-severity results carry a risk score of 50 from the benign-skip heuristic, which Advanced shows as "low 50/100"; 7 flagged results have no counts and get the generic sentence.
+
+**Upload screen in Simple mode.** "Recent app files", "Find an app file", "Checked", search by file name, and no hash line or family names. "APK files only" stays because users need to know which file to pick.
 
 **Toggle placement.** In the main content header on every screen, including upload.
 

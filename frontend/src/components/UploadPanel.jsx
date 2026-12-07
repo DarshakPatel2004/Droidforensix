@@ -341,7 +341,7 @@ export default function UploadPanel({
         {samples.length > 0 && (
           <div className="recent-samples card">
             <div className="card-header">
-              <h3>Recent Samples</h3>
+              <h3>{simple ? 'Recent app files' : 'Recent Samples'}</h3>
               <span className="sample-count">{samples.length}</span>
               <button type="button" className="sample-clear-btn" onClick={onClearSamples}>
                 Clear
@@ -353,7 +353,7 @@ export default function UploadPanel({
                   <div className="sample-row-icon"><Icon name="file" /></div>
                   <div className="sample-row-info">
                     <p className="sample-row-name" title={sample.fileName}>{sample.fileName}</p>
-                    <p className="sample-row-hash">{sample.sha256.substring(0, 24)}...</p>
+                    {!simple && <p className="sample-row-hash">{sample.sha256.substring(0, 24)}...</p>}
                     {sample.uploadedAt && (
                       <p className="sample-row-time">{new Date(sample.uploadedAt).toLocaleString()}</p>
                     )}
@@ -363,7 +363,7 @@ export default function UploadPanel({
                       {sample.status === 'uploaded' && 'Queued'}
                       {sample.status === 'analyzing' && 'Analyzing'}
                       {sample.status === 'completed' && 'Done'}
-                      {sample.status === 'analyzed' && 'Analyzed'}
+                      {sample.status === 'analyzed' && (simple ? 'Checked' : 'Analyzed')}
                       {sample.status === 'failed' && 'Failed'}
                     </span>
                     <button

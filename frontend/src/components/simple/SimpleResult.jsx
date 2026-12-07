@@ -7,15 +7,18 @@ const RISK_ICON = { safe: 'check', suspicious: 'alert', dangerous: 'error', unch
 
 export default function SimpleResult({ view, fileName }) {
   const { risk, confidence, family, summary, scored, serverCount } = view
-  // A "Safe" result with a malware type beside it reads as a contradiction (attribution can match a packer family).
-  const showFamily = risk.key === 'suspicious' || risk.key === 'dangerous'
+  // A Safe result next to a malware type or a suspicious-server count reads as a contradiction:
+  // attribution can match a packer family, and static server flags appear on 16 of 39 local Safe results.
+  const flagged = risk.key === 'suspicious' || risk.key === 'dangerous'
   const facts = scored
     ? [
         { label: 'Confidence', value: confidence },
-        ...(showFamily
-          ? [{ label: 'Known malware type', value: family.name ? `${family.name} (${family.level} confidence)` : 'Not identified' }]
+        ...(flagged
+          ? [
+              { label: 'Known malware type', value: family.name ? `${family.name} (${family.level} confidence)` : 'Not identified' },
+              { label: 'Suspicious servers and fingerprints', value: countLabel(serverCount) },
+            ]
           : []),
-        { label: 'Suspicious servers and fingerprints', value: countLabel(serverCount) },
       ]
     : []
 

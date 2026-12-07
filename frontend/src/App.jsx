@@ -799,12 +799,13 @@ function AppInner() {
                 />
                 <div>
                   <div className="section-title" style={{ marginBottom: 12 }}>
-                    Sample Search
+                    {simple ? 'Find an app file' : 'Sample Search'}
                   </div>
                   <SampleSearch
                     apiUrl={API_URL}
                     samples={visibleSamples}
                     onSelect={handleSelectSample}
+                    simple={simple}
                   />
                 </div>
               </div>

@@ -42,10 +42,11 @@ describe('SimpleResult', () => {
     expect(screen.getByText('2')).toBeTruthy()
   })
 
-  test('a Safe result does not show a malware type next to it', () => {
-    render(<SimpleResult view={viewFor('safe')} />)
+  test('a Safe result shows neither a malware type nor a server count', () => {
+    render(<SimpleResult view={viewFor('safe', { serverCount: 4 })} />)
     expect(screen.queryByText('Known malware type')).toBeNull()
     expect(screen.queryByText(/FluBot/)).toBeNull()
+    expect(screen.queryByText('Suspicious servers and fingerprints')).toBeNull()
     expect(screen.getByText('Confidence')).toBeTruthy()
   })
 

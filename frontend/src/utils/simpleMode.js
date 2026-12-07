@@ -61,7 +61,8 @@ export function confidenceLevel({ scored, method, confidence, needsManualReview 
 // Weaker attribution layers cap at Medium; "none" means nothing was identified.
 const WEAK_FAMILY_METHODS = new Set(['llm', 'knowledge_base_fallback'])
 
-export function familyInfo({ family, confidence, family_method: method } = {}) {
+// Takes the GET /family shape. threat-summary's family is the stored one and can disagree with the Advanced header.
+export function familyInfo({ family, confidence, method } = {}) {
   if (!family || family === 'unknown' || method === 'none') return { name: null, level: null }
   const band = bandOf(confidence)
   const level = band === 'High' && WEAK_FAMILY_METHODS.has(method) ? 'Medium' : band
@@ -99,7 +100,8 @@ export function summarySentence(summary) {
   const servers = count(summary.c2_count)
   const payloads = count(summary.payloads_count)
   const chains = count(summary.chains_count)
-  if (servers) parts.push(`contacts ${plural(servers, 'suspicious server', 'suspicious servers')}`)
+  // Static flags, not confirmed command-and-control, so "possible" and not "contacts".
+  if (servers) parts.push(`contains ${plural(servers, 'possible suspicious server address', 'possible suspicious server addresses')}`)
   if (payloads) parts.push(`hides ${plural(payloads, 'piece', 'pieces')} of extra code`)
   if (chains) parts.push(`shows ${plural(chains, 'suspicious behavior pattern', 'suspicious behavior patterns')}`)
   if (!parts.length) return 'This app file has traits that look risky, but nothing specific stood out.'

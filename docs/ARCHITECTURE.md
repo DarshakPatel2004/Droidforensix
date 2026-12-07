@@ -127,7 +127,7 @@ React/Vite, a viewer over the REST routes and `/ws`. It has two modes behind one
 pipeline_result.json            (written by analysis/, read-only here)
   -> GET /api/sample/{id}/threat-summary     ~1 KB; severity, scored, assessment_method,
                                              assessment_confidence, needs_manual_review,
-                                             family, family_method, c2/payload/chain counts
+                                             c2/payload/chain counts (family comes from GET /family)
   -> frontend/src/
        state/uiMode.js, UiModeProvider.jsx   mode context + saved choice (works if storage throws)
        utils/simpleMode.js                   pure logic: risk level, confidence, family, copy
@@ -145,7 +145,9 @@ Rules that keep Simple mode honest:
 - **`scored` gates the result.** The API reports `severity: "low"` for a sample that was never scored, which would read as Safe. `scored` is true only when the assessment has a `method`; otherwise Simple shows "Couldn't be checked".
 - **Confidence** is `assessment_confidence` banded High at 0.8 or more and Medium at 0.5 or more, else Low. A `heuristic_*` method caps it at Medium and `needs_manual_review` caps it at Low. The assessment confidence is the model's own figure, not a calibrated accuracy.
 - **Counts** of 100 or more show as "more than 100" because the pipeline caps some lists (real results show exactly 500).
-- The Known malware type is shown only for Suspicious and Dangerous results.
+- **The Known malware type comes from `GET /api/sample/{id}/family`**, the source the Advanced header uses. `threat-summary` returns the family stored in the result file, which was stale on 13 of 114 local samples (for example "unknown" where `/family` says Jiagu). A failed `/family` request reads as "Not identified".
+- The Known malware type and the suspicious-server count are shown only for Suspicious and Dangerous results. On a Safe result they read as a contradiction: attribution can match a packer family on a benign app, and static server flags appear on 16 of the 39 local Safe results.
+- Server counts are static flags, not confirmed command-and-control, so the sentence says "possible suspicious server addresses", not "contacts".
 - Simple mode reads the small summary route, not the full result, which averages 2.2 MB and reaches 26 MB.
 
 Design record: `docs/wayfinder/` and `GLOSSARY.md`.

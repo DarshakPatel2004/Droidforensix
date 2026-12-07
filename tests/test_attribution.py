@@ -293,7 +293,6 @@ class TestThreatSummary:
         assert data["assessment_method"] == "llm"
         assert data["assessment_confidence"] == 0.92
         assert data["needs_manual_review"] is False
-        assert data["family_method"] == "ensemble"
         assert data["payloads_count"] == 0
         assert data["chains_count"] == 0
 

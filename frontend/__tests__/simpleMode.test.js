@@ -59,17 +59,17 @@ describe('confidenceLevel', () => {
 
 describe('familyInfo', () => {
   it('returns no name for unknown, missing or method none', () => {
-    expect(familyInfo({ family: 'unknown', confidence: 0.9, family_method: 'signature_v3' }).name).toBeNull()
-    expect(familyInfo({ family: 'FluBot', confidence: 0.9, family_method: 'none' }).name).toBeNull()
+    expect(familyInfo({ family: 'unknown', confidence: 0.9, method: 'signature_v3' }).name).toBeNull()
+    expect(familyInfo({ family: 'FluBot', confidence: 0.9, method: 'none' }).name).toBeNull()
     expect(familyInfo({}).name).toBeNull()
     expect(familyInfo().name).toBeNull()
   })
 
   it('caps the weaker attribution layers at Medium', () => {
-    expect(familyInfo({ family: 'FluBot', confidence: 0.95, family_method: 'llm' }).level).toBe('Medium')
-    expect(familyInfo({ family: 'FluBot', confidence: 0.95, family_method: 'knowledge_base_fallback' }).level).toBe('Medium')
-    expect(familyInfo({ family: 'FluBot', confidence: 0.95, family_method: 'signature_v3' }).level).toBe('High')
-    expect(familyInfo({ family: 'FluBot', confidence: 0.3, family_method: 'llm' }).level).toBe('Low')
+    expect(familyInfo({ family: 'FluBot', confidence: 0.95, method: 'llm' }).level).toBe('Medium')
+    expect(familyInfo({ family: 'FluBot', confidence: 0.95, method: 'knowledge_base_fallback' }).level).toBe('Medium')
+    expect(familyInfo({ family: 'FluBot', confidence: 0.95, method: 'signature_v3' }).level).toBe('High')
+    expect(familyInfo({ family: 'FluBot', confidence: 0.3, method: 'llm' }).level).toBe('Low')
   })
 })
 
@@ -81,9 +81,9 @@ describe('summarySentence', () => {
 
   it('fills counts for suspicious and dangerous, with correct plurals', () => {
     expect(summarySentence({ scored: true, severity: 'high', c2_count: 2, payloads_count: 1, chains_count: 3 })).toBe(
-      'This app file contacts 2 suspicious servers, hides 1 piece of extra code and shows 3 suspicious behavior patterns.',
+      'This app file contains 2 possible suspicious server addresses, hides 1 piece of extra code and shows 3 suspicious behavior patterns.',
     )
-    expect(summarySentence({ scored: true, severity: 'medium', c2_count: 1 })).toBe('This app file contacts 1 suspicious server.')
+    expect(summarySentence({ scored: true, severity: 'medium', c2_count: 1 })).toBe('This app file contains 1 possible suspicious server address.')
     expect(summarySentence({ scored: true, severity: 'medium', payloads_count: 2, chains_count: 1 })).toBe(
       'This app file hides 2 pieces of extra code and shows 1 suspicious behavior pattern.',
     )
@@ -91,7 +91,7 @@ describe('summarySentence', () => {
 
   it('does not state a capped count as exact', () => {
     expect(summarySentence({ scored: true, severity: 'high', c2_count: 99, payloads_count: 100, chains_count: 500 })).toBe(
-      'This app file contacts 99 suspicious servers, hides more than 100 pieces of extra code and shows more than 100 suspicious behavior patterns.',
+      'This app file contains 99 possible suspicious server addresses, hides more than 100 pieces of extra code and shows more than 100 suspicious behavior patterns.',
     )
     expect(countLabel(99)).toBe('99')
     expect(countLabel(100)).toBe('100+')
