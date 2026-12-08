@@ -21,7 +21,7 @@ The malware family the analysis attributes to an app file. Code term: *family*. 
 Simple-mode label for indicators of compromise (IOCs): server addresses, IP addresses and file hashes found in an app file. Most are flags, not confirmed malicious infrastructure.
 
 **Confidence level**
-How sure the assessment is, shown next to the Risk level in Simple mode: High, Medium or Low. It comes from the assessment's own confidence figure, lowered when the assessment was heuristic or flagged for manual review. It is not a measured accuracy.
+How sure the assessment is, shown next to the Risk level in Simple mode: High, Medium or Low. It starts from the assessment's own confidence figure and is lowered when the assessment was heuristic, flagged for manual review, or in conflict with a strong family match. High needs independent support from a strong family match. It is not a measured accuracy.
 
 **Couldn't be checked**
 The Simple-mode result for an app file the analysis never scored. It is never shown as Safe.

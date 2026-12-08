@@ -28,6 +28,10 @@ Detail for each decision on the [map](map.md). Each decision lives here once; th
 
 **Screens.** Upload, progress and result pages get Simple mode. Sample list and search stay shared, with simplified labels.
 
+## Round 5
+
+**Confidence rule tightened (supersedes the confidence rule in Round 4).** The assessment's own confidence read High on 84 of 114 real results and is uncalibrated, so High now also needs a strong family match (`ground_truth`, `known_bad_cert`, `signature_v3` at 0.8 or more; not the in-sample `knowledge_base`) on a Suspicious or Dangerous result. Otherwise the cap is Medium. A strong family match on a Safe result reads Low (the signature and the verdict conflict). Result on the 114 local samples: 21 High, 92 Medium, 1 Low. The six Safe results that now read Low are worth a look by an analyst: a deterministic signature matched a known malware family while the pipeline rated them low severity.
+
 ## Round 4
 
 Made while planning and building.

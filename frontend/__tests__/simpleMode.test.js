@@ -25,24 +25,39 @@ describe('simpleRisk', () => {
 })
 
 describe('confidenceLevel', () => {
-  const base = { scored: true, method: 'llm', needsManualReview: false }
+  const dangerousStrong = { scored: true, method: 'llm', needsManualReview: false, risk: 'dangerous', familyStrong: true }
 
   it('uses 0.8 and 0.5 as the band edges', () => {
-    expect(confidenceLevel({ ...base, confidence: 0.8 })).toBe('High')
-    expect(confidenceLevel({ ...base, confidence: 0.79 })).toBe('Medium')
-    expect(confidenceLevel({ ...base, confidence: 0.5 })).toBe('Medium')
-    expect(confidenceLevel({ ...base, confidence: 0.49 })).toBe('Low')
-    expect(confidenceLevel({ ...base, confidence: 0 })).toBe('Low')
+    expect(confidenceLevel({ ...dangerousStrong, confidence: 0.8 })).toBe('High')
+    expect(confidenceLevel({ ...dangerousStrong, confidence: 0.79 })).toBe('Medium')
+    expect(confidenceLevel({ ...dangerousStrong, confidence: 0.5 })).toBe('Medium')
+    expect(confidenceLevel({ ...dangerousStrong, confidence: 0.49 })).toBe('Low')
+    expect(confidenceLevel({ ...dangerousStrong, confidence: 0 })).toBe('Low')
+  })
+
+  it('needs a strong family match on a flagged result to reach High', () => {
+    for (const risk of ['suspicious', 'dangerous']) {
+      expect(confidenceLevel({ ...dangerousStrong, risk, confidence: 0.95 })).toBe('High')
+      expect(confidenceLevel({ ...dangerousStrong, risk, familyStrong: false, confidence: 0.95 })).toBe('Medium')
+    }
+  })
+
+  it('never reaches High on a Safe result', () => {
+    expect(confidenceLevel({ ...dangerousStrong, risk: 'safe', familyStrong: false, confidence: 0.95 })).toBe('Medium')
+  })
+
+  it('reads Low when a strong family match conflicts with a Safe result', () => {
+    expect(confidenceLevel({ ...dangerousStrong, risk: 'safe', familyStrong: true, confidence: 0.95 })).toBe('Low')
   })
 
   it('caps a heuristic method at Medium but leaves lower bands alone', () => {
-    expect(confidenceLevel({ ...base, method: 'heuristic_benign_skip', confidence: 0.9 })).toBe('Medium')
-    expect(confidenceLevel({ ...base, method: 'heuristic_c2', confidence: 0.6 })).toBe('Medium')
-    expect(confidenceLevel({ ...base, method: 'heuristic_c2', confidence: 0.3 })).toBe('Low')
+    expect(confidenceLevel({ ...dangerousStrong, method: 'heuristic_benign_skip', confidence: 0.9 })).toBe('Medium')
+    expect(confidenceLevel({ ...dangerousStrong, method: 'heuristic_c2', confidence: 0.6 })).toBe('Medium')
+    expect(confidenceLevel({ ...dangerousStrong, method: 'heuristic_c2', confidence: 0.3 })).toBe('Low')
   })
 
   it('caps a manual-review flag at Low', () => {
-    expect(confidenceLevel({ ...base, confidence: 0.95, needsManualReview: true })).toBe('Low')
+    expect(confidenceLevel({ ...dangerousStrong, confidence: 0.95, needsManualReview: true })).toBe('Low')
   })
 
   it('returns null when unscored', () => {
@@ -51,9 +66,9 @@ describe('confidenceLevel', () => {
   })
 
   it('treats a missing or non-numeric confidence as Low', () => {
-    expect(confidenceLevel({ ...base })).toBe('Low')
-    expect(confidenceLevel({ ...base, confidence: null })).toBe('Low')
-    expect(confidenceLevel({ ...base, confidence: 'x' })).toBe('Low')
+    expect(confidenceLevel({ ...dangerousStrong })).toBe('Low')
+    expect(confidenceLevel({ ...dangerousStrong, confidence: null })).toBe('Low')
+    expect(confidenceLevel({ ...dangerousStrong, confidence: 'x' })).toBe('Low')
   })
 })
 
@@ -70,6 +85,18 @@ describe('familyInfo', () => {
     expect(familyInfo({ family: 'FluBot', confidence: 0.95, method: 'knowledge_base_fallback' }).level).toBe('Medium')
     expect(familyInfo({ family: 'FluBot', confidence: 0.95, method: 'signature_v3' }).level).toBe('High')
     expect(familyInfo({ family: 'FluBot', confidence: 0.3, method: 'llm' }).level).toBe('Low')
+  })
+
+  it('counts only deterministic, high-confidence layers as a strong match', () => {
+    const strong = (method, confidence = 0.9) => familyInfo({ family: 'FluBot', confidence, method }).strong
+    expect(strong('signature_v3')).toBe(true)
+    expect(strong('ground_truth')).toBe(true)
+    expect(strong('known_bad_cert')).toBe(true)
+    expect(strong('knowledge_base')).toBe(false) // in-sample: mined from the ground truth it is scored on
+    expect(strong('llm')).toBe(false)
+    expect(strong('signature_v3', 0.79)).toBe(false)
+    expect(familyInfo({ family: 'unknown', confidence: 0.9, method: 'signature_v3' }).strong).toBe(false)
+    expect(familyInfo().strong).toBe(false)
   })
 })
 

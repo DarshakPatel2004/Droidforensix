@@ -13,16 +13,20 @@ export function useSimpleSummary(sampleId, ready) {
   const data = summary.data
   const view = useMemo(() => {
     if (!data) return null
+    const risk = simpleRisk(data)
+    // A failed /family request means "not identified", never a guess from the stored value.
+    const familyView = familyInfo(family.data || {})
     return {
-      risk: simpleRisk(data),
+      risk,
       confidence: confidenceLevel({
         scored: data.scored,
         method: data.assessment_method,
         confidence: data.assessment_confidence,
         needsManualReview: data.needs_manual_review,
+        risk: risk.key,
+        familyStrong: familyView.strong,
       }),
-      // A failed /family request means "not identified", never a guess from the stored value.
-      family: familyInfo(family.data || {}),
+      family: familyView,
       summary: summarySentence(data),
       scored: Boolean(data.scored),
       serverCount: Number(data.c2_count) || 0,
