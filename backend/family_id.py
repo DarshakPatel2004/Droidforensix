@@ -2532,8 +2532,19 @@ def _llm_family(result: Dict[str, Any], max_tokens: int = 400) -> Optional[Dict[
         "family": family,
         "source": "llm",
         "confidence": max(0.0, min(1.0, confidence)),
-        "reasoning": str(parsed.get("reasoning", ""))[:300],
+        "reasoning": _clip_at_word(str(parsed.get("reasoning", "")), 300),
     }
+
+
+def _clip_at_word(text: str, limit: int) -> str:
+    """Cut to at most `limit` chars at a word boundary, marking the cut with an ellipsis."""
+    if len(text) <= limit:
+        return text
+    head = text[: limit - 1]
+    space = head.rfind(" ")
+    if space > 0:
+        head = head[:space]
+    return head.rstrip(" ,;:") + "…"
 
 
 # ---------------------------------------------------------------------------

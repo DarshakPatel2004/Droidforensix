@@ -298,7 +298,6 @@
 .content {
   flex: 1;
   padding: 28px 32px 56px;
-  max-width: 1440px;
   width: 100%;
   margin: 0 auto;
 }

@@ -227,6 +227,11 @@ class TestFamilyLlmVerdict:
         family_llm(_verdict(family=KNOWN_FAMILY, confidence=0.5, reasoning="x" * 500))
         assert len(family_id._llm_family(RESULT)["reasoning"]) == 300
 
+    def test_reasoning_truncation_stops_at_a_word_boundary(self, family_llm):
+        family_llm(_verdict(family=KNOWN_FAMILY, confidence=0.5, reasoning="word " * 100))
+        out = family_id._llm_family(RESULT)["reasoning"]
+        assert len(out) <= 300 and out.endswith("word…")
+
     def test_provider_error_is_no_verdict(self, family_llm):
         family_llm(error=RuntimeError("upstream 500"))
         assert family_id._llm_family(RESULT) is None
