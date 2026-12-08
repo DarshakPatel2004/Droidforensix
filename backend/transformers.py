@@ -12,6 +12,7 @@ import hashlib
 import json
 import logging
 import math
+import re
 import time
 from typing import Any, Dict, List, Optional
 
@@ -175,6 +176,17 @@ def load_all_results() -> List[Dict[str, Any]]:
     _ALL_RESULTS_CACHE = results
     _ALL_RESULTS_MTIME = now
     return results
+
+
+_HASH_PREFIX = re.compile(r"[0-9a-f]{32,}")
+
+
+def _name_family(family: str, sample_name: str) -> str:
+    """Fall back to the file-name prefix when the family is unknown, unless that prefix is just a hash."""
+    prefix = sample_name.split(".")[0] if "." in sample_name else ""
+    if family == "unknown" and prefix and not _HASH_PREFIX.fullmatch(prefix.lower()):
+        return prefix
+    return family
 
 
 def load_family_index() -> dict[str, str]:
@@ -347,8 +359,7 @@ def transform_clusters(results: List[Dict[str, Any]]) -> Dict[str, Any]:
         # Family from family_identification, sample_name or package_name
         family_info = result.get("family_identification") or {}
         family = family_info.get("family") or metadata.get("package_name", "unknown")
-        if family == "unknown" and "." in sample_name:
-            family = sample_name.split(".")[0]
+        family = _name_family(family, sample_name)
 
         samples.append({
             "id": sample_id,
@@ -422,8 +433,7 @@ def transform_samples_list(results: List[Dict[str, Any]]) -> List[Dict[str, Any]
         obfuscation = result.get("obfuscation_analysis", {})
         family_info = result.get("family_identification") or {}
         family = family_info.get("family") or metadata.get("package_name", "unknown")
-        if family == "unknown" and "." in metadata.get("sample_name", ""):
-            family = metadata.get("sample_name", "").split(".")[0]
+        family = _name_family(family, metadata.get("sample_name", ""))
         samples.append({
             "id": result.get("sample_id", ""),
             "name": metadata.get("sample_name", ""),
