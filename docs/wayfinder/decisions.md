@@ -28,6 +28,14 @@ Detail for each decision on the [map](map.md). Each decision lives here once; th
 
 **Screens.** Upload, progress and result pages get Simple mode. Sample list and search stay shared, with simplified labels.
 
+## Round 6
+
+**"Safe" renamed "No threats found" (supersedes the Risk-level label in Round 2).** Diagnosis on the 101 local known-malware samples: 37 scored low (20 via `heuristic_benign_skip`, 17 via the LLM) and 35 of those had no static evidence at all, so the static pipeline cannot see them. Simple mode now says "No threats found", with the sentence "That does not prove it is safe" and a next-step line that says it does not clear the app. The internal key stays `safe`. In step 7 the `heuristic_benign_skip` output now carries confidence 0.5 (was 0.9) and says "This is not a clearance" instead of "No action required". Existing local results keep their old stored values; only new runs get the new text. The C2 sanity check was left alone: on the labelled set it only ever raised malware (26 samples), but it also raised an unlabelled Play Store sample from low to medium on static server flags.
+
+## Round 5
+
+**Confidence rule tightened (supersedes the confidence rule in Round 4).** The assessment's own confidence read High on 84 of 114 real results and is uncalibrated, so High now also needs a strong family match (`ground_truth`, `known_bad_cert`, `signature_v3` at 0.8 or more; not the in-sample `knowledge_base`) on a Suspicious or Dangerous result. Otherwise the cap is Medium. A strong family match on a Safe result reads Low (the signature and the verdict conflict). Result on the 114 local samples: 21 High, 92 Medium, 1 Low. The six Safe results that now read Low are worth a look by an analyst: a deterministic signature matched a known malware family while the pipeline rated them low severity.
+
 ## Round 4
 
 Made while planning and building.

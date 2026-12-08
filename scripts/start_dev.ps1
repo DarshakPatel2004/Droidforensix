@@ -1,10 +1,18 @@
 # Starts the backend (FastAPI on :8000) and the frontend (Vite on :5173) in the background.
 # Output goes to logs/*.log (gitignored). Process IDs go to logs/pids.txt.
-# Stop both with:  Stop-Process -Id (Get-Content logs\pids.txt)
+# Stop both with:  powershell -ExecutionPolicy Bypass -File scripts/stop_dev.ps1
+# (Stop-Process on the recorded PIDs alone leaves Vite's node and the backend's worker processes running.)
 # Usage (from the repo root):  powershell -ExecutionPolicy Bypass -File scripts/start_dev.ps1
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+
+# A second start on a busy port ends up with two listeners, and requests reach the stale one.
+$busy = Get-NetTCPConnection -LocalPort 8000, 5173 -State Listen -ErrorAction SilentlyContinue
+if ($busy) {
+    $ports = ($busy | Select-Object -ExpandProperty LocalPort -Unique) -join ', '
+    throw "Port(s) $ports already in use. Run scripts/stop_dev.ps1 first."
+}
 $python = Join-Path $root '.venv\Scripts\python.exe'
 $logDir = Join-Path $root 'logs'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null

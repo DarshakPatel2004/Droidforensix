@@ -538,3 +538,22 @@ class TestEndpointErrors:
         ]:
             response = client.get(endpoint)
             assert response.status_code == 404, f"{endpoint} should return 404"
+
+
+def test_name_family_fallback_ignores_hash_prefix():
+    from backend.transformers import _name_family
+
+    sha = "ea26e3eafd9a082b88cdbba108abaf833a93ddebaa4f8da5e3b56b8bb61afed4"
+    assert _name_family("unknown", f"{sha}.apk") == "unknown"
+    assert _name_family("unknown", "FluBot.sample.apk") == "FluBot"
+    assert _name_family("Jiagu", f"{sha}.apk") == "Jiagu"
+    assert _name_family("unknown", "noextension") == "unknown"
+
+
+def test_benign_skip_does_not_claim_a_clearance():
+    from analysis.step7_llm_assessment import benign_verdict_heuristic
+
+    out = benign_verdict_heuristic({}, {}, {})
+    assert out["method"] == "heuristic_benign_skip"
+    assert out["confidence"] <= 0.5
+    assert "No action required" not in " ".join(out["recommended_actions"])

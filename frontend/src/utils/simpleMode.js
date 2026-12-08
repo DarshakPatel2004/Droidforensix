@@ -6,9 +6,10 @@ export const CAVEAT_LINE = 'This is an automated estimate. Treat it as a startin
 export const RISK_LEVELS = {
   safe: {
     key: 'safe',
-    label: 'Safe',
+    // Not "Safe": the checks are static, and on local data 37 of 101 known-malware samples scored low with no evidence found.
+    label: 'No threats found',
     tone: 'low',
-    nextStep: 'No action needed. Re-check if you installed it from an unknown source.',
+    nextStep: "This doesn't clear the app. Only keep apps from sources you trust, and ask someone who knows security if you're unsure.",
   },
   suspicious: {
     key: 'suspicious',
@@ -50,23 +51,31 @@ function bandOf(confidence) {
 }
 
 // A heuristic_* method caps the level at Medium. A manual-review flag caps it at Low.
-export function confidenceLevel({ scored, method, confidence, needsManualReview } = {}) {
+// The assessment's own confidence is self-reported and uncalibrated (it read High on 84 of 114 real results),
+// so High also needs independent support: a strong family match on a flagged result.
+// A strong family match on a Safe result is a conflict between two signals, so it reads Low.
+export function confidenceLevel({ scored, method, confidence, needsManualReview, risk, familyStrong } = {}) {
   if (!scored) return null
   if (needsManualReview) return 'Low'
+  if (risk === 'safe' && familyStrong) return 'Low'
   const band = bandOf(confidence)
-  if (band === 'High' && String(method || '').startsWith('heuristic_')) return 'Medium'
-  return band
+  if (band !== 'High') return band
+  if (String(method || '').startsWith('heuristic_')) return 'Medium'
+  const flagged = risk === 'suspicious' || risk === 'dangerous'
+  return flagged && familyStrong ? 'High' : 'Medium'
 }
 
 // Weaker attribution layers cap at Medium; "none" means nothing was identified.
 const WEAK_FAMILY_METHODS = new Set(['llm', 'knowledge_base_fallback'])
+// Not knowledge_base: it is mined from the same ground truth it is scored against, so it is in-sample.
+const STRONG_FAMILY_METHODS = new Set(['ground_truth', 'known_bad_cert', 'signature_v3'])
 
 // Takes the GET /family shape. threat-summary's family is the stored one and can disagree with the Advanced header.
 export function familyInfo({ family, confidence, method } = {}) {
-  if (!family || family === 'unknown' || method === 'none') return { name: null, level: null }
+  if (!family || family === 'unknown' || method === 'none') return { name: null, level: null, strong: false }
   const band = bandOf(confidence)
   const level = band === 'High' && WEAK_FAMILY_METHODS.has(method) ? 'Medium' : band
-  return { name: family, level }
+  return { name: family, level, strong: STRONG_FAMILY_METHODS.has(method) && band === 'High' }
 }
 
 function count(value) {
@@ -94,7 +103,7 @@ function joinParts(parts) {
 export function summarySentence(summary) {
   const risk = simpleRisk(summary)
   if (risk.key === 'unchecked') return "We couldn't finish checking this app file, so there is no result yet."
-  if (risk.key === 'safe') return "We didn't find signs of harmful behavior in this app file."
+  if (risk.key === 'safe') return "Our automated checks found no signs of harmful behavior in this app file. That does not prove it is safe."
 
   const parts = []
   const servers = count(summary.c2_count)

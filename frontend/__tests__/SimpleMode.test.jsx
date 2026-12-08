@@ -23,7 +23,7 @@ function viewFor(riskKey, overrides = {}) {
 
 describe('SimpleResult', () => {
   test.each([
-    ['safe', 'Safe'],
+    ['safe', 'No threats found'],
     ['suspicious', 'Suspicious'],
     ['dangerous', 'Dangerous'],
   ])('%s shows its label, next step and the caveat line', (key, label) => {
@@ -58,7 +58,7 @@ describe('SimpleResult', () => {
   test('an unchecked result is never Safe and shows no facts', () => {
     render(<SimpleResult view={viewFor('unchecked', { summary: "We couldn't finish checking this app file, so there is no result yet." })} />)
     expect(screen.getByRole('heading', { name: "Couldn't be checked" })).toBeTruthy()
-    expect(screen.queryByText('Safe')).toBeNull()
+    expect(screen.queryByText('No threats found')).toBeNull()
     expect(screen.queryByText('Confidence')).toBeNull()
     expect(screen.getByText(CAVEAT_LINE)).toBeTruthy()
   })
@@ -94,7 +94,7 @@ describe('SimpleFlow', () => {
     expect(screen.getByRole('alert').textContent).toContain("couldn't finish checking")
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
     expect(onRetry).toHaveBeenCalledTimes(1)
-    expect(screen.queryByText('Safe')).toBeNull()
+    expect(screen.queryByText('No threats found')).toBeNull()
   })
 
   test('a socket error also counts as failed', () => {
