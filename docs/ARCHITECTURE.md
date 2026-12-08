@@ -141,7 +141,7 @@ pipeline_result.json            (written by analysis/, read-only here)
 
 Rules that keep Simple mode honest:
 
-- **Risk level comes from `severity` only** (low, medium, high or critical map to Safe, Suspicious, Dangerous, Dangerous). `threat_level` is a different score-banded scale and is not used.
+- **Risk level comes from `severity` only** (low, medium, high or critical map to "No threats found", Suspicious, Dangerous, Dangerous; the internal key is `safe`, but the label never says Safe because static analysis cannot clear an app). `threat_level` is a different score-banded scale and is not used.
 - **`scored` gates the result.** The API reports `severity: "low"` for a sample that was never scored, which would read as Safe. `scored` is true only when the assessment has a `method`; otherwise Simple shows "Couldn't be checked".
 - **Confidence** starts from `assessment_confidence` banded High at 0.8 or more, Medium at 0.5 or more, else Low. That figure is the model's own and uncalibrated (it read High on 84 of 114 real results), so **High also needs a strong family match** (`ground_truth`, `known_bad_cert` or `signature_v3` at 0.8 or more, never `knowledge_base`, which is in-sample) **on a Suspicious or Dangerous result**; otherwise it is capped at Medium. Also: a `heuristic_*` method caps at Medium, `needs_manual_review` caps at Low, and a strong family match on a **Safe** result reads Low, because the signature and the verdict conflict. On the 114 local results this gives 21 High, 92 Medium, 1 Low.
 - **Counts** of 100 or more show as "more than 100" because the pipeline caps some lists (real results show exactly 500).

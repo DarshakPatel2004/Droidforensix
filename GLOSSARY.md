@@ -12,7 +12,7 @@ One full run of the analysis pipeline on one app file. Produces one result.
 The backend's rating of an analysis, in four buckets: low, medium, high, critical. It is the source for the Risk level.
 
 **Risk level**
-The Simple-mode label for severity: Safe (low), Suspicious (medium), Dangerous (high or critical).
+The Simple-mode label for severity: No threats found (low), Suspicious (medium), Dangerous (high or critical). It is never called "Safe": the checks are static, and no evidence is not proof of benign.
 
 **Known malware type**
 The malware family the analysis attributes to an app file. Code term: *family*. Attribution is an estimate, not a confirmed identification.

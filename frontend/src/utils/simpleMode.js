@@ -6,9 +6,10 @@ export const CAVEAT_LINE = 'This is an automated estimate. Treat it as a startin
 export const RISK_LEVELS = {
   safe: {
     key: 'safe',
-    label: 'Safe',
+    // Not "Safe": the checks are static, and on local data 37 of 101 known-malware samples scored low with no evidence found.
+    label: 'No threats found',
     tone: 'low',
-    nextStep: 'No action needed. Re-check if you installed it from an unknown source.',
+    nextStep: "This doesn't clear the app. Only keep apps from sources you trust, and ask someone who knows security if you're unsure.",
   },
   suspicious: {
     key: 'suspicious',
@@ -102,7 +103,7 @@ function joinParts(parts) {
 export function summarySentence(summary) {
   const risk = simpleRisk(summary)
   if (risk.key === 'unchecked') return "We couldn't finish checking this app file, so there is no result yet."
-  if (risk.key === 'safe') return "We didn't find signs of harmful behavior in this app file."
+  if (risk.key === 'safe') return "Our automated checks found no signs of harmful behavior in this app file. That does not prove it is safe."
 
   const parts = []
   const servers = count(summary.c2_count)

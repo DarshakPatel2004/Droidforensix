@@ -526,8 +526,9 @@ def benign_verdict_heuristic(
         "narrative": " ".join(narrative_parts),
         "primary_threat": "other",
         "threat_indicators": [],
-        "recommended_actions": ["No action required. App shows no signs of malicious control-flow or exfiltration."],
-        "confidence": 0.9,
+        # No evidence is not benign: 37 of 101 locally analyzed known-malware samples scored low with no static evidence.
+        "recommended_actions": ["No malicious indicators were found by static analysis. This is not a clearance; review before trusting the app."],
+        "confidence": 0.5,
         "method": "heuristic_benign_skip",
     }
 

@@ -102,7 +102,7 @@ describe('familyInfo', () => {
 
 describe('summarySentence', () => {
   it('has fixed text for safe and unchecked', () => {
-    expect(summarySentence({ scored: true, severity: 'low', c2_count: 5 })).toBe("We didn't find signs of harmful behavior in this app file.")
+    expect(summarySentence({ scored: true, severity: 'low', c2_count: 5 })).toBe("Our automated checks found no signs of harmful behavior in this app file. That does not prove it is safe.")
     expect(summarySentence({ scored: false, severity: 'low' })).toBe("We couldn't finish checking this app file, so there is no result yet.")
   })
 
