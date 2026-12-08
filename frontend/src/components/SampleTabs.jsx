@@ -14,7 +14,7 @@ export default function SampleTabs({ tabs, activeTab, lockedIds = [], onSelect }
   }
 
   return (
-    <nav aria-label="Sample sections" role="tablist" className="tab-bar" style={{ overflowX: 'auto' }} onKeyDown={handleKeyDown}>
+    <nav aria-label="Sample sections" role="tablist" className="tab-bar" onKeyDown={handleKeyDown}>
       {tabs.map((tab) => (
         <button
           key={tab.id}

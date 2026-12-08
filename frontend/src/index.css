@@ -319,11 +319,8 @@ input::placeholder, textarea::placeholder { color: var(--text-subtle); }
   gap: 4px;
   margin-bottom: 24px;
   border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
 }
-
-.tab-bar::-webkit-scrollbar { display: none; }
 
 .tab-bar button {
   padding: 11px 16px;

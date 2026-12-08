@@ -1147,6 +1147,10 @@
 .sample-head-name { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .sample-head-hash { display: flex; align-items: center; gap: 10px; margin-top: 6px; min-width: 0; }
 .sample-head-hash code { font: 400 12px var(--wb-mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all; min-width: 0; }
+/* Narrow widths: wrap the header and the SHA-256 instead of cutting them. */
+.sample-head-top { flex-wrap: wrap; }
+.sample-head-id { min-width: 0; flex: 1 1 auto; }
+.sample-head-hash code { white-space: normal; overflow-wrap: anywhere; }
 .sample-head-hash button { flex: none; min-height: 28px; padding: 0 10px; background: transparent; border: 1px solid var(--wb-line); border-radius: 6px; color: var(--text-secondary); font: 500 12px var(--wb-sans); }
 .sample-head-hash button:hover { border-color: var(--border-strong); color: var(--text-primary); }
 .sample-head-export { display: flex; gap: 6px; flex-wrap: wrap; }
