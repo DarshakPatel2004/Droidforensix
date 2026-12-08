@@ -34,7 +34,7 @@ Detail for each decision on the [map](map.md). Each decision lives here once; th
 
 **Low-rated samples with a strong family match.** Handed to an analyst as a list: `docs/review-low-rated-family-matches.md` (6 samples). The pipeline is not changed on the strength of this list.
 
-**Layout (desktop first, nothing cut).** Tablet and phone widths: fact rows stack up to 899px; the header wraps and the SHA-256 wraps instead of running off the card; the Advanced tab row wraps onto a second line instead of scrolling with a hidden scrollbar. Checked at 1280, 768 and 375 px: no page-level sideways scroll.
+**Layout: desktop only.** Phone and tablet layouts are out of scope (the stacking fix merged earlier is the only one). Simple views use the full content width on desktop: the 720px cap on the result, progress and flow was removed.
 
 ## Round 6
 

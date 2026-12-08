@@ -8,8 +8,8 @@
 .ui-facts > div + div { padding-left: 16px; border-left: 1px solid var(--border-color); }
 .ui-facts dt { font-size: 12px; color: var(--text-muted); }
 .ui-facts dd { margin: 4px 0 0; font-size: 15px; font-weight: 500; color: var(--text-primary); overflow-wrap: anywhere; }
-/* Up to tablet width, stack one fact per row: at two columns a wrapped fact inherits the side divider and misaligns. */
-@media (max-width: 899px) {
+/* Narrow screens: one fact per row. Side-by-side dividers would hit a wrapped fact and misalign it. */
+@media (max-width: 559px) {
   .ui-facts { grid-template-columns: 1fr; }
   .ui-facts > div { padding: 10px 0; }
   .ui-facts > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--border-color); }
