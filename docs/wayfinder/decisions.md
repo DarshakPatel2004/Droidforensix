@@ -28,6 +28,14 @@ Detail for each decision on the [map](map.md). Each decision lives here once; th
 
 **Screens.** Upload, progress and result pages get Simple mode. Sample list and search stay shared, with simplified labels.
 
+## Round 7
+
+**Score 50 on benign-skip results (decided here).** Advanced keeps showing the heuristic's raw risk score (for example "low 50/100") because the analyst view is meant to show the pipeline's numbers. Simple mode never shows it. Reversible: hide the number for `heuristic_benign_skip` in Advanced if the analysts ask.
+
+**Low-rated samples with a strong family match.** Handed to an analyst as a list: `docs/review-low-rated-family-matches.md` (6 samples). The pipeline is not changed on the strength of this list.
+
+**Layout: desktop only.** Phone and tablet layouts are out of scope (the stacking fix merged earlier is the only one). Simple views use the full content width on desktop: the 720px cap on the result, progress and flow was removed.
+
 ## Round 6
 
 **"Safe" renamed "No threats found" (supersedes the Risk-level label in Round 2).** Diagnosis on the 101 local known-malware samples: 37 scored low (20 via `heuristic_benign_skip`, 17 via the LLM) and 35 of those had no static evidence at all, so the static pipeline cannot see them. Simple mode now says "No threats found", with the sentence "That does not prove it is safe" and a next-step line that says it does not clear the app. The internal key stays `safe`. In step 7 the `heuristic_benign_skip` output now carries confidence 0.5 (was 0.9) and says "This is not a clearance" instead of "No action required". Existing local results keep their old stored values; only new runs get the new text. The C2 sanity check was left alone: on the labelled set it only ever raised malware (26 samples), but it also raised an unlabelled Play Store sample from low to medium on static server flags.
